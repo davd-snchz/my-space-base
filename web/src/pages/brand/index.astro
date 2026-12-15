@@ -335,7 +335,7 @@ const roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi'
         <div class="shards" set:html={shards(360, 120, 14, 5, 1)} />
       </header>
       <div class="sec-body">
-        <p class="lead">Every piece the brand needs, with its size, surface and mark placement. Templates arrive in <span class="mono">brand/templates/</span> with the next phase; until then each card shows the composition to follow.</p>
+        <p class="lead">Every piece the brand needs, with its size, surface and mark placement. Each card shows the composition to follow; pieces with a template render to PNG from <span class="mono">brand/templates/</span>.</p>
         <div class="pieces">
           {pieces.map((p, i) => (
             <article class="piece">

@@ -1,0 +1,95 @@
+# Vision
+
+> Status: draft v0.1 (Phase 1). Source of truth for what the brand means.
+> Everything visual or written should be traceable back to this file.
+
+## The 5-second read
+
+**An engineer who shines with his own light, and makes that light worth following.**
+
+Candidate taglines (pick one, or none, it can stay implicit):
+
+- *Own light.*
+- *Source, not reflection.*
+- *Light, by origin.*
+
+## The myth (internal, never explained literally)
+
+The brand is built on a private story. It shapes every image and every sentence,
+but it is **implied, not told**. No manifesto page, no "the Moon is a lie" copy.
+
+**The Moon** is borrowed light. It shines only by reflecting others. It stands for
+conformity: the promise that you can fit in if you shine like everyone else. It is
+beautiful on the surface and rough underneath. It is also change and death: every
+Moon eclipses, and its dark side, disguised as light, eventually shows.
+
+**The Sun** is what the Moon's death reveals. It shines by itself, it is warm, and
+its light lets other bodies shine.
+
+**David's role** is a soldier of the Sun: he shows the Moon's hidden face, the
+suffocation of comparing borrowed light with native light, and his work is light
+over the night.
+
+> *Melancholy in the simple, joy in the complex.*
+> The easy, copied path dims you. Depth (systems, architecture, hard problems)
+> is where the joy is.
+
+## Audience (in priority order)
+
+1. **Recruiters and hiring teams**: must leave knowing what David builds and how he thinks.
+2. **Dev and open source community**: must find something worth reading, using or contributing to.
+3. **AI companies**: must see someone fluent in building with and around models and agents.
+4. **Students**: must see a path they could walk with their own light.
+
+The myth must never get in the way of audience 1. Dark aesthetic, clear message.
+
+## Values
+
+1. **Own light (authenticity).** David's own brilliance comes first and is shown
+   without false modesty. Original work over imitation.
+2. **Light that spreads (generosity).** His light is shown *so that it inspires*
+   others who want to shine with their own. Not "I help you shine", but
+   "this is what shining by yourself looks like, and you can too".
+3. **Depth (joy in the complex).** He goes where the problem is hard and stays
+   until it is understood.
+
+Priority rule: **his light first, inspiration as its consequence.**
+
+## Differentiators (draft, to confirm)
+
+Not projects. Projects are *proof*; differentiators are the traits that projects demonstrate,
+so the brand outlives any single one of them.
+
+| Trait | What it means | Proof today (replaceable) |
+|---|---|---|
+| Systems thinker | Architecture, DDD, designs that hold under complexity | *(to fill)* |
+| Builds with agents | Agentic engineering, AI as a working material | *(to fill)* |
+| Lights up communities | Organizes, teaches, makes others start | *(to fill)* |
+| Solves real problems | Passion for projects that fix something in real life, across domains: systems, robotics, AI agents, whatever the problem needs | *(to fill)* |
+
+## Aesthetic direction
+
+- **Black, white and one red.** No other color.
+  - **Eclipse red `#6B1F17`** (sampled from the reference *Aletune, Scars on the Network*).
+    A Moon in total eclipse turns red: the moment the borrowed light dies and the
+    truth shows. Use it sparingly, for details (marks, links, small labels, strokes),
+    never as a large area. On white it contrasts well (usable for small text);
+    on black it barely reads, so avoid it there.
+- **Light by default, dark where it is cold.** Most of the site lives in the day:
+  wide white/light spaces (the Sun, own light), black line art on top, red in the
+  details. Large dark spaces are reserved for sections with a colder connotation
+  (the night, the Moon's hidden face, introspective or melancholic pieces), where
+  white becomes the sharp, bright detail.
+- **Abstract line art.** Thin strokes, stippling, hatching. Forms of the Moon
+  (dotted, reflected, textured) and the Sun (radiating, emitted, sharp).
+- **Machine and human.** References mix organic figures with mechanical detail:
+  the engineer's craft as part of the self.
+- **Interface as ornament.** Small mono labels, dates, data bars, grids (Vercel,
+  Japanese editorial layouts). Precision against emptiness.
+- **Primary web reference:** vercel.com (grid, clean sans + mono, restraint; its light mode is the closer match now).
+  Secondary for type mixing and space: yeezy.com, dontoliver.com, northgarden.com/work,
+  showstudio.com.
+
+## Things the brand is not
+
+Guru, corporate, emo, edgy for its own sake, ironic by default, self-pitying.

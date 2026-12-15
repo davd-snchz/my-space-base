@@ -1,8 +1,8 @@
 # Profiles
 
 > Status: draft v0.1 (Phase 3). Texts for each network, written with `brand/voice.md`.
-> Pick one option per field, then paste it by hand. Facts in [brackets] are
-> placeholders to confirm. Character limits change: check them on the day.
+> Pick one option per field, then paste it by hand. Facts come from
+> `/content` (the same source as the web). Character limits change: check them on the day.
 
 ## Shared
 
@@ -15,9 +15,10 @@
 
 **Headline** (limit ~220). Audience 1 reads this first: say what you build.
 
-1. Software engineer · Systems, architecture and agents · [University] student
+1. Software engineer · Systems, architecture and agents · Computer Engineering student, University of Córdoba
 2. Software engineer building systems that hold: architecture, DDD and agentic engineering
-3. Software engineer · I design systems and build with AI agents · Community at [ASL / SalmorejoTech]
+3. Software engineer · I design systems and build with AI agents · Coordinator, SalmorejoTech 2027
+4. AI agents for real-world problems · Voice AI, multi-agent systems, robotics · Computer Engineering, University of Córdoba
 
 **About** (limit ~2,600; first 3 lines show before "see more")
 
@@ -31,9 +32,12 @@
 > · Architecture and domain-driven design: systems that still make sense a year later.
 > · Agentic engineering: AI as a working material, not a demo.
 > · Real problems: systems, robotics, agents, whatever the problem needs.
-> · Community: I organize and teach at [ASL / SalmorejoTech], so others start building too.
+> · Community: I coordinate SalmorejoTech 2027 and teach workshops at the
+> University of Córdoba's Free Software Lab, so others start building too.
 >
-> Right now: [current focus, e.g. "studying at X and building Y"].
+> Right now: third year of Computer Engineering at the University of Córdoba,
+> building Aigis (a fully local voice agent) and DroneSwarm (a swarm with no
+> central coordinator).
 >
 > I write about what I find inside hard problems. Say hello.
 

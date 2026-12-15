@@ -21,12 +21,9 @@ export const byRecent = <T extends { data: { start?: string; end?: string; date?
   return key(b).localeCompare(key(a));
 };
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** "2025-06" -> "2025 / 06" (mono metadata format from voice.md). */
 export const mono = (d: string) => d.slice(0, 7).replace('-', ' / ');
-/** "2025-06" -> "Jun 2025", for machine-readable-but-human contexts. */
-export const human = (d: string) => `${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
 export const range = (start: string, end?: string, current = 'now') => `${mono(start)} — ${end ? mono(end) : current}`;
 
 export const traitInfo = {

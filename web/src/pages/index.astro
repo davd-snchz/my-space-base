@@ -10,7 +10,9 @@ const p = await profile();
 const s = statementParts(p.statement);
 const projects = (await published('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = (projects.filter((x) => x.data.featured).length ? projects.filter((x) => x.data.featured) : projects).slice(0, 3);
-const activities = (await published('activities')).sort(byRecent).slice(0, 4);
+const allActivities = (await published('activities')).sort(byRecent);
+// Home shows what David gives (talks, workshops, communities); awards stay on /activities.
+const activities = allActivities.filter((a) => a.data.kind !== 'award').slice(0, 4);
 const experience = (await published('experience')).sort(byRecent).slice(0, 3);
 
 // Each differentiator with its proof: projects and activities tagged with it.
@@ -18,7 +20,7 @@ const traits = (Object.keys(traitInfo) as Trait[]).map((t) => ({
   id: t, ...traitInfo[t],
   proof: [
     ...projects.filter((x) => x.data.traits.includes(t)).map((x) => ({ href: `/projects/${x.id}`, title: x.data.title })),
-    ...activities.filter((x) => x.data.traits.includes(t)).map((x) => ({ href: x.body?.trim() ? `/activities/${x.id}` : '/activities', title: x.data.title })),
+    ...allActivities.filter((x) => x.data.kind !== 'award' && x.data.traits.includes(t)).map((x) => ({ href: x.body?.trim() ? `/activities/${x.id}` : '/activities', title: x.data.title })),
   ].slice(0, 3),
 }));
 ---

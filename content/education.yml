@@ -1,10 +1,38 @@
 # Dates: "YYYY-MM". Leave `end` out while studying.
-- id: example-degree
-  draft: true
-  institution: Example University
-  degree: BSc Software Engineering
-  location: Spain
-  start: "2023-09"
-  summary: Example entry. Replace with the degree, focus areas and anything worth naming.
+- id: uco
+  institution: University of Córdoba
+  url: https://www.uco.es
+  degree: BSc Computer Engineering, Software Engineering track
+  location: Córdoba
+  start: "2024-09"
+  end: "2028-06"
+  summary: Third year. GPA 7.67/10, two Matrículas de Honor (the highest distinction).
   highlights:
-    - Final-year focus on distributed systems.
+    - Matrícula de Honor in Calculus (10/10) and Information Systems (9.8/10).
+    - Excellent in Physics (9.3/10) and Object-Oriented Programming (9.2/10).
+    - "Relevant coursework: Intelligent Systems, Computer Architecture, Operating Systems, Statistics, Databases, Software Engineering."
+- id: agentic-engineering
+  institution: Free Software Lab, University of Córdoba
+  degree: Agentic Engineering course
+  location: Córdoba
+  start: "2026-10"
+  end: "2026-12"
+  summary: Design and implementation of AI agents.
+- id: software-architecture
+  institution: Free Software Lab, University of Córdoba
+  degree: Software Architecture course
+  location: Córdoba
+  start: "2025"
+  summary: Domain-Driven Design and Hexagonal Architecture, theory and practice. Taken in 2025 and again in 2026.
+- id: cambridge-first
+  institution: Cambridge English
+  degree: B2 First, Grade B (175)
+  start: "2022-06"
+- id: trassierra
+  institution: IES Trassierra
+  degree: Bachillerato, Science and Technology
+  location: Córdoba
+  start: "2022-09"
+  end: "2024-06"
+  highlights:
+    - Mención de Honor in Mathematics and English.

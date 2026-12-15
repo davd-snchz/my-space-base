@@ -8,7 +8,7 @@ import { parse } from 'yaml';
 const CONTENT = '../content';
 
 /** "YYYY-MM" or "YYYY-MM-DD". Kept as a string so it sorts and prints as written. */
-const when = z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/, 'Use "YYYY-MM" or "YYYY-MM-DD"');
+const when = z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, 'Use "YYYY", "YYYY-MM" or "YYYY-MM-DD"');
 const url = z.url();
 const optionalUrl = z.union([url, z.literal('')]).optional();
 

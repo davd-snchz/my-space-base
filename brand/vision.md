@@ -62,10 +62,10 @@ so the brand outlives any single one of them.
 
 | Trait | What it means | Proof today (replaceable) |
 |---|---|---|
-| Systems thinker | Architecture, DDD, designs that hold under complexity | *(to fill)* |
-| Builds with agents | Agentic engineering, AI as a working material | *(to fill)* |
-| Lights up communities | Organizes, teaches, makes others start | *(to fill)* |
-| Solves real problems | Passion for projects that fix something in real life, across domains: systems, robotics, AI agents, whatever the problem needs | *(to fill)* |
+| Systems thinker | Architecture, DDD, designs that hold under complexity | DroneSwarm, mystash (DDD + hexagonal), Syntra |
+| Builds with agents | Agentic engineering, AI as a working material | Aigis, DroneSwarm (multi-agent coordination) |
+| Lights up communities | Organizes, teaches, makes others start | SalmorejoTech 2027 (30+ volunteers), Free Software Lab workshops |
+| Solves real problems | Passion for projects that fix something in real life, across domains: systems, robotics, AI agents, whatever the problem needs | DroneSwarm, Aigis, next: an AI-flown drone that talks |
 
 ## Aesthetic direction
 

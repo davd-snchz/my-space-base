@@ -1,21 +1,21 @@
 # Groups of skills. No levels or bars: the projects are the proof.
-- id: architecture
-  draft: true
-  name: Architecture
-  order: 1
-  items: [Domain-driven design, Event-driven systems, Hexagonal architecture]
 - id: agents
-  draft: true
-  name: Agents and AI
+  name: AI and agents
+  order: 1
+  items: [Agentic engineering, llama.cpp, Whisper, Text-to-speech, Voice activity detection, PyTorch, ONNX Runtime, Latency profiling]
+- id: distributed
+  name: Distributed systems and robotics
   order: 2
-  items: [Agentic workflows, Tool use, Evaluation]
-- id: languages
-  draft: true
-  name: Languages
+  items: [ROS 2, DDS (Fast DDS), Zenoh, VXLAN, Tailscale, RViz2]
+- id: design
+  name: Software design
   order: 3
-  items: [TypeScript, Python, Java]
-- id: tools
-  draft: true
-  name: Tools
+  items: [Domain-Driven Design, Hexagonal Architecture, Clean Architecture, TDD, pytest, gtest]
+- id: backend
+  name: Backend and infrastructure
   order: 4
-  items: [Git, Docker, PostgreSQL, Linux]
+  items: [FastAPI, REST APIs, MongoDB, MySQL, Docker, Kubernetes, Nginx, Linux]
+- id: languages
+  name: Languages
+  order: 5
+  items: [Python, C++, TypeScript, C, SQL, Spanish (native), English (B2, Cambridge First)]

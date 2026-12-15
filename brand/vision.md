@@ -65,10 +65,15 @@ so the brand outlives any single one of them.
 | Systems thinker | Architecture, DDD, designs that hold under complexity | *(to fill)* |
 | Builds with agents | Agentic engineering, AI as a working material | *(to fill)* |
 | Lights up communities | Organizes, teaches, makes others start | *(to fill)* |
+| Solves real problems | Passion for projects that fix something in real life, across domains: systems, robotics, AI agents, whatever the problem needs | *(to fill)* |
 
 ## Aesthetic direction
 
-- **Black and white only.** Color is a door left open for later, not used now.
+- **Black, white and one red.** No other color.
+  - **Eclipse red `#6B1F17`** (sampled from the reference *Aletune, Scars on the Network*).
+    A Moon in total eclipse turns red: the moment the borrowed light dies and the
+    truth shows. Use it sparingly, as a wound or a signal, never as a background
+    or for body text (too little contrast on black: illustration and accents only).
 - **Vast melancholic blacks, sharp bright whites.** Black is the night and the
   dominant surface; white is rare, precise and intense: the light.
 - **Abstract line art.** Thin strokes, stippling, hatching. Forms of the Moon

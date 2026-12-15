@@ -72,10 +72,14 @@ so the brand outlives any single one of them.
 - **Black, white and one red.** No other color.
   - **Eclipse red `#6B1F17`** (sampled from the reference *Aletune, Scars on the Network*).
     A Moon in total eclipse turns red: the moment the borrowed light dies and the
-    truth shows. Use it sparingly, as a wound or a signal, never as a background
-    or for body text (too little contrast on black: illustration and accents only).
-- **Vast melancholic blacks, sharp bright whites.** Black is the night and the
-  dominant surface; white is rare, precise and intense: the light.
+    truth shows. Use it sparingly, for details (marks, links, small labels, strokes),
+    never as a large area. On white it contrasts well (usable for small text);
+    on black it barely reads, so avoid it there.
+- **Light by default, dark where it is cold.** Most of the site lives in the day:
+  wide white/light spaces (the Sun, own light), black line art on top, red in the
+  details. Large dark spaces are reserved for sections with a colder connotation
+  (the night, the Moon's hidden face, introspective or melancholic pieces), where
+  white becomes the sharp, bright detail.
 - **Abstract line art.** Thin strokes, stippling, hatching. Forms of the Moon
   (dotted, reflected, textured) and the Sun (radiating, emitted, sharp).
 - **Machine and human.** References mix organic figures with mechanical detail:

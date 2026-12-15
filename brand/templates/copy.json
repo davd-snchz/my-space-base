@@ -1,0 +1,36 @@
+{
+  "$comment": "Text for every template, written with brand/voice.md. *phrase* = Instrument Serif italic accent, \\n = line break. Each entry renders out/<piece>-<name>.png.",
+  "avatar": [
+    { "name": "default" }
+  ],
+  "banner-linkedin": [
+    { "name": "default", "title": "Source,\n*not reflection.*", "kicker": "systems · architecture · agents" }
+  ],
+  "banner-x": [
+    { "name": "default", "title": "Source,\n*not reflection.*", "kicker": "systems · architecture · agents" }
+  ],
+  "social-preview": [
+    { "name": "my-space-base", "kicker": "davd-snchz / my-space-base", "title": "My space, *from source.*", "desc": "Brand, content and site in one repo. Change it once, it ships everywhere.", "art": "hatching" }
+  ],
+  "og": [
+    { "name": "home", "kicker": "David Sánchez", "title": "Own *light.*", "desc": "Software engineer. Systems, architecture and agents.", "art": "eclipse" },
+    { "name": "notes", "kicker": "notes · 2026 / 12", "title": "Most code is *reflected light.*", "art": "stipple" }
+  ],
+  "thumbnail": [
+    { "name": "talk", "kicker": "talk · 2026", "title": "Light over *the night.*", "art": "rays" }
+  ],
+  "post": [
+    { "name": "reflected-light", "kicker": "notes · 01", "title": "Most code is *reflected light.*", "body": "This week I deleted a layer I had copied for a year. The system got simpler.", "page": "01 / 03" },
+    { "name": "launch", "kicker": "build log", "title": "I built my brand *like a system.*", "body": "One repo. Tokens in, banners and site out.", "art": true, "size": 96 }
+  ],
+  "story": [
+    { "name": "after-dark", "kicker": "notes · after dark", "title": "The other side\nis *still yours.*", "body": "New note on the blog." }
+  ],
+  "highlight": [
+    { "name": "work", "icon": "rays" },
+    { "name": "notes", "icon": "stipple" },
+    { "name": "systems", "icon": "hatching" },
+    { "name": "talks", "icon": "grid" },
+    { "name": "me", "icon": "eclipse" }
+  ]
+}

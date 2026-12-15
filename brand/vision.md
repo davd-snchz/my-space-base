@@ -86,7 +86,7 @@ so the brand outlives any single one of them.
   the engineer's craft as part of the self.
 - **Interface as ornament.** Small mono labels, dates, data bars, grids (Vercel,
   Japanese editorial layouts). Precision against emptiness.
-- **Primary web reference:** vercel.com (black, grid, clean sans + mono, restraint).
+- **Primary web reference:** vercel.com (grid, clean sans + mono, restraint; its light mode is the closer match now).
   Secondary for type mixing and space: yeezy.com, dontoliver.com, northgarden.com/work,
   showstudio.com.
 

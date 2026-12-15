@@ -1,0 +1,25 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { published } from '../../lib/content';
+
+const projects = (await published('projects')).sort((a, b) => a.data.order - b.data.order || b.data.start.localeCompare(a.data.start));
+---
+<Site title="Work" description="Projects: the proof behind the traits.">
+  <main>
+    <PageHead label={`Work · ${projects.length}`} title="Work." accent="Light over the night." lede="Projects that solve something real. Each one is proof of a way of thinking, not a list of tools." />
+    <section class="section">
+      <div class="wrap">
+        {projects.length ? (
+          <div class="cards">{projects.map((x, i) => <ProjectCard project={x} index={i} />)}</div>
+        ) : <p class="empty">Projects are on their way.</p>}
+      </div>
+    </section>
+  </main>
+</Site>
+<style>
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  @media (max-width: 960px) { .cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
+</style>

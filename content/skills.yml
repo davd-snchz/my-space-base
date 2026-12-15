@@ -1,0 +1,21 @@
+# Groups of skills. No levels or bars: the projects are the proof.
+- id: architecture
+  draft: true
+  name: Architecture
+  order: 1
+  items: [Domain-driven design, Event-driven systems, Hexagonal architecture]
+- id: agents
+  draft: true
+  name: Agents and AI
+  order: 2
+  items: [Agentic workflows, Tool use, Evaluation]
+- id: languages
+  draft: true
+  name: Languages
+  order: 3
+  items: [TypeScript, Python, Java]
+- id: tools
+  draft: true
+  name: Tools
+  order: 4
+  items: [Git, Docker, PostgreSQL, Linux]

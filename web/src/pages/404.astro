@@ -1,0 +1,12 @@
+---
+import Site from '../layouts/Site.astro';
+import { stipple } from '../lib/art';
+---
+<Site title="Not found">
+  <main class="wrap" style="min-height:70vh;display:grid;place-content:center;justify-items:start;gap:var(--space-3)">
+    <div style="width:120px" set:html={stipple(120, 420, 3, 'var(--color-ink)', 0.2)} />
+    <p class="label">404</p>
+    <h1 class="display" style="margin:0">Nothing here.<br /><span class="accent">Only reflected light.</span></h1>
+    <a class="btn" href="/">Back to the source →</a>
+  </main>
+</Site>

@@ -1,0 +1,10 @@
+# Dates: "YYYY-MM". Leave `end` out while studying.
+- id: example-degree
+  draft: true
+  institution: Example University
+  degree: BSc Software Engineering
+  location: Spain
+  start: "2023-09"
+  summary: Example entry. Replace with the degree, focus areas and anything worth naming.
+  highlights:
+    - Final-year focus on distributed systems.

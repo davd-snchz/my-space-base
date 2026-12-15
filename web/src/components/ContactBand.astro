@@ -1,0 +1,41 @@
+---
+// Night band: the one cold area on day pages. Red rule above, white details.
+import { profile } from '../lib/content';
+import { stipple } from '../lib/art';
+interface Props { heading?: 'h1' | 'h2' }
+const { heading = 'h2' } = Astro.props;
+const p = await profile();
+const H = heading;
+const channels = [
+  p.email && ['email', `mailto:${p.email}`, p.email],
+  ...Object.entries(p.links).filter(([, v]) => v).map(([k, v]) => [k, v as string, (v as string).replace(/^https?:\/\/(www\.)?/, '')]),
+].filter(Boolean) as [string, string, string][];
+---
+<section class="cold band" id="contact">
+  <div class="band-moon" set:html={stipple(420, 1400, 19, 'var(--color-paper)')} />
+  <div class="wrap band-in">
+    <div>
+      <p class="label">Contact</p>
+      <H class="band-title">The hard problems<br /><span class="accent">are the good ones.</span></H>
+      <p class="lede">{p.availability || 'Write if you have one. I read everything and answer what I can help with.'}</p>
+    </div>
+    <ul class="channels">
+      {channels.map(([k, href, text]) => (
+        <li><span class="meta">{k}</span><a href={href} rel="me noopener">{text}</a></li>
+      ))}
+      {!channels.length && <li class="muted mono small">Channels coming soon.</li>}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .band { position: relative; overflow: hidden; padding: var(--space-16) 0; }
+  .band-moon { position: absolute; right: -80px; top: 50%; translate: 0 -50%; width: 420px; opacity: .55; pointer-events: none; }
+  .band-moon :global(svg) { width: 100%; height: auto; }
+  .band-in { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-8); align-items: end; }
+  .band-title { margin: var(--space-2) 0 var(--space-3); font-size: clamp(40px, 6vw, var(--font-size-display-l)); line-height: var(--font-leading-display); letter-spacing: var(--font-tracking-display); font-weight: var(--font-weight-bold); }
+  .channels { list-style: none; margin: 0; padding: 0; border-top: var(--border-hairline) solid var(--color-muted); }
+  .channels li { display: grid; grid-template-columns: 96px 1fr; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: var(--border-hairline) solid var(--color-muted); align-items: baseline; }
+  .channels a { font-family: var(--font-family-mono); font-size: var(--font-size-body-s); word-break: break-all; }
+  @media (max-width: 860px) { .band-in { grid-template-columns: 1fr; } .band-moon { opacity: .3; } }
+</style>

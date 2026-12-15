@@ -1,0 +1,27 @@
+---
+// Only activities with a body get their own page.
+import { render } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import PageHead from '../../components/PageHead.astro';
+import { mono, kindLabel } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const { published } = await import('../../lib/content');
+  return (await published('activities')).filter((a) => a.body?.trim()).map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content } = await render(a);
+const links = Object.entries(a.data.links).filter(([, v]) => v) as [string, string][];
+---
+<Site title={a.data.title} description={a.data.summary}>
+  <main>
+    <PageHead label={`${kindLabel[a.data.kind]} · ${mono(a.data.date)}`} title={a.data.title} lede={a.data.summary}>
+      <p class="mono small" style="margin-top:var(--space-3);display:flex;gap:var(--space-2);flex-wrap:wrap">
+        <a href="/activities">← Activities</a>
+        {[a.data.role, a.data.event, a.data.location].filter(Boolean).join(' · ')}
+        {links.map(([k, v]) => <a href={v}>{k} ↗</a>)}
+      </p>
+    </PageHead>
+    <div class="wrap" style="padding-block:var(--space-8) var(--space-12)"><div class="prose"><Content /></div></div>
+  </main>
+</Site>

@@ -1,0 +1,17 @@
+# Who you are, in one place. Used by the home hero, the footer, contact and SEO.
+# Statement: wrap the accent phrase in *asterisks*; its last word turns red.
+name: David Sánchez
+role: Software engineer
+statement: I build systems *with my own light.*
+lede: >-
+  Software engineer working on architecture and agentic systems.
+  I like the problems most people walk around.
+location: Spain            # TODO(david): city, if you want it public
+email: ""                  # TODO(david): public contact email
+availability: ""           # e.g. "Open to internships from summer 2027". Empty hides it.
+links:
+  github: https://github.com/davd-snchz
+  linkedin: ""             # TODO(david)
+  x: ""                    # TODO(david)
+  instagram: ""            # TODO(david)
+cv: ""                     # path or URL to the CV PDF, once it exists

@@ -255,7 +255,7 @@ const roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi'
           {radii.map((r) => (
             <figure><div class="radius" style={`border-radius:var(--radius-${r.key})`} /><figcaption><b class="mono">radius-{r.key}</b><span class="muted small">{r.value}{r.desc && ` · ${r.desc}`}</span></figcaption></figure>
           ))}
-          <figure><div class="radius hairline" /><figcaption><b class="mono">border-hairline</b><span class="muted small">{tokens.border.hairline.$value} #EAEAEA instead of shadows</span></figcaption></figure>
+          <figure><div class="radius hairline" /><figcaption><b class="mono">border-hairline</b><span class="muted small">{tokens.border.hairline.$value} {tokens.color.line.$value} instead of shadows</span></figcaption></figure>
           <figure><div class="radius toprule" /><figcaption><b class="mono">border-top-rule</b><span class="muted small">{tokens.border['top-rule'].$description}</span></figcaption></figure>
         </div>
       </div>

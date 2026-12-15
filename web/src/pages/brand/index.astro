@@ -1,0 +1,589 @@
+---
+// /brand: the brand system, generated at build time from /brand in the repo.
+// tokens.json -> Style Dictionary -> tokens.css (styles) and tokens.json (this page's data).
+// Meant to be private: protect /brand/* with Cloudflare Access when deployed.
+import Base from '../../layouts/Base.astro';
+import PiecePreview from '../../components/PiecePreview.astro';
+import {
+  tokens, asset, group, resolve, contrast, grade, pieces,
+  voiceLine, principles, words, examples, inline,
+} from '../../lib/brand';
+import { screentone, rays, stipple, hatching, grid, shards, ink, heroEclipse, grainURI } from '../../lib/art';
+
+const version = tokens.$description.match(/v[\d.]+/)?.[0] ?? '';
+const paper = tokens.color.paper.$value as string;
+const inkHex = tokens.color.ink.$value as string;
+
+const colors = group('color').map(({ key, token }) => {
+  const hex = token.$value as string;
+  const onPaper = contrast(hex, paper);
+  const onInk = contrast(hex, inkHex);
+  return { key, hex, desc: token.$description ?? '', onPaper, onInk, dark: contrast(hex, inkHex) < contrast(hex, paper) };
+});
+
+const roles = group('role').map(({ key, token }) => ({
+  key,
+  ref: String(token.$value).replace(/[{}]/g, ''),
+  hex: resolve(token.$value) as string,
+  desc: token.$description ?? '',
+}));
+
+const families = group('font.family').map(({ key, token }) => ({
+  key, stack: (token.$value as string[]).join(', '), name: (token.$value as string[])[0], desc: token.$description ?? '',
+}));
+const sizes = group('font.size').map(({ key, token }) => ({ key, value: token.$value as string }));
+const spaces = group('space').map(({ key, token }) => ({ key, value: token.$value as string, desc: token.$description ?? '' }));
+const radii = group('radius').map(({ key, token }) => ({ key, value: token.$value as string, desc: token.$description ?? '' }));
+const tex = tokens.texture;
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+const sections = [
+  ['mark', 'Mark'], ['palette', 'Palette'], ['type', 'Type'], ['space', 'Space'],
+  ['image', 'Image'], ['voice', 'Voice'], ['pieces', 'Pieces'],
+] as const;
+
+const markLight = asset('mark-eclipse-light.svg');
+const markDark = asset('mark-eclipse-dark.svg');
+const markSmall = asset('mark-eclipse-small.svg');
+const built = new Date().toISOString().slice(0, 10).replace(/-/g, ' / ');
+const roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii'];
+---
+<Base title="Brand · David Sánchez" description="The brand system: mark, palette, type, image, voice and pieces by use." noindex>
+  <div class="grain" style={`background-image:url("${grainURI}")`} aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="id" href="/brand" aria-label="Brand home">
+      <span class="id-mark" set:html={markLight} />
+      <span>David Sánchez</span><span class="mono muted">/ brand</span>
+    </a>
+    <nav aria-label="Sections">
+      {sections.map(([id, name], i) => <a href={`#${id}`}><span class="red">{String(i + 1).padStart(2, '0')}</span> {name.toLowerCase()}</a>)}
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-tone" set:html={screentone(560, 380, 'bl', 12, 2.2)} />
+      <div class="hero-ink" set:html={ink(620, 460, 11)} />
+      <div class="hero-copy">
+        <p class="label"><span class="dot" />Brand system · {version} · private</p>
+        <h1>The system<br /><span class="accent">behind the <span class="red">light.</span></span></h1>
+        <p class="lede">Everything that looks or sounds like David Sánchez, and the rules that keep it that way. This page is generated from <code>brand/</code> in the repo: change a token there, and it changes here.</p>
+        <dl class="meta mono">
+          <div><dt>source</dt><dd>brand/tokens.json · voice.md · specs.md</dd></div>
+          <div><dt>direction</dt><dd>D2 · Source × Eclipse, textured day</dd></div>
+          <div><dt>built</dt><dd>{built}</dd></div>
+        </dl>
+      </div>
+      <div class="hero-art" set:html={heroEclipse(560)} />
+    </section>
+
+    <!-- 01 MARK -->
+    <section id="mark" class="sec">
+      <header class="sec-head">
+        <p class="label">01 · Mark</p>
+        <h2>The eclipse.</h2>
+        <div class="shards" set:html={shards(360, 120, 3)} />
+      </header>
+      <div class="sec-body">
+        <p class="lead">{tokens.mark.$description.replace(/ Files in.*$/, '')} The dark body is the Moon; what escapes it is your own light.</p>
+        <div class="marks">
+          <figure class="tile"><div class="tile-art" set:html={markLight} /><figcaption><b>Light</b><span class="mono">mark-eclipse-light.svg</span></figcaption></figure>
+          <figure class="tile ink-tile"><div class="tile-art" set:html={markDark} /><figcaption><b>Dark</b><span class="mono">mark-eclipse-dark.svg</span></figcaption></figure>
+          <figure class="tile"><div class="tile-art avatar-crop" set:html={markLight} /><figcaption><b>Avatar</b><span class="mono">round crop</span></figcaption></figure>
+          <figure class="tile">
+            <div class="clear">
+              <div class="clear-box"><div class="clear-mark" set:html={markLight} /></div>
+            </div>
+            <figcaption><b>Clear space</b><span class="mono">{tokens.mark['clear-space'].$value}</span></figcaption>
+          </figure>
+        </div>
+        <div class="sizes">
+          {[128, 64, 32, 24, 16].map((s) => (
+            <div class="size"><div style={`width:${s}px;height:${s}px`} set:html={s <= 24 ? markSmall : markLight} /><span class="mono muted">{s}px{s <= 24 ? ' · small' : ''}</span></div>
+          ))}
+          <p class="note muted">Minimum <span class="mono">{tokens.mark['min-size'].$value}</span>. At 24 px and below use <span class="mono">mark-eclipse-small.svg</span>: the rim gets thicker so the red survives.</p>
+        </div>
+        <ul class="nevers">
+          <li>Don’t recolour the disk or the sun outline. Ink or paper only.</li>
+          <li>Don’t move the rim to the other side or fill it in.</li>
+          <li>Don’t put the mark on red, on a photo, or across texture.</li>
+          <li>Don’t add a glow, a shadow or a gradient.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 02 PALETTE -->
+    <section id="palette" class="sec">
+      <header class="sec-head">
+        <p class="label">02 · Palette</p>
+        <h2>Black, white, <span class="accent red">one red.</span></h2>
+      </header>
+      <div class="sec-body">
+        <div class="swatches">
+          {colors.map((c) => (
+            <figure class="swatch">
+              <div class:list={['chip', { light: !c.dark }]} style={`background:var(--color-${c.key})`}>
+                <span class="mono">{c.hex.toUpperCase()}</span>
+              </div>
+              <figcaption>
+                <b>{c.key}</b>
+                <span class="mono ratio">on paper {c.onPaper.toFixed(1)}:1 <em>{grade(c.onPaper)}</em></span>
+                <span class="mono ratio">on ink {c.onInk.toFixed(1)}:1 <em>{grade(c.onInk)}</em></span>
+                <span class="muted desc">{c.desc}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="proportion" aria-label="Proportion: about 70% paper, 22% ink, 3 to 5% eclipse red">
+          <span style="flex:70;background:var(--color-paper)"><i class="mono">paper ~70%</i></span>
+          <span style="flex:3;background:var(--color-line)"></span>
+          <span style="flex:22;background:var(--color-ink)"><i class="mono" style="color:var(--color-paper)">ink ~22%</i></span>
+          <span style="flex:5;background:var(--color-eclipse)"></span>
+        </div>
+        <p class="note muted">Contrast is computed at build time (WCAG 2.x) from the hex values in <span class="mono">tokens.json</span>.</p>
+
+        <h3 class="label sub">Roles</h3>
+        <div class="table-scroll"><table class="roles">
+          <thead><tr><th>role</th><th>token</th><th>value</th><th>use</th></tr></thead>
+          <tbody>
+            {roles.map((r) => (
+              <tr>
+                <td class="mono">--role-{r.key}</td>
+                <td class="mono muted">{r.ref}</td>
+                <td><span class="dotchip" style={`background:${r.hex}`} /><span class="mono">{r.hex.toUpperCase()}</span></td>
+                <td class="muted">{r.desc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+
+        <div class="red-rules">
+          <div>
+            <h3 class="label sub">Where the red goes</h3>
+            <ul class="dots">
+              <li><b>Top rule.</b> {tokens.border['top-rule'].$value} on the top edge of every page and before each cold section.</li>
+              <li><b>Labels and indexes.</b> Eyebrows, § marks, 01 / i. numbering.</li>
+              <li><b>One word per headline.</b> The key word, in serif italic.</li>
+              <li><b>Links.</b> 1 px underline, arrows, hover colour.</li>
+              <li><b>One action.</b> Only one red button per screen.</li>
+              <li><b>The eclipse rim.</b> In the mark and the hero art.</li>
+              <li><b>Blood moon.</b> On black, red only as dots or a thin rim.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="label sub" style="color:var(--color-muted)">Never</h3>
+            <ul class="nevers">
+              <li>Large red backgrounds or red sections.</li>
+              <li>Red text on black: {contrast(tokens.color.eclipse.$value, inkHex).toFixed(1)}:1, unreadable.</li>
+              <li>Tints, gradients or a second accent.</li>
+              <li>More than one red element competing in the same view.</li>
+            </ul>
+            <div class="cta-demo">
+              <a class="btn btn-ink" href="#pieces">See the pieces</a>
+              <a class="btn btn-red" href="#voice">The one red button ↗</a>
+              <a class="btn btn-line" href="#type">Secondary →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 TYPE -->
+    <section id="type" class="sec">
+      <header class="sec-head">
+        <p class="label">03 · Type</p>
+        <h2>Geist, with <span class="accent">one italic.</span></h2>
+      </header>
+      <div class="sec-body">
+        <div class="families">
+          {families.map((f) => (
+            <div class="family">
+              <span class="label">{f.key}</span>
+              <p class:list={['specimen', { accent: f.key === 'accent', mono: f.key === 'mono' }]} style={f.key !== 'accent' ? `font-family:var(--font-family-${f.key})` : ''}>
+                {f.key === 'mono' ? '2026 / 12 / 15 · v0.2' : f.key === 'accent' ? 'not reflection.' : 'Aa Gg 01'}
+              </p>
+              <b>{f.name}</b>
+              <span class="mono muted small">{f.stack}</span>
+              {f.desc && <span class="muted small">{f.desc}</span>}
+            </div>
+          ))}
+        </div>
+
+        <h3 class="label sub">Scale</h3>
+        <ol class="scale">
+          {sizes.map((s) => {
+            const display = s.key.startsWith('display');
+            return (
+              <li>
+                <span class="mono muted">{s.key}<br />{s.value}</span>
+                <p style={`font-size:var(--font-size-${s.key});${display ? 'letter-spacing:var(--font-tracking-display);line-height:var(--font-leading-display);font-weight:var(--font-weight-bold)' : ''}`}
+                   class:list={{ mono: s.key === 'meta' }}>
+                  {s.key === 'display-xl' ? <>Source, <span class="accent red">not reflection.</span></> :
+                   s.key === 'display-l' ? 'Light, by origin' :
+                   s.key === 'display-m' ? <>Light over <span class="accent">the night.</span></> :
+                   s.key === 'heading' ? 'Systems that hold under complexity' :
+                   s.key === 'meta' ? '2026 / 12 / 15 · systems · robotics · agents' :
+                   'I like the problems most people walk around. I build the part that has to hold.'}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
+        <dl class="specs mono">
+          {group('font.tracking').map(({ key, token }) => <div><dt>tracking · {key}</dt><dd>{token.$value as string}</dd></div>)}
+          {group('font.leading').map(({ key, token }) => <div><dt>leading · {key}</dt><dd>{String(token.$value)}</dd></div>)}
+          {group('font.weight').map(({ key, token }) => <div><dt>weight · {key}</dt><dd>{String(token.$value)}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <!-- 04 SPACE -->
+    <section id="space" class="sec">
+      <header class="sec-head">
+        <p class="label">04 · Space and surfaces</p>
+        <h2>Air is part of <span class="accent">the brand.</span></h2>
+      </header>
+      <div class="sec-body">
+        <ul class="spaces">
+          {spaces.map((s) => (
+            <li><span class="mono">space-{s.key}</span><span class="bar" style={`width:var(--space-${s.key})`} /><span class="mono muted">{s.value}{s.desc && ` · ${s.desc}`}</span></li>
+          ))}
+        </ul>
+        <div class="surfaces">
+          {radii.map((r) => (
+            <figure><div class="radius" style={`border-radius:var(--radius-${r.key})`} /><figcaption><b class="mono">radius-{r.key}</b><span class="muted small">{r.value}{r.desc && ` · ${r.desc}`}</span></figcaption></figure>
+          ))}
+          <figure><div class="radius hairline" /><figcaption><b class="mono">border-hairline</b><span class="muted small">{tokens.border.hairline.$value} #EAEAEA instead of shadows</span></figcaption></figure>
+          <figure><div class="radius toprule" /><figcaption><b class="mono">border-top-rule</b><span class="muted small">{tokens.border['top-rule'].$description}</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 IMAGE -->
+    <section id="image" class="sec">
+      <header class="sec-head">
+        <p class="label">05 · Image and texture</p>
+        <h2>Line art, <span class="accent">never photos of light.</span></h2>
+      </header>
+      <div class="sec-body">
+        <div class="illos">
+          <figure><div class="illo" set:html={rays(120, 64, 0.3)} /><figcaption><b>Rays</b><span class="muted small">Emitted light: the sun, own work, highlights.</span></figcaption></figure>
+          <figure><div class="illo" set:html={stipple(120, 520, 9)} /><figcaption><b>Stipple</b><span class="muted small">Reflected light: the moon, borrowed, notes after dark.</span></figcaption></figure>
+          <figure><div class="illo" set:html={hatching(120)} /><figcaption><b>Hatching</b><span class="muted small">Structure and depth, systems drawn by hand.</span></figcaption></figure>
+          <figure><div class="illo" set:html={grid(120)} /><figcaption><b>Grid</b><span class="muted small">The interface as ornament, precision against emptiness.</span></figcaption></figure>
+        </div>
+
+        <h3 class="label sub">{tokens.texture.$description}</h3>
+        <div class="textures">
+          <figure>
+            <div class="tex"><div class="tex-grain" style={`background-image:url("${grainURI}")`} /></div>
+            <figcaption><b>Paper grain</b><span class="muted small">Every light surface, always on. Felt, not seen.</span><span class="mono red small">opacity {tex.grain.opacity.$value} · {tex.grain.blend}</span></figcaption>
+          </figure>
+          <figure>
+            <div class="tex"><div class="tex-tone" set:html={screentone(300, 180, 'bl', 12, 2.2)} /></div>
+            <figcaption><b>Screentone</b><span class="muted small">{cap(tex.screentone.rule)}.</span><span class="mono red small">opacity {tex.screentone.opacity.$value} · step {tex.screentone.step} · dot ≤ {tex.screentone.dotMax}</span></figcaption>
+          </figure>
+          <figure>
+            <div class="tex"><div class="tex-ink" set:html={ink(300, 180, 4)} /></div>
+            <figcaption><b>Ink strokes</b><span class="muted small">{cap(tex.ink.rule)}.</span><span class="mono red small">opacity {tex.ink.opacity.$value}</span></figcaption>
+          </figure>
+          <figure>
+            <div class="tex"><div class="tex-shards" set:html={shards(300, 180, 8)} /></div>
+            <figcaption><b>Shards</b><span class="muted small">{cap(tex.shards.rule)}.</span><span class="mono red small">opacity {tex.shards.opacity.$value}</span></figcaption>
+          </figure>
+        </div>
+        <p class="note muted">Texture never touches text: it lives in corners, behind illustrations and in empty space. Cold sections keep the stipple and the blood moon, no extra texture.</p>
+      </div>
+    </section>
+
+    <!-- 06 VOICE (cold) -->
+    <section id="voice" class="sec cold">
+      <header class="sec-head">
+        <p class="label">06 · Voice and tone</p>
+        <h2>{voiceLine.replace(/\.$/, '')}<span class="accent">.</span></h2>
+        <div class="blood-moon" set:html={stipple(260, 1400, 21, 'var(--color-paper)', 0.45)} />
+      </header>
+      <div class="sec-body">
+        <ol class="principles">
+          {principles.map((p, i) => (
+            <li><span class="mono muted">{roman[i]}.</span><div><b>{p.name}</b><p set:html={inline(p.text)} /></div></li>
+          ))}
+        </ol>
+
+        <div class="words">
+          <div><h3 class="label sub">Use</h3><ul>{words.map((w) => <li set:html={inline(w.use)} />)}</ul></div>
+          <div><h3 class="label sub">Avoid</h3><ul class="avoid">{words.map((w) => <li set:html={inline(w.avoid)} />)}</ul></div>
+        </div>
+
+        <h3 class="label sub">Examples</h3>
+        <div class="examples">
+          {examples.map((e) => (
+            <figure><figcaption class="mono muted">{e.label.toLowerCase()}</figcaption><blockquote>{e.text}</blockquote></figure>
+          ))}
+        </div>
+        <p class="note muted">From <span class="mono">brand/voice.md</span>. Edit the examples there.</p>
+      </div>
+    </section>
+
+    <!-- 07 PIECES -->
+    <section id="pieces" class="sec">
+      <header class="sec-head">
+        <p class="label">07 · Pieces by use</p>
+        <h2>One system, <span class="accent">every size.</span></h2>
+        <div class="shards" set:html={shards(360, 120, 14, 5, 1)} />
+      </header>
+      <div class="sec-body">
+        <p class="lead">Every piece the brand needs, with its size, surface and mark placement. Templates arrive in <span class="mono">brand/templates/</span> with the next phase; until then each card shows the composition to follow.</p>
+        <div class="pieces">
+          {pieces.map((p, i) => (
+            <article class="piece">
+              <div class="stage"><PiecePreview piece={p} /></div>
+              <div class="piece-meta">
+                <span class="mono red">{roman[i]}.</span>
+                <div>
+                  <h3>{p.piece} <span class="muted">· {p.where}</span></h3>
+                  <dl class="mono">
+                    <div><dt>size</dt><dd>{p.size}</dd></div>
+                    <div><dt>ratio</dt><dd>{p.ratio}</dd></div>
+                    <div><dt>surface</dt><dd>{p.surface}</dd></div>
+                    <div><dt>template</dt><dd class:list={{ pending: p.template === 'pending' }}>{p.template}</dd></div>
+                  </dl>
+                  <p class="muted small">{p.mark}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="note muted">From <span class="mono">brand/specs.md</span>. Platform sizes change: check them again on the day you make a piece.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-mark" set:html={markLight} />
+    <p class="accent">Own light.</p>
+    <p class="mono muted small">brand {version} · generated from brand/tokens.json · {built}</p>
+  </footer>
+</Base>
+
+<style>
+  /* ---------- frame ---------- */
+  .grain { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: var(--texture-grain-opacity); mix-blend-mode: multiply; }
+  main, .top, .foot { position: relative; z-index: 1; }
+  .small { font-size: var(--font-size-body-s); }
+
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+    height: var(--space-8); padding: 0 var(--space-6);
+    background: color-mix(in srgb, var(--role-bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: var(--border-hairline) solid var(--role-border);
+  }
+  .id { display: flex; align-items: center; gap: 12px; white-space: nowrap; flex-shrink: 0; text-decoration: none; font-weight: var(--font-weight-medium); font-size: 15px; letter-spacing: -0.01em; }
+  .id-mark { width: 28px; height: 28px; }
+  .id-mark :global(svg) { width: 100%; height: 100%; }
+  .top nav { display: flex; gap: var(--space-3); font-family: var(--font-family-mono); font-size: 13px; overflow-x: auto; scrollbar-width: none; }
+  .top nav a { text-decoration: none; white-space: nowrap; }
+  .top nav a .red { font-size: 11px; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center;
+    padding: var(--space-12) var(--space-6);
+    border-bottom: var(--border-hairline) solid var(--role-border);
+    background-image: linear-gradient(var(--color-paper-2) 1px, transparent 1px), linear-gradient(90deg, var(--color-paper-2) 1px, transparent 1px);
+    background-color: var(--role-bg);
+    background-size: var(--space-grid) var(--space-grid);
+  }
+  .hero-tone { position: absolute; left: 0; bottom: 0; width: 560px; opacity: var(--texture-screentone-opacity); pointer-events: none; }
+  .hero-ink { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 50%; opacity: var(--texture-ink-opacity); pointer-events: none; }
+  .hero-copy { position: relative; z-index: 1; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--role-accent); margin-right: 10px; vertical-align: 1px; }
+  h1 {
+    margin: var(--space-4) 0 var(--space-3);
+    font-size: clamp(56px, 8.4vw, var(--font-size-display-xl));
+    line-height: var(--font-leading-display); letter-spacing: var(--font-tracking-display); font-weight: var(--font-weight-bold);
+  }
+  h1 .accent { font-size: 1.08em; display: inline-block; margin-top: 0.04em; }
+  .lede { max-width: 34em; font-size: var(--font-size-body-l); color: var(--role-text-muted); margin: 0 0 var(--space-4); text-wrap: pretty; }
+  .meta { display: grid; gap: 6px; margin: 0; font-size: var(--font-size-meta); }
+  .meta div { display: flex; gap: var(--space-2); }
+  .meta dt { color: var(--role-accent); min-width: 9ch; }
+  .meta dd { margin: 0; color: var(--role-text-muted); }
+  .hero-art { position: relative; justify-self: end; width: min(100%, 560px); margin-right: calc(var(--space-6) * -1.5); }
+
+  /* ---------- sections ---------- */
+  .sec {
+    display: grid; grid-template-columns: minmax(220px, 3fr) minmax(0, 9fr); gap: var(--space-6);
+    padding: var(--space-12) var(--space-6);
+    border-bottom: var(--border-hairline) solid var(--role-border);
+  }
+  .sec-head { position: relative; }
+  .sec-head h2 { margin: var(--space-2) 0 0; font-size: clamp(36px, 3.4vw, var(--font-size-display-m)); text-wrap: balance; line-height: 1; letter-spacing: -0.045em; font-weight: var(--font-weight-bold); position: sticky; top: calc(var(--space-8) + var(--space-4)); }
+  .sec-head .accent { letter-spacing: var(--font-tracking-accent); }
+  .shards { opacity: var(--texture-shards-opacity); margin-top: var(--space-6); max-width: 300px; }
+  .sec-body { min-width: 0; }
+  .lead { font-size: var(--font-size-body-l); max-width: 38em; margin: 0 0 var(--space-6); text-wrap: pretty; }
+  .note { font-size: var(--font-size-body-s); margin: var(--space-3) 0 0; max-width: 46em; }
+  .sub { margin: var(--space-8) 0 var(--space-3); font-weight: var(--font-weight-regular); }
+  figure { margin: 0; }
+  figcaption { display: grid; gap: 2px; margin-top: var(--space-2); }
+  figcaption b { font-weight: var(--font-weight-medium); }
+  figcaption .mono { font-size: var(--font-size-meta); }
+
+  /* mark */
+  .marks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+  .tile-art, .clear { aspect-ratio: 1; border: var(--border-hairline) solid var(--role-border); display: grid; place-items: center; background: var(--role-bg); }
+  .tile-art :global(svg) { width: 52%; height: auto; }
+  .ink-tile .tile-art { background: var(--role-bg-cold); border-color: var(--role-bg-cold); }
+  .avatar-crop { border-radius: var(--radius-round); }
+  .clear-box { position: relative; width: 62%; aspect-ratio: 1; outline: 1px dashed var(--role-accent); outline-offset: 0; display: grid; place-items: center; background: repeating-linear-gradient(135deg, transparent 0 5px, var(--color-line) 5px 6px); }
+  .clear-mark { width: 62%; background: var(--role-bg); }
+  .clear-mark :global(svg) { width: 100%; height: auto; }
+  .sizes { display: flex; align-items: flex-end; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-6); padding-top: var(--space-4); border-top: var(--border-hairline) solid var(--role-border); }
+  .size { display: grid; gap: var(--space-1); justify-items: start; font-size: var(--font-size-meta); }
+  .size :global(svg) { width: 100%; height: 100%; }
+  .sizes .note { flex-basis: 100%; }
+  .nevers { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-1); color: var(--role-text-muted); font-size: var(--font-size-body-s); }
+  .nevers li::before { content: '×'; margin-right: var(--space-2); color: var(--role-text); }
+
+  /* palette */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: var(--space-3); }
+  .chip { height: 128px; display: flex; align-items: flex-end; padding: 12px; border: var(--border-hairline) solid var(--color-ink); }
+  .chip span { font-size: var(--font-size-meta); color: var(--color-paper); }
+  .chip.light { border-color: var(--role-border); }
+  .chip.light span { color: var(--color-ink); }
+  .swatch b { font-family: var(--font-family-mono); font-weight: var(--font-weight-medium); font-size: var(--font-size-body-s); }
+  .ratio { color: var(--role-text); }
+  .ratio em { font-style: normal; color: var(--role-text-muted); margin-left: 4px; }
+  .desc { font-size: 13px; margin-top: 4px; line-height: 1.4; }
+  .proportion { display: flex; height: 36px; margin-top: var(--space-6); border: var(--border-hairline) solid var(--role-border); }
+  .proportion span { display: flex; align-items: center; padding: 0 10px; }
+  .proportion i { font-style: normal; font-size: var(--font-size-meta); white-space: nowrap; }
+  .table-scroll { overflow-x: auto; }
+  .roles { width: 100%; border-collapse: collapse; font-size: var(--font-size-body-s); }
+  .roles th { text-align: left; font-family: var(--font-family-mono); font-size: var(--font-size-meta); font-weight: var(--font-weight-regular); color: var(--role-text-muted); padding: 0 var(--space-2) var(--space-1) 0; border-bottom: var(--border-hairline) solid var(--color-ink); }
+  .roles td { padding: 10px var(--space-2) 10px 0; border-bottom: var(--border-hairline) solid var(--role-border); vertical-align: top; }
+  .roles td.mono { font-size: 13px; white-space: nowrap; }
+  .roles td:nth-child(3) { white-space: nowrap; }
+  .dotchip { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--color-line); margin-right: 8px; vertical-align: -1px; }
+  .red-rules { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  .dots { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: var(--font-size-body-s); color: var(--role-text-muted); }
+  .dots li { position: relative; padding-left: var(--space-3); }
+  .dots li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 7px; height: 7px; border-radius: 50%; background: var(--role-accent); }
+  .dots b { color: var(--role-text); font-weight: var(--font-weight-medium); }
+  .red-rules .nevers { margin-top: 0; }
+  .cta-demo { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-4); padding: var(--space-3); border: var(--border-hairline) solid var(--role-border); background: var(--role-bg-subtle); }
+  .btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: var(--radius-button); font-size: 15px; font-weight: var(--font-weight-medium); text-decoration: none; border: var(--border-hairline) solid transparent; }
+  .btn-ink { background: var(--color-ink); color: var(--color-paper); }
+  .btn-red { background: var(--color-eclipse); color: var(--color-paper); font-family: var(--font-family-mono); font-size: 14px; font-weight: var(--font-weight-regular); }
+  .btn-line { border-color: var(--role-border); background: var(--role-bg); }
+  .btn-ink:hover, .btn-red:hover { color: var(--color-paper); opacity: .9; }
+
+  /* type */
+  .families { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+  .family { display: grid; align-content: start; gap: 4px; padding: var(--space-3); border: var(--border-hairline) solid var(--role-border); background: var(--role-bg); }
+  .specimen { margin: var(--space-3) 0 var(--space-2); font-size: 44px; line-height: 1; letter-spacing: -0.04em; min-height: 1.1em; }
+  .specimen.mono { font-size: 18px; letter-spacing: 0; align-self: end; }
+  .family b { font-weight: var(--font-weight-medium); }
+  .family .small { font-size: 12px; line-height: 1.4; }
+  .scale { list-style: none; padding: 0; margin: 0; }
+  .scale li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--space-3); align-items: baseline; padding: var(--space-2) 0; border-bottom: var(--border-hairline) solid var(--role-border); }
+  .scale li > span { font-size: var(--font-size-meta); line-height: 1.4; }
+  .scale p { margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
+  .specs { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-1) var(--space-3); margin: var(--space-4) 0 0; font-size: var(--font-size-meta); }
+  .specs div { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--role-border); padding: 4px 0; }
+  .specs dt { color: var(--role-text-muted); } .specs dd { margin: 0; }
+
+  /* space */
+  .spaces { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .spaces li { display: grid; grid-template-columns: 90px auto 1fr; gap: var(--space-2); align-items: center; font-size: var(--font-size-meta); }
+  .bar { height: 12px; background: var(--color-ink); }
+  .spaces li:last-child .bar { background: repeating-linear-gradient(90deg, var(--color-ink) 0 1px, transparent 1px 4px); outline: 1px solid var(--color-ink); outline-offset: -1px; }
+  .surfaces { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); margin-top: var(--space-6); }
+  .radius { height: 96px; border: var(--border-hairline) solid var(--color-ink); background: var(--role-bg-subtle); }
+  .radius.hairline { border-color: var(--color-line); background: var(--role-bg); }
+  .radius.toprule { border: var(--border-hairline) solid var(--role-border); border-top: var(--border-top-rule) solid var(--role-accent); background: var(--role-bg); }
+  .surfaces figcaption b { font-size: 13px; }
+  .surfaces .small { font-size: 12px; line-height: 1.4; }
+
+  /* image */
+  .illos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+  .illo { aspect-ratio: 1; display: grid; place-items: center; }
+  .illo :global(svg) { width: 86%; height: auto; }
+  .illos .small, .textures .small { font-size: 13px; line-height: 1.4; }
+  .textures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+  .tex { position: relative; aspect-ratio: 5/3; border: var(--border-hairline) solid var(--role-border); overflow: hidden; background: var(--role-bg); }
+  .tex > div { position: absolute; inset: 0; }
+  .tex :global(svg) { width: 100%; height: 100%; }
+  .tex-grain { opacity: calc(var(--texture-grain-opacity) * 3); mix-blend-mode: multiply; }
+  .tex-tone { opacity: var(--texture-screentone-opacity); }
+  .tex-ink { opacity: calc(var(--texture-ink-opacity) * 2); }
+  .tex-shards { opacity: var(--texture-shards-opacity); }
+
+  /* voice: cold section */
+  .cold {
+    background: var(--role-bg-cold); color: var(--role-text-on-cold);
+    border-top: var(--border-top-rule) solid var(--role-accent); border-bottom: 0;
+  }
+  .cold .muted { color: var(--role-text-muted-on-cold); }
+  .blood-moon { width: min(100%, 260px); aspect-ratio: 1; margin-top: var(--space-8); border-radius: 50%; border: 1px solid var(--color-eclipse); }
+  .principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); }
+  .principles li { display: grid; grid-template-columns: 44px 1fr; padding-top: var(--space-2); border-top: var(--border-hairline) solid color-mix(in srgb, var(--color-paper) 15%, var(--role-bg-cold)); }
+  .principles b { font-weight: var(--font-weight-medium); font-size: var(--font-size-body-l); }
+  .principles p { margin: 6px 0 0; color: var(--role-text-muted-on-cold); font-size: var(--font-size-body-s); }
+  .principles :global(code) { color: var(--role-text-on-cold); }
+  .words { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  .words ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-1); font-size: var(--font-size-body-l); }
+  .words .avoid li { color: var(--role-text-muted-on-cold); text-decoration: line-through; text-decoration-color: var(--color-muted); text-decoration-thickness: 1px; }
+  .examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); }
+  .examples figure { padding: var(--space-3); border: var(--border-hairline) solid color-mix(in srgb, var(--color-paper) 15%, var(--role-bg-cold)); display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-2); }
+  .examples figcaption { margin: 0; font-size: var(--font-size-meta); }
+  .examples blockquote { margin: 0; font-size: var(--font-size-body-l); line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
+  .examples figure:first-child blockquote { font-family: var(--font-family-accent); font-style: italic; font-size: 28px; line-height: 1.15; }
+
+  /* pieces */
+  .pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-6) var(--space-4); }
+  .stage { container-type: inline-size; height: 220px; display: grid; place-items: center; background: var(--role-bg-subtle); border: var(--border-hairline) solid var(--role-border); padding: var(--space-2); }
+  .piece-meta { display: grid; grid-template-columns: 44px 1fr; margin-top: var(--space-2); }
+  .piece-meta .red { font-size: var(--font-size-meta); padding-top: 4px; }
+  .piece h3 { margin: 0; font-size: var(--font-size-body); font-weight: var(--font-weight-medium); }
+  .piece h3 .muted { font-weight: var(--font-weight-regular); }
+  .piece dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2px var(--space-2); margin: var(--space-1) 0; font-size: var(--font-size-meta); }
+  .piece dl div { display: flex; gap: 8px; }
+  .piece dt { color: var(--role-text-muted); }
+  .piece dd { margin: 0; white-space: nowrap; }
+  .piece dl { grid-template-columns: auto auto; justify-content: start; column-gap: var(--space-4); }
+  .piece dd.pending { color: var(--role-accent); }
+  .piece p { margin: 0; font-size: 13px; line-height: 1.4; }
+
+  /* footer */
+  .foot { display: grid; justify-items: start; gap: var(--space-1); padding: var(--space-12) var(--space-6) var(--space-8); }
+  .foot-mark { width: 44px; }
+  .foot-mark :global(svg) { width: 100%; height: auto; }
+  .foot .accent { font-size: var(--font-size-heading); margin: var(--space-2) 0 0; }
+  .foot p { margin: 0; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1080px) {
+    .sec { grid-template-columns: 1fr; gap: var(--space-4); }
+    .sec-head h2 { position: static; }
+    .shards, .blood-moon { display: none; }
+    .families, .illos, .textures, .marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding-top: var(--space-8); }
+    .hero-art { justify-self: center; margin: var(--space-6) 0 0; width: 80%; }
+    .red-rules, .words, .principles { grid-template-columns: 1fr; }
+    .top { padding: 0 var(--space-2); }
+    .top .id .mono { display: none; }
+    .sec { padding: var(--space-8) var(--space-2); }
+    .hero { padding-inline: var(--space-2); }
+    .roles th:nth-child(2), .roles td:nth-child(2) { display: none; }
+    .sec-head h2 { font-size: 40px; }
+  }
+</style>

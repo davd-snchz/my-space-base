@@ -1,0 +1,141 @@
+---
+// Mini composition of one piece from brand/specs.md, drawn with the live tokens.
+import { asset, aspect, type Piece } from '../lib/brand';
+import { screentone, stipple, rays } from '../lib/art';
+
+interface Props { piece: Piece }
+const { piece } = Astro.props;
+const ratio = aspect(piece.ratio);
+const night = piece.surface.startsWith('night');
+const mark = asset(night ? 'mark-eclipse-dark.svg' : 'mark-eclipse-light.svg');
+const small = asset('mark-eclipse-small.svg');
+const id = piece.id;
+---
+<div class:list={['frame', id, { night }]} style={`--ratio:${ratio}`} role="img" aria-label={`${piece.piece} preview, ${piece.size}`}>
+  {id === 'avatar' && (
+    <>
+      <div class="crop" />
+      <div class="m center" style="width:44%" set:html={mark} />
+    </>
+  )}
+  {(id === 'banner-linkedin' || id === 'banner-x') && (
+    <>
+      <div class="grid-bg" />
+      <div class="tone tr" set:html={screentone(260, 120, 'tr', 10, 1.6)} />
+      <div class="avatar-zone" style={`width:${id === 'banner-x' ? 30 : 36}%`}><span>avatar</span></div>
+      <div class="banner-copy" style={`left:${id === 'banner-x' ? 33 : 39}%`}>
+        <b>Source,</b> <span class="accent red">not reflection.</span>
+        <small class="mono">systems · robotics · agents</small>
+      </div>
+      <div class="m" style="right:5%;top:50%;translate:0 -50%;height:46%;aspect-ratio:1" set:html={mark} />
+    </>
+  )}
+  {(id === 'social-preview' || id === 'og' || id === 'thumbnail') && (
+    <>
+      <div class="grid-bg" />
+      <div class="tone bl" set:html={screentone(220, 140, 'bl', 10, 1.6)} />
+      <div class="m" style="left:6%;top:9%;height:13%;aspect-ratio:1" set:html={mark} />
+      <div class="og-copy">
+        <span class="kicker mono">{id === 'thumbnail' ? 'talk · 2026' : id === 'og' ? 'web · notes' : 'repo'}</span>
+        <b>Source, <span class="accent red">not reflection.</span></b>
+      </div>
+    </>
+  )}
+  {id === 'post' && (
+    <>
+      <div class="tone tr" set:html={screentone(200, 200, 'tr', 10, 1.6)} />
+      <div class="crop34" />
+      <div class="post-copy"><b>Most code is <span class="accent">reflected light.</span></b></div>
+      <div class="m" style="left:8%;bottom:6%;width:11%;aspect-ratio:1" set:html={mark} />
+    </>
+  )}
+  {id === 'story' && (
+    <>
+      <div class="safe top" /><div class="safe bottom" />
+      <div class="moon" set:html={stipple(200, 900, 5, 'var(--color-paper)', 0.5)} />
+      <div class="story-copy"><span class="mono">notes · after dark</span></div>
+    </>
+  )}
+  {id === 'highlight' && (
+    <div class="hl"><div class="hl-ring" set:html={rays(120, 40, 0.28)} /></div>
+  )}
+  {id === 'card' && (
+    <>
+      <div class="tone bl" set:html={screentone(160, 120, 'bl', 9, 1.4)} />
+      <div class="m center" style="width:22%" set:html={mark} />
+    </>
+  )}
+  {id === 'slides' && (
+    <>
+      <div class="slide-copy"><span class="mono red">§ 02</span><b>Light over <span class="accent">the night.</span></b></div>
+      <div class="m" style="left:5%;bottom:7%;height:9%;aspect-ratio:1" set:html={mark} />
+      <div class="slide-art" set:html={rays(160, 56, 0.3)} />
+    </>
+  )}
+  {id === 'favicon' && (
+    <div class="fav">
+      {[16, 32, 48].map((s) => <div style={`width:${s}px`} set:html={small} />)}
+    </div>
+  )}
+  {id === 'cv' && (
+    <>
+      <div class="m" style="left:9%;top:6%;width:8%;aspect-ratio:1" set:html={mark} />
+      <div class="cv-copy">
+        <b>David Sánchez</b><span class="accent red">Software engineer</span>
+        {Array.from({ length: 7 }, (_, i) => <i style={`width:${92 - ((i * 23) % 40)}%`} />)}
+      </div>
+    </>
+  )}
+</div>
+
+<style>
+  .frame {
+    --h: 186px;
+    position: relative;
+    height: min(var(--h), calc(100cqw / var(--ratio)));
+    aspect-ratio: var(--ratio);
+    max-width: 100%;
+    background: var(--color-paper);
+    border: var(--border-hairline) solid var(--color-line);
+    overflow: hidden;
+    container-type: size;
+    color: var(--color-ink);
+  }
+  .frame.night { background: var(--role-bg-cold); color: var(--role-text-on-cold); border-color: var(--color-ink); }
+  .m { position: absolute; }
+  .m :global(svg) { width: 100%; height: 100%; }
+  .m.center { left: 50%; top: 50%; translate: -50% -50%; aspect-ratio: 1; }
+  .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px); background-size: 8cqh 8cqh; opacity: .7; }
+  .tone { position: absolute; width: 55%; opacity: var(--texture-screentone-opacity); pointer-events: none; }
+  .tone :global(svg) { width: 100%; height: auto; }
+  .tone.tr { right: 0; top: 0; } .tone.bl { left: 0; bottom: 0; }
+  .crop { position: absolute; inset: 4%; border-radius: var(--radius-round); border: 1px dashed var(--color-line); }
+  .avatar-zone { position: absolute; left: 0; bottom: 0; height: 100%; background: repeating-linear-gradient(135deg, transparent 0 4px, var(--color-line) 4px 5px); display: flex; align-items: flex-end; padding: 4cqh; }
+  .avatar-zone span, .kicker, .story-copy span { font-family: var(--font-family-mono); font-size: max(8px, 6cqh); letter-spacing: var(--font-tracking-label); text-transform: uppercase; color: var(--color-muted); }
+  .banner-copy { position: absolute; top: 50%; translate: 0 -50%; font-size: 16cqh; line-height: 1.05; letter-spacing: -0.03em; }
+  .banner-copy b { font-weight: var(--font-weight-bold); }
+  .banner-copy small { display: block; font-size: max(7px, 7cqh); letter-spacing: var(--font-tracking-label); color: var(--color-muted); margin-top: 4cqh; }
+  .og-copy { position: absolute; left: 6%; bottom: 12%; right: 8%; display: grid; gap: 3cqh; }
+  .og-copy b { font-size: 13cqh; line-height: 1; letter-spacing: -0.04em; font-weight: var(--font-weight-bold); }
+  .crop34 { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; aspect-ratio: 3/4; width: 100%; height: auto; max-height: 100%; border-block: 1px dashed var(--color-eclipse); opacity: .5; }
+  .post-copy { position: absolute; left: 8%; right: 10%; top: 32%; font-size: 9.5cqh; line-height: 1; letter-spacing: -0.04em; }
+  .post-copy b { font-weight: var(--font-weight-bold); }
+  .safe { position: absolute; left: 0; right: 0; height: 13%; border-color: var(--color-muted); border-style: dashed; border-width: 0; }
+  .safe.top { top: 0; border-bottom-width: 1px; } .safe.bottom { bottom: 0; border-top-width: 1px; }
+  .moon { position: absolute; left: 12%; right: 12%; top: 50%; translate: 0 -50%; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--color-eclipse); }
+  .story-copy { position: absolute; left: 0; right: 0; bottom: 18%; text-align: center; }
+  .story-copy span { color: var(--role-text-muted-on-cold); font-size: max(7px, 3cqh); }
+  .hl { position: absolute; inset: 0; display: grid; place-items: center; }
+  .hl-ring { width: 74%; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--color-ink); padding: 14%; }
+  .fav :global(svg) { width: 100%; height: auto; }
+  .fav { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 18%; }
+  .slide-copy { position: absolute; left: 5%; top: 14%; display: grid; gap: 4cqh; }
+  .slide-copy > span { font-size: max(8px, 5cqh); }
+  .slide-copy b { font-size: 14cqh; line-height: .95; letter-spacing: -0.045em; font-weight: var(--font-weight-bold); max-width: 9ch; }
+  .slide-art { position: absolute; right: 4%; top: 50%; translate: 0 -50%; height: 74%; aspect-ratio: 1; }
+  .cv-copy { position: absolute; left: 9%; right: 9%; top: 20%; display: grid; gap: 2.4cqh; }
+  .cv-copy b { font-size: 4.6cqh; letter-spacing: -0.03em; }
+  .cv-copy > span { font-size: 3.6cqh; margin-top: -1.6cqh; }
+  .cv-copy i { display: block; height: 1.2cqh; background: var(--color-line); }
+  .cv-copy i:nth-of-type(3) { margin-top: 2cqh; }
+</style>

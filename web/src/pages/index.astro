@@ -1,0 +1,11 @@
+---
+// Placeholder until the portfolio (Phase 4). Only /brand is built for now.
+import Base from '../layouts/Base.astro';
+import { asset } from '../lib/brand';
+---
+<Base title="David Sánchez">
+  <main style="min-height:90vh;display:grid;place-content:center;gap:var(--space-3);justify-items:center">
+    <div style="width:64px" set:html={asset('mark-eclipse-light.svg')} />
+    <p class="accent" style="font-size:var(--font-size-heading);margin:0">Own light.</p>
+  </main>
+</Base>

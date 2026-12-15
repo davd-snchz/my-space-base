@@ -86,6 +86,12 @@ so the brand outlives any single one of them.
   the engineer's craft as part of the self.
 - **Interface as ornament.** Small mono labels, dates, data bars, grids (Vercel,
   Japanese editorial layouts). Precision against emptiness.
+- **Textured day.** Light surfaces carry a quiet texture: paper grain everywhere,
+  manga screentone fading from one corner, faint ink strokes behind the hero art,
+  fractured shards under section titles. Texture never crosses text.
+- **Chosen direction: D2, Source × Eclipse.** Vercel-like grid and Geist type,
+  Instrument Serif italic for one key phrase, eclipse mark with a red rim.
+  Values live in `brand/tokens.json`; marks in `brand/assets/`.
 - **Primary web reference:** vercel.com (grid, clean sans + mono, restraint; its light mode is the closer match now).
   Secondary for type mixing and space: yeezy.com, dontoliver.com, northgarden.com/work,
   showstudio.com.

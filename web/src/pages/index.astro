@@ -120,6 +120,8 @@ const traits = (Object.keys(traitInfo) as Trait[]).map((t) => ({
   .hero-ink { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 50%; opacity: var(--texture-ink-opacity); pointer-events: none; }
   .hero-tone :global(svg), .hero-ink :global(svg), .hero-art :global(svg) { width: 100%; height: auto; }
   .hero-copy { position: relative; z-index: 1; }
+  /* The statement is a full sentence: one step below the display size of page titles. */
+  .hero h1.display { font-size: clamp(40px, 5vw, var(--font-size-display-l)); }
   .ctas { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-4); }
   .avail { margin-top: var(--space-3); }
   .hero-art { position: relative; max-width: 520px; justify-self: end; width: 100%; }

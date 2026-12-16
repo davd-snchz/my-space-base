@@ -2,10 +2,10 @@ name: web
 
 on:
   pull_request:
-    paths: ['web/**', 'brand/**', 'content/**', '.github/workflows/web.yml']
+    paths: ['web/**', 'brand/**', 'content/**', 'Dockerfile', '.dockerignore', 'compose.yaml', '.github/workflows/web.yml']
   push:
     branches: [main]
-    paths: ['web/**', 'brand/**', 'content/**', '.github/workflows/web.yml']
+    paths: ['web/**', 'brand/**', 'content/**', 'Dockerfile', '.dockerignore', 'compose.yaml', '.github/workflows/web.yml']
 
 jobs:
   check:
@@ -24,3 +24,11 @@ jobs:
       # Colours only from brand/tokens.json, types and content schemas valid.
       - run: npm run check
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The image must keep building: tokens + astro build + nginx.
+      - run: docker build -t my-space-base .
+      - run: docker compose config -q

@@ -33,7 +33,7 @@ Edit `copy.json`. Each piece holds a list; every entry renders
 | social-preview | 1280×640 | kicker, title, desc, art |
 | og | 1200×630 | kicker, title, desc, art |
 | thumbnail | 1280×720 | kicker, title, desc, art |
-| post | 1080×1350 | kicker, title, body, page, art (shards), size |
+| post | 1080×1350 | kicker, title, body, page, size |
 | story | 1080×1920 | kicker, title, body |
 | highlight | 1080×1920 | icon |
 

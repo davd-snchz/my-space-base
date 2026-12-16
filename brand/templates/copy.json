@@ -21,7 +21,7 @@
   ],
   "post": [
     { "name": "reflected-light", "kicker": "notes · 01", "title": "Most code is *reflected light.*", "body": "This week I deleted a layer I had copied for a year. The system got simpler.", "page": "01 / 03" },
-    { "name": "launch", "kicker": "build log", "title": "I built my brand *like a system.*", "body": "One repo. Tokens in, banners and site out.", "art": true, "size": 96 }
+    { "name": "launch", "kicker": "build log", "title": "I built my brand *like a system.*", "body": "One repo. Tokens in, banners and site out.", "size": 96 }
   ],
   "story": [
     { "name": "after-dark", "kicker": "notes · after dark", "title": "The other side\nis *still yours.*", "body": "New note on the blog." }

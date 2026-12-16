@@ -8,7 +8,6 @@ export default {
     return `
 <div class="piece day" style="width:1080px;height:1350px">
   ${layer('tone', art.screentone(560, 560, 'tr', 13, 4), 'right:0;top:0;width:560px;height:560px')}
-  ${d.art ? layer('art', art.shards(720, 280, d.seed ?? 3, 6, -1), `left:${pad}px;top:${pad + 40}px;width:720px;height:280px;opacity:.45`) : ''}
   <div class="layer" style="left:${pad}px;top:${pad}px"><span class="mono muted" style="font-size:22px">${md(d.kicker)}</span></div>
   <div class="layer" style="left:${pad}px;right:${pad + 40}px;top:470px">
     <h1 class="display" style="font-size:${d.size ?? 92}px">${md(d.title, 'accent red')}</h1>

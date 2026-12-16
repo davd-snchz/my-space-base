@@ -17,7 +17,7 @@ const skills = (await published('skills')).sort((a, b) => a.data.order - b.data.
 
     <section class="section">
       <div class="wrap">
-        <SectionHead index="01" label="Experience" title="Roles" seed={4} />
+        <SectionHead index="01" label="Experience" title="Roles" />
         {experience.length ? (
           <ul class="rows">
             {experience.map((e) => (
@@ -39,7 +39,7 @@ const skills = (await published('skills')).sort((a, b) => a.data.order - b.data.
 
     <section class="section">
       <div class="wrap">
-        <SectionHead index="02" label="Education" title="Education" seed={9} />
+        <SectionHead index="02" label="Education" title="Education" />
         {education.length ? (
           <ul class="rows">
             {education.map((e) => (
@@ -60,7 +60,7 @@ const skills = (await published('skills')).sort((a, b) => a.data.order - b.data.
 
     <section class="section">
       <div class="wrap">
-        <SectionHead index="03" label="Skills" title="Tools I reach for" seed={15} />
+        <SectionHead index="03" label="Skills" title="Tools I reach for" />
         {skills.length ? (
           <div class="skills">
             {skills.map((g) => (

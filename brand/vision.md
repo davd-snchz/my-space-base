@@ -87,8 +87,8 @@ so the brand outlives any single one of them.
 - **Interface as ornament.** Small mono labels, dates, data bars, grids (Vercel,
   Japanese editorial layouts). Precision against emptiness.
 - **Textured day.** Light surfaces carry a quiet texture: paper grain everywhere,
-  manga screentone fading from one corner, faint ink strokes behind the hero art,
-  fractured shards under section titles. Texture never crosses text.
+  manga screentone fading from one corner, faint ink strokes behind the hero art.
+  Section titles stand alone, with no texture beside them. Texture never crosses text.
 - **Orbit (the one pointer motion).** On the web, the hero eclipse leans toward the
   cursor and the light escapes on the other side. A small moon orbits the cursor; when
   the cursor rests it closes into a tiny eclipse with the red rim on the escaping edge.

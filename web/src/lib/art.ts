@@ -63,23 +63,6 @@ export function grid(size = 120, cell = 15) {
   return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><g stroke="var(--color-line)">${l.join('')}</g><rect x="0.5" y="0.5" width="${size - 1}" height="${size - 1}" fill="none" stroke="var(--color-ink)"/></svg>`;
 }
 
-/** Shards under section titles: <= 7 pieces, one may be red. */
-export function shards(w = 360, h = 140, seed = 3, count = 6, redIndex = 3) {
-  const r = rng(seed), out: string[] = [];
-  for (let i = 0; i < Math.min(count, 7); i++) {
-    const x = r() * w * 0.8, y = 10 + r() * (h - 20), len = 60 + r() * 140, ang = -0.35 + r() * 0.5, thick = 0.6 + r() * 4;
-    const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
-    const nx = -Math.sin(ang) * thick, ny = Math.cos(ang) * thick;
-    const red = i === redIndex;
-    out.push(
-      red
-        ? `<polygon points="${f(x)},${f(y)} ${f(x2)},${f(y2)} ${f(x2 - nx * 0.2)},${f(y2 - ny * 0.2)} ${f(x + nx * 1.6)},${f(y + ny * 1.6)}" fill="var(--color-eclipse)"/>`
-        : `<polyline points="${f(x)},${f(y)} ${f(x2)},${f(y2)} ${f(x2 - nx * 3)},${f(y2 - ny * 3 + 2)}" fill="none" stroke="var(--color-ink)" stroke-width="0.7"/>`,
-    );
-  }
-  return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${out.join('')}</svg>`;
-}
-
 /** Faint ink strokes behind hero art. Max one red stroke. */
 export function ink(w = 520, h = 360, seed = 11, red = true) {
   const r = rng(seed), p: string[] = [];

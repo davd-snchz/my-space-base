@@ -1,0 +1,16 @@
+---
+// Picks a piece of the illustration language for a project, from its first trait.
+// systems -> hatching (structure), agents -> grid (interface), community -> rays (light that spreads),
+// real problems -> rays with a red arc. Night projects get stipple (after dark).
+import { hatching, grid, rays, stipple } from '../lib/art';
+interface Props { traits: string[]; tone: 'day' | 'night'; size?: number; seed?: number }
+const { traits, tone, size = 140, seed = 7 } = Astro.props;
+const t = traits[0];
+const svg =
+  tone === 'night' ? stipple(size, 520, seed, 'var(--color-paper)') :
+  t === 'systems' ? hatching(size, 6) :
+  t === 'agents' ? grid(size, 14) :
+  t === 'real-problems' ? rays(size, 72, 0.28, 6) :
+  rays(size, 64, 0.3);
+---
+<div class="project-art" set:html={svg} />

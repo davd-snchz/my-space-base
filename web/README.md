@@ -1,12 +1,28 @@
 # web
 
-Astro site. For now only `/brand` (the brand system) and a placeholder home.
+Astro site: the portfolio (generated from `/content`) and `/brand` (generated from `/brand`).
 
 ```sh
 npm install
 npm run dev     # builds tokens, then astro dev
-npm run build   # builds tokens, then the static site in dist/
+npm run build   # builds tokens, then the static site in dist/ (drafts hidden)
+npm run build:preview  # same, with draft content
+npm run check   # no hard-coded colours + astro check (types and content schemas)
 ```
+
+## Pages
+
+| Route | Source |
+|---|---|
+| `/` | `profile.yml`, featured projects, latest activities and roles |
+| `/projects`, `/projects/<id>` | `content/projects/*.md` |
+| `/experience` | `experience.yml`, `education.yml`, `skills.yml` |
+| `/activities`, `/activities/<id>` | `content/activities/*.md` |
+| `/contact` | `profile.yml` |
+| `/brand` | `brand/` |
+
+Schemas live in `src/content.config.ts`; field docs in `content/README.md`.
+`scripts/check-colors.mjs` fails CI if a colour is written anywhere but `tokens.json`.
 
 ## How `/brand` is generated
 

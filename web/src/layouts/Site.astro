@@ -1,0 +1,53 @@
+---
+// Portfolio layout: Base (fonts, tokens, meta) + header, grain, footer.
+import Base from './Base.astro';
+import '../styles/site.css';
+import { asset } from '../lib/brand';
+import { grainURI } from '../lib/art';
+import { profile } from '../lib/content';
+
+interface Props { title?: string; description?: string; cold?: boolean }
+const p = await profile();
+const { title, description = p.lede, cold = false } = Astro.props;
+const fullTitle = title ? `${title} · ${p.name}` : `${p.name} · ${p.role}`;
+
+const nav = [
+  ['/projects', 'work'], ['/experience', 'experience'], ['/activities', 'activities'], ['/contact', 'contact'],
+] as const;
+const here = Astro.url.pathname.replace(/\/$/, '');
+const mark = asset(cold ? 'mark-eclipse-dark.svg' : 'mark-eclipse-light.svg');
+const year = new Date().getFullYear();
+const social = Object.entries(p.links).filter(([, v]) => v) as [string, string][];
+---
+<Base title={fullTitle} description={description}>
+  {!cold && <div class="grain" style={`background-image:url("${grainURI}")`} aria-hidden="true"></div>}
+  <div class:list={['page', { cold }]}>
+    <header class="site-top">
+      <div class="wrap">
+        <a class="site-id" href="/" aria-label={`${p.name}, home`}>
+          <span class="mark" set:html={mark} />
+          <span class="name">{p.name}</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          {nav.map(([href, name], i) => (
+            <a href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>
+              <span class="red">{String(i + 1).padStart(2, '0')}</span> {name}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <p class="mono small muted" style="margin:0">© {year} {p.name} · <span class="accent" style="font-size:var(--font-size-body)">Own light.</span></p>
+        <nav aria-label="Elsewhere">
+          {social.map(([k, v]) => <a href={v} rel="me noopener">{k}</a>)}
+          {p.email && <a href={`mailto:${p.email}`}>email</a>}
+        </nav>
+      </div>
+    </footer>
+  </div>
+</Base>

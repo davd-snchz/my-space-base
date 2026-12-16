@@ -1,0 +1,17 @@
+# Who you are, in one place. Used by the home hero, the footer, contact and SEO.
+# Statement: wrap the accent phrase in *asterisks*; its last word turns red.
+name: David Sánchez
+role: AI agents and systems engineer
+statement: I build systems *with my own light.*
+lede: >-
+  I build AI agents that talk, coordinate with each other and act in the real world.
+  Third-year Computer Engineering student at the University of Córdoba.
+location: Córdoba, Spain
+email: davidsanchezpalomino200603@gmail.com
+availability: Open to internships and research programs where AI agents meet the real world.
+links:
+  github: https://github.com/davd-snchz
+  linkedin: https://www.linkedin.com/in/davidsanchezpalomino
+  x: https://x.com/davd_snchz
+  instagram: ""            # private (@davd.sanchz): not linked on purpose
+cv: ""                     # path or URL to the CV PDF, once it exists

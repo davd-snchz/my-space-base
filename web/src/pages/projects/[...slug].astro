@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import ProjectArt from '../../components/ProjectArt.astro';
+import { range, traitInfo } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const { published } = await import('../../lib/content');
+  const all = (await published('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((project, i) => ({ params: { slug: project.id }, props: { project, next: all[(i + 1) % all.length] } }));
+}
+
+const { project, next } = Astro.props;
+const d = project.data;
+const night = d.tone === 'night';
+const { Content } = await render(project);
+const links = Object.entries(d.links).filter(([, v]) => v) as [string, string][];
+---
+<Site title={d.title} description={d.summary} cold={night}>
+  <main>
+    <article>
+      <header class="head">
+        <div class="wrap head-in">
+          <div>
+            <p class="label"><a href="/projects">Work</a> / {d.status}{d.draft && ' · draft'}</p>
+            <h1 class="display">{d.title}</h1>
+            <p class="lede">{d.summary}</p>
+          </div>
+          <div class="art"><ProjectArt traits={d.traits} tone={d.tone} size={220} seed={11} /></div>
+        </div>
+        <div class="wrap">
+          <dl class="facts">
+            <div><dt class="meta">When</dt><dd class="mono small">{range(d.start, d.end)}</dd></div>
+            {d.role && <div><dt class="meta">Role</dt><dd>{d.role}</dd></div>}
+            {d.traits.length > 0 && <div><dt class="meta">Proves</dt><dd>{d.traits.map((t) => traitInfo[t].name).join(' · ')}</dd></div>}
+            {links.length > 0 && <div><dt class="meta">Links</dt><dd class="mono small">{links.map(([k, v]) => <a href={v}>{k} ↗</a>)}</dd></div>}
+          </dl>
+          {d.stack.length > 0 && <ul class="tags">{d.stack.map((s) => <li>{s}</li>)}</ul>}
+        </div>
+      </header>
+      <div class="wrap body"><div class="prose"><Content /></div></div>
+    </article>
+    {next && next.id !== project.id && (
+      <nav class="wrap next" aria-label="Next project">
+        <span class="meta">Next</span> <a href={`/projects/${next.id}`}>{next.data.title} →</a>
+      </nav>
+    )}
+  </main>
+</Site>
+<style>
+  .head { padding: var(--space-12) 0 var(--space-6); border-bottom: var(--border-hairline) solid var(--role-border); }
+  :global(.cold) .head { border-color: var(--color-muted); }
+  .head-in { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: var(--space-6); align-items: end; }
+  .art :global(svg) { width: 100%; height: auto; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-8) 0 var(--space-3); }
+  .facts div { border-top: var(--border-hairline) solid currentColor; padding-top: var(--space-1); }
+  .facts dd { margin: 6px 0 0; display: flex; gap: var(--space-2); flex-wrap: wrap; }
+  .body { padding-top: var(--space-6); padding-bottom: var(--space-12); }
+  .next { display: flex; gap: var(--space-2); align-items: baseline; padding-top: var(--space-6); padding-bottom: var(--space-6); border-top: var(--border-hairline) solid var(--role-border); font-size: var(--font-size-body-l); }
+  :global(.cold) .next { border-color: var(--color-muted); }
+  @media (max-width: 760px) { .head-in { grid-template-columns: 1fr; } .art { width: 140px; } .facts { grid-template-columns: 1fr 1fr; } }
+</style>

@@ -1,0 +1,79 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { profile, published, byRecent, range, kindLabel } from '../lib/content';
+
+const p = await profile();
+const experience = (await published('experience')).sort(byRecent);
+const education = (await published('education')).sort(byRecent);
+const skills = (await published('skills')).sort((a, b) => a.data.order - b.data.order);
+---
+<Site title="Experience" description="Experience, education and skills.">
+  <main>
+    <PageHead label="Experience" title="Experience." accent="Depth over breadth." lede="Where I have built, what I studied, and the tools I reach for.">
+      {p.cv && <p style="margin-top:var(--space-4)"><a class="btn" href={p.cv}>Download CV (PDF)</a></p>}
+    </PageHead>
+
+    <section class="section">
+      <div class="wrap">
+        <SectionHead index="01" label="Experience" title="Roles" seed={4} />
+        {experience.length ? (
+          <ul class="rows">
+            {experience.map((e) => (
+              <li class="row">
+                <span class="meta">{range(e.data.start, e.data.end)}</span>
+                <div>
+                  <h3>{e.data.role} · {e.data.url ? <a href={e.data.url}>{e.data.org}</a> : e.data.org}</h3>
+                  <p>{e.data.summary}</p>
+                  {e.data.highlights.length > 0 && <ul class="hl">{e.data.highlights.map((h) => <li>{h}</li>)}</ul>}
+                  {e.data.stack.length > 0 && <ul class="tags">{e.data.stack.map((s) => <li>{s}</li>)}</ul>}
+                </div>
+                <span class="meta">{kindLabel[e.data.kind]}{e.data.location && ` · ${e.data.location}`}</span>
+              </li>
+            ))}
+          </ul>
+        ) : <p class="empty">Nothing here yet.</p>}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <SectionHead index="02" label="Education" title="Education" seed={9} />
+        {education.length ? (
+          <ul class="rows">
+            {education.map((e) => (
+              <li class="row">
+                <span class="meta">{range(e.data.start, e.data.end)}</span>
+                <div>
+                  <h3>{e.data.degree} · {e.data.url ? <a href={e.data.url}>{e.data.institution}</a> : e.data.institution}</h3>
+                  {e.data.summary && <p>{e.data.summary}</p>}
+                  {e.data.highlights.length > 0 && <ul class="hl">{e.data.highlights.map((h) => <li>{h}</li>)}</ul>}
+                </div>
+                <span class="meta">{e.data.location}</span>
+              </li>
+            ))}
+          </ul>
+        ) : <p class="empty">Nothing here yet.</p>}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <SectionHead index="03" label="Skills" title="Tools I reach for" seed={15} />
+        {skills.length ? (
+          <div class="skills">
+            {skills.map((g) => (
+              <div><h3 class="meta">{g.data.name}</h3><ul class="tags">{g.data.items.map((s) => <li>{s}</li>)}</ul></div>
+            ))}
+          </div>
+        ) : <p class="empty">Nothing here yet.</p>}
+      </div>
+    </section>
+  </main>
+</Site>
+<style>
+  .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); border-top: var(--border-hairline) solid var(--role-text); padding-top: var(--space-3); }
+  .skills h3 { margin: 0 0 var(--space-2); color: var(--role-accent); }
+  @media (max-width: 860px) { .skills { grid-template-columns: 1fr 1fr; } }
+</style>

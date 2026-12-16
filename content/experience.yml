@@ -1,0 +1,39 @@
+# One entry per role. The site sorts by date. Dates: "YYYY-MM". Leave `end` out for a current role.
+- id: salmorejotech-2027
+  org: Free Software Lab, University of Córdoba
+  role: Coordinator, SalmorejoTech 2027
+  kind: volunteer
+  location: Córdoba
+  start: "2026-09"
+  summary: Lead the student team organising SalmorejoTech 2027, the tech conference of the university's Free Software Lab.
+  highlights:
+    - Coordinate a team of 30+ volunteers across speakers, sponsors, logistics and communication.
+    - Run weekly planning and follow-ups so every area ships on time.
+    - Built and maintain the event's landing page in TypeScript.
+  stack: [TypeScript]
+  traits: [community]
+- id: asl-coordination
+  org: Free Software Lab, University of Córdoba
+  role: Coordination team member
+  kind: volunteer
+  location: Córdoba
+  start: "2024-10"
+  summary: Part of the team that runs the Free Software Lab, a student community that promotes open source at the university.
+  highlights:
+    - Taught hands-on workshops on Git, Python and Docker to more than 20 students.
+    - Organise extracurricular workshops and talks for the student community.
+    - Contribute to the lab's open-source projects.
+  stack: [Git, Python, Docker]
+  traits: [community]
+- id: epas
+  org: European Parliament
+  role: Student ambassador, European Parliament Ambassador School
+  kind: volunteer
+  location: Córdoba · Brussels · Strasbourg
+  start: "2021-09"
+  end: "2023-06"
+  summary: Selected as a student ambassador of the EPAS programme at IES Trassierra.
+  highlights:
+    - Represented my school on visits to the European Parliament in Brussels and Strasbourg.
+    - Helped run activities that explained how the EU works to fellow students.
+  traits: [community]

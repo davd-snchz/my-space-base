@@ -1,11 +1,148 @@
 ---
-// Placeholder until the portfolio (Phase 4). Only /brand is built for now.
-import Base from '../layouts/Base.astro';
-import { asset } from '../lib/brand';
+import Site from '../layouts/Site.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { screentone, ink, heroEclipse } from '../lib/art';
+import { profile, published, byRecent, range, mono, traitInfo, kindLabel, statementParts, type Trait } from '../lib/content';
+
+const p = await profile();
+const s = statementParts(p.statement);
+const projects = (await published('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = (projects.filter((x) => x.data.featured).length ? projects.filter((x) => x.data.featured) : projects).slice(0, 3);
+const allActivities = (await published('activities')).sort(byRecent);
+// Home shows what David gives (talks, workshops, communities); awards stay on /activities.
+const activities = allActivities.filter((a) => a.data.kind !== 'award').slice(0, 4);
+const experience = (await published('experience')).sort(byRecent).slice(0, 3);
+
+// Each differentiator with its proof: projects and activities tagged with it.
+const traits = (Object.keys(traitInfo) as Trait[]).map((t) => ({
+  id: t, ...traitInfo[t],
+  proof: [
+    ...projects.filter((x) => x.data.traits.includes(t)).map((x) => ({ href: `/projects/${x.id}`, title: x.data.title })),
+    ...allActivities.filter((x) => x.data.kind !== 'award' && x.data.traits.includes(t)).map((x) => ({ href: x.body?.trim() ? `/activities/${x.id}` : '/activities', title: x.data.title })),
+  ].slice(0, 3),
+}));
 ---
-<Base title="David Sánchez">
-  <main style="min-height:90vh;display:grid;place-content:center;gap:var(--space-3);justify-items:center">
-    <div style="width:64px" set:html={asset('mark-eclipse-light.svg')} />
-    <p class="accent" style="font-size:var(--font-size-heading);margin:0">Own light.</p>
+<Site>
+  <main>
+    <section class="hero">
+      <div class="hero-tone" set:html={screentone(560, 380, 'bl', 12, 2.2)} />
+      <div class="hero-ink" set:html={ink(620, 460, 11)} />
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <p class="label"><span class="dot" />{p.role}{p.location && ` · ${p.location}`}</p>
+          <h1 class="display">{s.before}<br /><span class="accent">{s.accent}<span class="red">{s.red}</span></span>{s.after}</h1>
+          <p class="lede">{p.lede}</p>
+          <div class="ctas">
+            <a class="btn primary" href="/projects">See the work →</a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+          {p.availability && <p class="mono small avail"><span class="dot" />{p.availability}</p>}
+        </div>
+        <div class="hero-art" set:html={heroEclipse(520)} />
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <SectionHead index="01" label="What I do" title="Four traits, and the proof." seed={5} />
+        <ol class="traits">
+          {traits.map((t, i) => (
+            <li>
+              <span class="mono small red">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{t.name}</h3>
+              <p>{t.line}</p>
+              {t.proof.length > 0 && (
+                <ul class="proof">{t.proof.map((x) => <li><a href={x.href}>{x.title}</a></li>)}</ul>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <SectionHead index="02" label="Selected work" title="Selected work" more={{ href: '/projects', text: 'All work' }} seed={8} />
+        {featured.length ? (
+          <div class="cards">{featured.map((x, i) => <ProjectCard project={x} index={i} />)}</div>
+        ) : <p class="empty">Projects are on their way.</p>}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap two">
+        <div>
+          <SectionHead index="03" label="Activities" title="Talks and communities" more={{ href: '/activities', text: 'All' }} seed={13} />
+          {activities.length ? (
+            <ul class="rows">
+              {activities.map((a) => (
+                <li class="row compact">
+                  <span class="meta">{mono(a.data.date)}</span>
+                  <div><h3>{a.data.title}</h3><p>{kindLabel[a.data.kind]}{a.data.event && ` · ${a.data.event}`}</p></div>
+                </li>
+              ))}
+            </ul>
+          ) : <p class="empty">Nothing here yet.</p>}
+        </div>
+        <div>
+          <SectionHead index="04" label="Experience" title="Where I have built" more={{ href: '/experience', text: 'CV' }} seed={21} />
+          {experience.length ? (
+            <ul class="rows">
+              {experience.map((e) => (
+                <li class="row compact">
+                  <span class="meta">{range(e.data.start, e.data.end)}</span>
+                  <div><h3>{e.data.role}</h3><p>{e.data.org}</p></div>
+                </li>
+              ))}
+            </ul>
+          ) : <p class="empty">Nothing here yet.</p>}
+        </div>
+      </div>
+    </section>
+
+    <ContactBand />
   </main>
-</Base>
+</Site>
+
+<style>
+  .hero {
+    position: relative; overflow: hidden;
+    padding: var(--space-12) 0;
+    border-bottom: var(--border-hairline) solid var(--role-border);
+    background-image: linear-gradient(var(--color-paper-2) 1px, transparent 1px), linear-gradient(90deg, var(--color-paper-2) 1px, transparent 1px);
+    background-size: var(--space-grid) var(--space-grid);
+  }
+  .hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; gap: var(--space-6); }
+  .hero-tone { position: absolute; left: 0; bottom: 0; width: 560px; opacity: var(--texture-screentone-opacity); pointer-events: none; }
+  .hero-ink { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 50%; opacity: var(--texture-ink-opacity); pointer-events: none; }
+  .hero-tone :global(svg), .hero-ink :global(svg), .hero-art :global(svg) { width: 100%; height: auto; }
+  .hero-copy { position: relative; z-index: 1; }
+  .ctas { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-4); }
+  .avail { margin-top: var(--space-3); }
+  .hero-art { position: relative; max-width: 520px; justify-self: end; width: 100%; }
+
+  .traits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: var(--border-hairline) solid var(--role-text); }
+  .traits > li { padding: var(--space-3) var(--space-3) var(--space-3) 0; border-right: var(--border-hairline) solid var(--role-border); }
+  .traits > li + li { padding-left: var(--space-3); }
+  .traits > li:last-child { border-right: 0; }
+  .traits h3 { margin: var(--space-2) 0 var(--space-1); font-size: var(--font-size-body-l); letter-spacing: -0.02em; font-weight: var(--font-weight-medium); }
+  .traits p { margin: 0; color: var(--role-text-muted); font-size: var(--font-size-body-s); }
+  .proof { list-style: none; margin: var(--space-2) 0 0; padding: 0; font-family: var(--font-family-mono); font-size: var(--font-size-meta); }
+  .proof li::before { content: '↳ '; color: var(--role-accent); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+  .two :global(.shards) { display: none; }
+  .row.compact { grid-template-columns: 190px minmax(0, 1fr); }
+
+  @media (max-width: 960px) {
+    .hero-in, .two { grid-template-columns: 1fr; }
+    .hero-art { max-width: 320px; justify-self: start; }
+    .traits { grid-template-columns: 1fr 1fr; }
+    .traits > li { border-right: 0; border-bottom: var(--border-hairline) solid var(--role-border); padding-left: 0 !important; }
+    .cards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) { .traits { grid-template-columns: 1fr; } .row.compact { grid-template-columns: 1fr; } }
+</style>

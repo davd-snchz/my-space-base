@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectArt from './ProjectArt.astro';
+import { range, traitInfo } from '../lib/content';
+interface Props { project: CollectionEntry<'projects'>; index: number }
+const { project, index } = Astro.props;
+const d = project.data;
+const night = d.tone === 'night';
+---
+<a class:list={['card', { night }]} href={`/projects/${project.id}`}>
+  <div class="card-top">
+    <span class="mono small"><span class:list={[{ red: !night }]}>{String(index + 1).padStart(2, '0')}</span> / {d.status}</span>
+    <span class="meta">{range(d.start, d.end)}</span>
+  </div>
+  <div class="card-art"><ProjectArt traits={d.traits} tone={d.tone} seed={index + 5} /></div>
+  <h3>{d.title}{d.draft && <span class="meta draft"> draft</span>}</h3>
+  <p>{d.summary}</p>
+  <ul class="tags">
+    {d.traits.map((t) => <li>{traitInfo[t].name}</li>)}
+  </ul>
+</a>
+
+<style>
+  .card { position: relative; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); min-height: 380px; text-decoration: none; background: var(--role-bg); border: var(--border-hairline) solid var(--role-border); transition: border-color .2s; }
+  .card:hover { border-color: var(--role-text); color: inherit; }
+  .card:hover h3 { color: var(--role-accent); }
+  .card-top { display: flex; justify-content: space-between; gap: var(--space-2); }
+  .card-art { width: 140px; margin: var(--space-2) 0 auto; }
+  .card-art :global(svg) { width: 100%; height: auto; }
+  h3 { margin: var(--space-3) 0 0; font-size: var(--font-size-heading); letter-spacing: -0.035em; line-height: 1.05; font-weight: var(--font-weight-bold); }
+  p { margin: 0; color: var(--role-text-muted); }
+  .draft { color: var(--role-accent); font-weight: var(--font-weight-regular); }
+  .night { background: var(--role-bg-cold); color: var(--role-text-on-cold); border-color: var(--role-bg-cold); }
+  .night p { color: var(--role-text-muted-on-cold); }
+  .night .meta { color: var(--role-text-muted-on-cold); }
+  .night:hover { border-color: var(--role-accent); }
+  .night:hover h3 { color: var(--role-text-on-cold); }
+  .night .tags li { background: transparent; border-color: var(--color-muted); color: var(--role-text-muted-on-cold); }
+</style>

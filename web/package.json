@@ -7,15 +7,22 @@
     "tokens": "node scripts/build-tokens.mjs",
     "dev": "npm run tokens && astro dev",
     "build": "npm run tokens && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:colors": "node scripts/check-colors.mjs",
+    "check": "npm run tokens && npm run check:colors && astro check",
+    "build:preview": "SHOW_DRAFTS=1 npm run build"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
-    "astro": "^7.5.1"
+    "astro": "^7.5.1",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "style-dictionary": "^5.8.0"
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "style-dictionary": "^5.8.0",
+    "typescript": "^6.0.3"
   }
 }

@@ -1,0 +1,46 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageHead from '../../components/PageHead.astro';
+import { published, byRecent, mono, kindLabel } from '../../lib/content';
+
+const all = (await published('activities')).sort(byRecent);
+const years = [...new Set(all.map((a) => a.data.date.slice(0, 4)))];
+---
+<Site title="Activities" description="Talks, workshops and communities.">
+  <main>
+    <PageHead label={`Activities · ${all.length}`} title="Activities." accent="Light that spreads." lede="Talks, workshops and the communities I help run." />
+    <section class="section">
+      <div class="wrap">
+        {years.length ? years.map((y) => (
+          <div class="year">
+            <h2 class="mono">{y}</h2>
+            <ul class="rows">
+              {all.filter((a) => a.data.date.startsWith(y)).map((a) => {
+                const page = a.body?.trim();
+                const links = Object.entries(a.data.links).filter(([, v]) => v) as [string, string][];
+                return (
+                  <li class="row">
+                    <span class="meta">{mono(a.data.date)} · {kindLabel[a.data.kind]}</span>
+                    <div>
+                      <h3>{page ? <a class="row-link" href={`/activities/${a.id}`}>{a.data.title} →</a> : a.data.title}{a.data.draft && <span class="meta red"> draft</span>}</h3>
+                      <p>{[a.data.role, a.data.event, a.data.location].filter(Boolean).join(' · ')}</p>
+                      <p>{a.data.summary}</p>
+                    </div>
+                    <span class="mono small links">{links.map(([k, v]) => <a href={v}>{k} ↗</a>)}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )) : <p class="empty">Nothing here yet.</p>}
+      </div>
+    </section>
+  </main>
+</Site>
+<style>
+  .year { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-3); margin-bottom: var(--space-8); }
+  .year h2 { margin: var(--space-3) 0 0; font-size: var(--font-size-body-l); font-weight: var(--font-weight-regular); color: var(--role-accent); }
+  .year .row { grid-template-columns: 170px minmax(0, 1fr) auto; }
+  .links { display: flex; gap: var(--space-2); }
+  @media (max-width: 760px) { .year { grid-template-columns: 1fr; } .year .row { grid-template-columns: 1fr; } }
+</style>

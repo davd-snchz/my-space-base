@@ -116,5 +116,4 @@ joins the brand:
 
 ## Taglines in use
 
-- *Own light.* Web and OG image.
-- *I build applied systems that enlighten real-world problems.* Statement: web hero, README header, banners (with the keywords), bios.
+- *I build applied systems that enlighten real-world problems.* Statement: web hero and footer, home OG image, README header, banners (with the keywords), bios.

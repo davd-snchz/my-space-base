@@ -42,7 +42,7 @@ const social = Object.entries(p.links).filter(([, v]) => v) as [string, string][
 
     <footer class="site-foot">
       <div class="wrap">
-        <p class="mono small muted" style="margin:0">© {year} {p.name} · <span class="accent" style="font-size:var(--font-size-body)">Own light.</span></p>
+        <p class="mono small muted" style="margin:0">© {year} {p.name} · <span class="accent" style="font-size:var(--font-size-body)">{p.statement.replace(/\*/g, '')}</span></p>
         <nav aria-label="Elsewhere">
           {social.map(([k, v]) => <a href={v} rel="me noopener">{k}</a>)}
           {p.email && <a href={`mailto:${p.email}`}>email</a>}

@@ -27,7 +27,7 @@ Edit `copy.json`. Facts come from `/content`. Each piece holds a list; every ent
 
 | Piece | Size | Fields |
 |---|---|---|
-| avatar | 1024×1024 | none |
+| avatar | 1024×1024 | mode (`night`: white on black) |
 | banner-linkedin | 1584×396 | title, kicker |
 | banner-x | 1500×500 | title, kicker |
 | social-preview | 1280×640 | kicker, title, desc, art |

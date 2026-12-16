@@ -1,7 +1,8 @@
 {
   "$comment": "Text for every template, written with brand/voice.md. Facts come from /content. *phrase* = Instrument Serif italic accent, \\n = line break. Each entry renders out/<piece>-<name>.png.",
   "avatar": [
-    { "name": "default" }
+    { "name": "default" },
+    { "name": "dark", "mode": "night" }
   ],
   "banner-linkedin": [
     { "name": "default", "title": "I build applied systems\nthat *enlighten\nreal-world problems.*", "kicker": "Voice AI · Multi-agent systems · Robotics", "size": 46 }

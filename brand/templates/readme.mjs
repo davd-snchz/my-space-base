@@ -3,13 +3,15 @@
 // night version that the README swaps with the visitor's theme.
 //
 //   cd web && npm run profiles          writes web/profiles-out/readme.json from /content
-//   cd brand/templates && npm run readme  -> web/profiles-out/assets/readme/*.png (@2x)
+//   cd brand/templates && npm run readme  -> web/profiles-out/assets/readme/*.png (@2x),
+//                                          and versions the image links in README.md
 //
 // Words come from /content (through readme.json), the art of each project card
 // from copy.json > social-preview (same art as its repo preview). Colours only
 // through token variables: night swaps the variables, never adds colours.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { chromium } from 'playwright';
 import { ROOT, base, mark, md, layer } from './lib/ui.mjs';
 import { buildTokensCss, textures } from './lib/tokens.mjs';
@@ -115,3 +117,15 @@ for (const p of pieces) {
 }
 await browser.close();
 console.log(`${pieces.length} images in ${path.relative(process.cwd(), out)}`);
+
+// GitHub caches README images by URL (camo), so a re-rendered image under the same
+// name keeps showing the old one. Each link gets ?v=<hash of the image>: it changes
+// only when the image does.
+const readmeFile = path.join(profilesOut, 'README.md');
+if (fs.existsSync(readmeFile)) {
+  const hash = (f) => crypto.createHash('sha256').update(fs.readFileSync(path.join(out, f))).digest('hex').slice(0, 10);
+  const text = fs.readFileSync(readmeFile, 'utf8')
+    .replace(/(assets\/readme\/([\w-]+\.png))(\?v=\w+)?/g, (m, url, file) => `${url}?v=${hash(file)}`);
+  fs.writeFileSync(readmeFile, text);
+  console.log('✓ README.md image links versioned');
+}

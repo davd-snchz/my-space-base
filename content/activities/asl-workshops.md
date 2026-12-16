@@ -1,7 +1,7 @@
 ---
 title: "Hands-on workshops: Git, Python and Docker"
 kind: workshop
-date: "2024-10"
+date: "2025"
 event: Free Software Lab, University of Córdoba
 location: Córdoba
 role: Instructor

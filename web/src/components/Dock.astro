@@ -1,0 +1,7 @@
+---
+// A dock for the orbit moon (scripts/orbit.ts): sits at the end of a label line.
+// Hidden unless the orbit runs (fine pointer, motion allowed). Decorative only.
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<span class="dock" data-dock={id} aria-hidden="true"><span class="dock-ring"></span><span class="dock-label"></span></span>

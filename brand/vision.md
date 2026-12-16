@@ -89,6 +89,14 @@ so the brand outlives any single one of them.
 - **Textured day.** Light surfaces carry a quiet texture: paper grain everywhere,
   manga screentone fading from one corner, faint ink strokes behind the hero art,
   fractured shards under section titles. Texture never crosses text.
+- **Orbit (the one pointer motion).** On the web, the hero eclipse leans toward the
+  cursor and the light escapes on the other side. A small moon orbits the cursor; when
+  the cursor rests it closes into a tiny eclipse with the red rim on the escaping edge.
+  Each hero, page head and section head has a dock at the end of its label line: touch
+  it with the moon and the moon stays there; pass over it again to pick it up. The moon
+  remembers where it was left across pages. Off with reduced motion and on touch. It
+  never hides the cursor and never covers text (over text it shrinks to a dot). No other
+  cursor effects. Values in `tokens.json` → `motion`.
 - **Chosen direction: D2, Source × Eclipse.** Vercel-like grid and Geist type,
   Instrument Serif italic for one key phrase, eclipse mark with a red rim.
   Values live in `brand/tokens.json`; marks in `brand/assets/`.

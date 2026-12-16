@@ -101,13 +101,14 @@ export function heroEclipse(size = 560) {
     const r1 = R * (1.12 + (i % 2) * 0.05), r2 = c * (0.86 + ((i * 7) % 5) * 0.028);
     // the red arc of rays sits on the escaping (left) side
     const red = a > Math.PI * 0.72 && a < Math.PI * 1.28 && i % 2 === 0;
-    lines.push(`<line x1="${f(c + Math.cos(a) * r1)}" y1="${f(c + Math.sin(a) * r1)}" x2="${f(c + Math.cos(a) * r2)}" y2="${f(c + Math.sin(a) * r2)}" stroke="${red ? 'var(--color-eclipse)' : 'var(--color-ink)'}" stroke-width="${red ? 0.9 : 0.6}"/>`);
+    // data-* lets the hero script (scripts/orbit.ts) lean the disk toward the cursor
+    lines.push(`<line data-ray="${f(a)}" data-r1="${f(r1)}" data-r2="${f(r2)}" data-even="${i % 2 ? 0 : 1}" x1="${f(c + Math.cos(a) * r1)}" y1="${f(c + Math.sin(a) * r1)}" x2="${f(c + Math.cos(a) * r2)}" y2="${f(c + Math.sin(a) * r2)}" stroke="${red ? 'var(--color-eclipse)' : 'var(--color-ink)'}" stroke-width="${red ? 0.9 : 0.6}"/>`);
   }
   const sx = c - R * 0.18;
-  return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true">${lines.join('')}
+  return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true" data-eclipse="${size}">${lines.join('')}
     <circle cx="${f(sx)}" cy="${c}" r="${f(R)}" fill="var(--color-paper)" stroke="var(--color-ink)" stroke-width="1"/>
-    <path d="M ${f(sx - R * 0.42)} ${f(c - R * 0.907)} A ${f(R)} ${f(R)} 0 0 0 ${f(sx - R * 0.42)} ${f(c + R * 0.907)}" fill="none" stroke="var(--color-eclipse)" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="${f(c + R * 0.12)}" cy="${c}" r="${f(R * 0.96)}" fill="var(--color-ink)"/>
+    <path data-rim d="M ${f(sx - R * 0.42)} ${f(c - R * 0.907)} A ${f(R)} ${f(R)} 0 0 0 ${f(sx - R * 0.42)} ${f(c + R * 0.907)}" fill="none" stroke="var(--color-eclipse)" stroke-width="3" stroke-linecap="round"/>
+    <circle data-disk cx="${f(c + R * 0.12)}" cy="${c}" r="${f(R * 0.96)}" fill="var(--color-ink)"/>
   </svg>`;
 }
 

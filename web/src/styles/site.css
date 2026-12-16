@@ -102,3 +102,17 @@ h1.display .accent { font-size: 1.08em; display: inline-block; }
 .section-head:has(.more) .title .shards { width: 140px; }
 @media (max-width: 1100px) { .section-head:has(.more) .title .shards { display: none; } }
 @media (max-width: 560px) { .site-nav { gap: var(--space-2); } .site-nav a .red { display: none; } }
+
+/* orbit (scripts/orbit.ts, tokens.json → motion): canvas over the page, never takes clicks */
+.orbit-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 20; }
+/* dock: dashed ring with a crosshair at the end of a label line; only when the orbit runs */
+.dock { display: none; }
+.orbit .dock { --dock-c: var(--role-text-muted); display: inline-flex; align-items: center; gap: 6px; margin: -10px 0 -10px var(--space-2); vertical-align: middle; font-family: var(--font-family-mono); font-size: var(--font-size-meta); letter-spacing: var(--font-tracking-label); text-transform: lowercase; color: var(--dock-c); }
+.orbit .cold .dock { --dock-c: var(--role-text-muted-on-cold); }
+.dock-ring { position: relative; width: var(--motion-dock); height: var(--motion-dock);
+  background: linear-gradient(var(--dock-c), var(--dock-c)) center top / 1px 5px no-repeat, linear-gradient(var(--dock-c), var(--dock-c)) center bottom / 1px 5px no-repeat,
+              linear-gradient(var(--dock-c), var(--dock-c)) left center / 5px 1px no-repeat, linear-gradient(var(--dock-c), var(--dock-c)) right center / 5px 1px no-repeat; }
+.dock-ring::before { content: ''; position: absolute; inset: 7px; border: var(--border-hairline) dashed var(--dock-c); border-radius: var(--radius-round); transition: opacity .3s; }
+.dock.docked .dock-ring::before { opacity: 0; }
+.dock-label::after { content: 'dock'; }
+.dock.docked .dock-label::after { content: 'docked'; }

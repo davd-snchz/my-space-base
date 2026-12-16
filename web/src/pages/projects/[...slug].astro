@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
+import Dock from '../../components/Dock.astro';
 import { range, traitInfo } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -22,7 +23,7 @@ const links = Object.entries(d.links).filter(([, v]) => v) as [string, string][]
       <header class="head">
         <div class="wrap head-in">
           <div>
-            <p class="label"><a href="/projects">Work</a> / {d.status}{d.draft && ' · draft'}</p>
+            <p class="label"><a href="/projects">Work</a> / {d.status}{d.draft && ' · draft'}<Dock id="project" /></p>
             <h1 class="display">{d.title}</h1>
             <p class="lede">{d.summary}</p>
           </div>

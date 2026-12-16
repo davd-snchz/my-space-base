@@ -2,6 +2,7 @@
 // Night band: the one cold area on day pages. Red rule above, white details.
 import { profile } from '../lib/content';
 import { stipple } from '../lib/art';
+import Dock from './Dock.astro';
 interface Props { heading?: 'h1' | 'h2' }
 const { heading = 'h2' } = Astro.props;
 const p = await profile();
@@ -15,7 +16,7 @@ const channels = [
   <div class="band-moon" set:html={stipple(420, 1400, 19, 'var(--color-paper)')} />
   <div class="wrap band-in">
     <div>
-      <p class="label">Contact</p>
+      <p class="label">Contact<Dock id="contact" /></p>
       <H class="band-title">The hard problems<br /><span class="accent">are the good ones.</span></H>
       <p class="lede">{p.availability || 'Write if you have one. I read everything and answer what I can help with.'}</p>
     </div>

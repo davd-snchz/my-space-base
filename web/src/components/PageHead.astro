@@ -1,13 +1,14 @@
 ---
 // Top of an inner page: label, title with an optional accent phrase, lede, screentone corner.
 import { screentone } from '../lib/art';
+import Dock from './Dock.astro';
 interface Props { label: string; title: string; accent?: string; lede?: string }
 const { label, title, accent, lede } = Astro.props;
 ---
 <header class="page-head">
   <div class="tone" set:html={screentone(420, 260, 'tr', 12, 2)} />
   <div class="wrap">
-    <p class="label"><span class="dot" />{label}</p>
+    <p class="label"><span class="dot" />{label}<Dock id="page" /></p>
     <h1 class="display">{title}{accent && <><br /><span class="accent">{accent}</span></>}</h1>
     {lede && <p class="lede">{lede}</p>}
     <slot />

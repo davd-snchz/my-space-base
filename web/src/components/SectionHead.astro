@@ -1,11 +1,12 @@
 ---
 import { shards } from '../lib/art';
+import Dock from './Dock.astro';
 interface Props { index: string; label: string; title: string; more?: { href: string; text: string }; seed?: number }
 const { index, label, title, more, seed = 3 } = Astro.props;
 ---
 <div class="section-head">
   <div>
-    <p class="label" style="margin:0"><span class="red">{index}</span> · {label}</p>
+    <p class="label" style="margin:0"><span class="red">{index}</span> · {label}<Dock id={`${index}-${label}`} /></p>
     <div class="title">
       <h2><slot>{title}</slot></h2>
       <div class="shards" set:html={shards(360, 120, seed, 6, seed % 2 ? 3 : -1)} />

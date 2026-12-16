@@ -3,6 +3,7 @@ import Site from '../layouts/Site.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ContactBand from '../components/ContactBand.astro';
+import Dock from '../components/Dock.astro';
 import { screentone, ink, heroEclipse } from '../lib/art';
 import { profile, published, byRecent, range, mono, traitInfo, kindLabel, statementParts, type Trait } from '../lib/content';
 
@@ -31,7 +32,7 @@ const traits = (Object.keys(traitInfo) as Trait[]).map((t) => ({
       <div class="hero-ink" set:html={ink(620, 460, 11)} />
       <div class="wrap hero-in">
         <div class="hero-copy">
-          <p class="label"><span class="dot" />{p.role}{p.location && ` · ${p.location}`}</p>
+          <p class="label"><span class="dot" />{p.role}{p.location && ` · ${p.location}`}<Dock id="hero" /></p>
           <h1 class="display">{s.before}<br /><span class="accent">{s.accent}<span class="red">{s.red}</span></span>{s.after}</h1>
           <p class="lede">{p.lede}</p>
           <div class="ctas">

@@ -20,14 +20,11 @@
 .site-nav a[aria-current='page'] { color: var(--role-accent); }
 .site-nav a .red { font-size: var(--font-size-meta); }
 
-/* section heads: label, title, shards beneath */
+/* section heads: label and title */
 .section { position: relative; padding: var(--space-12) 0; border-bottom: var(--border-hairline) solid var(--role-border); }
 .section-head { position: relative; display: flex; justify-content: space-between; align-items: end; gap: var(--space-3); margin-bottom: var(--space-6); }
 .section-head h2 { position: relative; z-index: 1; margin: var(--space-2) 0 0; font-size: clamp(32px, 4.4vw, var(--font-size-display-m)); line-height: 1.02; letter-spacing: -0.04em; font-weight: var(--font-weight-bold); }
 .section-head .title { position: relative; display: inline-block; }
-/* shards sit in the empty space right of the title: texture never crosses text */
-.section-head .shards { position: absolute; left: calc(100% + var(--space-3)); bottom: 0; width: 240px; opacity: var(--texture-shards-opacity); pointer-events: none; }
-.section-head .shards svg { width: 100%; height: auto; }
 .section { overflow: hidden; }
 .section-head .more { font-family: var(--font-family-mono); font-size: var(--font-size-body-s); white-space: nowrap; }
 
@@ -99,8 +96,6 @@ h1.display .accent { font-size: 1.08em; display: inline-block; }
 .page.cold { border-top: 0; min-height: 100vh; }
 .cold .site-top { background: color-mix(in srgb, var(--role-bg-cold) 88%, transparent); border-color: var(--color-muted); }
 .cold .site-nav a[aria-current='page'], .cold .site-nav a .red { color: var(--role-text-muted-on-cold); }
-.section-head:has(.more) .title .shards { width: 140px; }
-@media (max-width: 1100px) { .section-head:has(.more) .title .shards { display: none; } }
 @media (max-width: 560px) { .site-nav { gap: var(--space-2); } .site-nav a .red { display: none; } }
 
 /* orbit (scripts/orbit.ts, tokens.json → motion): canvas over the page, never takes clicks */

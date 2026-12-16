@@ -47,7 +47,7 @@ const traits = (Object.keys(traitInfo) as Trait[]).map((t) => ({
 
     <section class="section">
       <div class="wrap">
-        <SectionHead index="01" label="What I do" title="Four traits, and the proof." seed={5} />
+        <SectionHead index="01" label="What I do" title="Four traits, and the proof." />
         <ol class="traits">
           {traits.map((t, i) => (
             <li>
@@ -65,7 +65,7 @@ const traits = (Object.keys(traitInfo) as Trait[]).map((t) => ({
 
     <section class="section">
       <div class="wrap">
-        <SectionHead index="02" label="Selected work" title="Selected work" more={{ href: '/projects', text: 'All work' }} seed={8} />
+        <SectionHead index="02" label="Selected work" title="Selected work" more={{ href: '/projects', text: 'All work' }} />
         {featured.length ? (
           <div class="cards">{featured.map((x, i) => <ProjectCard project={x} index={i} />)}</div>
         ) : <p class="empty">Projects are on their way.</p>}
@@ -75,7 +75,7 @@ const traits = (Object.keys(traitInfo) as Trait[]).map((t) => ({
     <section class="section">
       <div class="wrap two">
         <div>
-          <SectionHead index="03" label="Activities" title="Talks and communities" more={{ href: '/activities', text: 'All' }} seed={13} />
+          <SectionHead index="03" label="Activities" title="Talks and communities" more={{ href: '/activities', text: 'All' }} />
           {activities.length ? (
             <ul class="rows">
               {activities.map((a) => (
@@ -88,7 +88,7 @@ const traits = (Object.keys(traitInfo) as Trait[]).map((t) => ({
           ) : <p class="empty">Nothing here yet.</p>}
         </div>
         <div>
-          <SectionHead index="04" label="Experience" title="Where I have built" more={{ href: '/experience', text: 'CV' }} seed={21} />
+          <SectionHead index="04" label="Experience" title="Where I have built" more={{ href: '/experience', text: 'CV' }} />
           {experience.length ? (
             <ul class="rows">
               {experience.map((e) => (
@@ -135,7 +135,6 @@ const traits = (Object.keys(traitInfo) as Trait[]).map((t) => ({
 
   .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
-  .two :global(.shards) { display: none; }
   .row.compact { grid-template-columns: 190px minmax(0, 1fr); }
 
   @media (max-width: 960px) {

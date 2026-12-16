@@ -9,6 +9,7 @@
     "build": "npm run tokens && astro build",
     "preview": "astro preview",
     "check:colors": "node scripts/check-colors.mjs",
+    "profiles": "node scripts/export-profiles.mjs",
     "check": "npm run tokens && npm run check:colors && astro check",
     "build:preview": "SHOW_DRAFTS=1 npm run build"
   },

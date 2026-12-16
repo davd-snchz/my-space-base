@@ -8,6 +8,7 @@ npm run dev     # builds tokens, then astro dev
 npm run build   # builds tokens, then the static site in dist/ (drafts hidden)
 npm run build:preview  # same, with draft content
 npm run check   # no hard-coded colours + astro check (types and content schemas)
+npm run profiles  # GitHub profile README + LinkedIn sheet in profiles-out/
 ```
 
 ## Pages
@@ -29,6 +30,22 @@ Schemas live in `src/content.config.ts`; field docs in `content/README.md`.
 - `npm run tokens` runs Style Dictionary on `../brand/tokens.json` and writes `src/styles/tokens.css` (CSS variables, git-ignored).
 - `src/lib/brand.ts` reads `../brand/tokens.json`, `voice.md`, `specs.md` and `assets/*.svg` at build time. Swatches, contrast ratios, type scale, spacing, voice examples and the pieces matrix all come from there.
 - `src/lib/art.ts` draws the illustration language and textures (rays, stipple, hatching, grid, screentone, ink, grain) as SVG using the token variables.
+
+## Profiles outside the site
+
+`scripts/export-profiles.mjs` turns `/content` into `profiles-out/README.md` (the GitHub
+profile README) and `profiles-out/linkedin.md` (every LinkedIn section, field by field,
+with character counts). Drafts stay out. The `profiles` workflow runs it on every change to
+`/content` and keeps both files as a run artifact.
+
+To publish the README on GitHub automatically, once:
+
+1. Create the public repo `davd-snchz/davd-snchz` (GitHub shows its README on the profile).
+2. Create a fine-grained token with access to that repo only, permission Contents: read and write.
+3. Save it in this repo as the Actions secret `PROFILE_README_TOKEN`.
+
+From then on, every push to `main` that touches `/content` updates the profile. LinkedIn has
+no API for this: paste from `linkedin.md` by hand.
 
 ## Privacy
 

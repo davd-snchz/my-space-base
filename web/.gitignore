@@ -3,3 +3,5 @@ dist/
 .astro/
 # Generated from brand/tokens.json by `npm run tokens`
 src/styles/tokens.css
+# Generated from /content by `npm run profiles`
+profiles-out/

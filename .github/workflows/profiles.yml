@@ -1,0 +1,59 @@
+name: profiles
+
+# Exports /content to the GitHub profile README and the LinkedIn sheet
+# (web/scripts/export-profiles.mjs). Both are kept as an artifact of the run.
+# With the PROFILE_README_TOKEN secret set, the README is also pushed to the
+# profile repo davd-snchz/davd-snchz. LinkedIn has no API for this: paste by hand.
+
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'web/scripts/export-profiles.mjs', '.github/workflows/profiles.yml']
+  pull_request:
+    paths: ['content/**', 'web/scripts/export-profiles.mjs', '.github/workflows/profiles.yml']
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run profiles
+      - uses: actions/upload-artifact@v4
+        with:
+          name: profiles
+          path: web/profiles-out/
+
+      # Only on main, and only once the token exists (fine-grained, Contents: read and write
+      # on davd-snchz/davd-snchz). Without it the job stops here, green.
+      - name: Check for the profile token
+        id: token
+        if: github.event_name != 'pull_request'
+        env:
+          TOKEN: ${{ secrets.PROFILE_README_TOKEN }}
+        run: echo "present=$([ -n "$TOKEN" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.present == 'true'
+        with:
+          repository: davd-snchz/davd-snchz
+          token: ${{ secrets.PROFILE_README_TOKEN }}
+          path: profile
+      - name: Push the README to the profile repo
+        if: steps.token.outputs.present == 'true'
+        working-directory: profile
+        run: |
+          cp ../web/profiles-out/README.md README.md
+          git add README.md
+          if git diff --cached --quiet; then echo "README unchanged"; exit 0; fi
+          git -c user.name="David Sánchez" -c user.email="173624831+davd-snchz@users.noreply.github.com" \
+            commit -m "Update profile from my-space-base@${GITHUB_SHA::7}"
+          git push

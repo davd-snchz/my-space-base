@@ -21,7 +21,7 @@ have: `CHROMIUM_PATH=/path/to/chrome npm run render`.
 
 ## Change the words
 
-Edit `copy.json`. Each piece holds a list; every entry renders
+Edit `copy.json`. Facts come from `/content`. Each piece holds a list; every entry renders
 `out/<piece>-<name>.png`. `*phrase*` sets the Instrument Serif italic accent,
 `\n` breaks the line. Add a repo to `social-preview` to get its card.
 

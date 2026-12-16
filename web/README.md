@@ -31,6 +31,31 @@ Schemas live in `src/content.config.ts`; field docs in `content/README.md`.
 - `src/lib/brand.ts` reads `../brand/tokens.json`, `voice.md`, `specs.md` and `assets/*.svg` at build time. Swatches, contrast ratios, type scale, spacing, voice examples and the pieces matrix all come from there.
 - `src/lib/art.ts` draws the illustration language and textures (rays, stipple, hatching, grid, screentone, ink, grain) as SVG using the token variables.
 
+## Docker
+
+The `Dockerfile` lives at the repo root, because the build reads `/brand` and `/content`.
+Run these from the root:
+
+```sh
+docker build -t my-space-base .                 # tokens + astro build, served by nginx
+docker run --rm -p 8080:80 my-space-base        # http://localhost:8080
+docker build --build-arg SHOW_DRAFTS=1 -t my-space-base:preview .   # with drafts
+```
+
+The final image is nginx with `dist/` only (about 95 MB). `nginx.conf` serves Astro's
+directory URLs (`/projects/` -> `projects/index.html`), the custom `404.html` and caches
+`/_astro/*` forever (hashed files).
+
+The brand images (`brand/templates`) have their own optional target, on the official
+Playwright image (Chromium already inside):
+
+```sh
+docker build --target templates -t my-space-base-templates .
+docker run --rm -v "$PWD/brand/templates/out:/repo/brand/templates/out" my-space-base-templates
+```
+
+The PNGs land in `brand/templates/out/`, owned by root on Linux.
+
 ## Profiles outside the site
 
 `scripts/export-profiles.mjs` turns `/content` into `profiles-out/README.md` (the GitHub

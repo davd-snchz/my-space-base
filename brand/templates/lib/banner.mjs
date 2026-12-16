@@ -10,8 +10,8 @@ export function banner({ w, h, avatarZone, titleSize, art: artSize, artX }, d, a
   ${layer('inkfx', art.ink(artSize, artSize, 11, false), `left:${artX - artSize * 0.1}px;top:${(h - artSize) / 2}px;width:${artSize}px;height:${artSize}px`)}
   ${layer('art', art.heroEclipse(560), `left:${artX}px;top:${(h - artSize) / 2}px;width:${artSize}px;height:${artSize}px`)}
   <div class="layer copy" style="left:${avatarZone}px;top:50%;translate:0 -50%">
-    <h1 class="display" style="font-size:${titleSize}px">${md(d.title)}</h1>
-    <p class="mono muted" style="font-size:${Math.round(titleSize * 0.24)}px;margin-top:${Math.round(titleSize * 0.36)}px">${md(d.kicker)}</p>
+    <h1 class="display" style="font-size:${d.size ?? titleSize}px">${md(d.title)}</h1>
+    <p class="mono muted" style="font-size:${Math.round(Math.max(d.size ?? titleSize, 64) * 0.24)}px;margin-top:${Math.round((d.size ?? titleSize) * 0.5)}px">${md(d.kicker)}</p>
   </div>
 </div>`;
 }

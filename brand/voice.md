@@ -39,7 +39,7 @@ picture and says it plainly. Humor allowed, never required.
 ## Examples (drafts to tune)
 
 **Bio, short**
-> Software engineer. I build things that run on their own light.
+> I build applied systems that enlighten real-world problems.
 
 **Bio, long**
 > Software engineer working on architecture and agentic systems.

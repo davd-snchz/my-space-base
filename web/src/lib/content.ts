@@ -40,7 +40,7 @@ export const kindLabel: Record<string, string> = {
   job: 'Role', internship: 'Internship', freelance: 'Freelance', research: 'Research', volunteer: 'Volunteer',
 };
 
-/** Splits "I build things that *run on their own light.*" into plain text and an accent phrase whose last word is red. */
+/** Splits "I build applied systems that *enlighten real-world problems.*" into plain text and an accent phrase whose last word is red. */
 export function statementParts(s: string) {
   const m = s.match(/^(.*?)\*(.+)\*(.*)$/);
   if (!m) return { before: s, accent: '', red: '', after: '' };

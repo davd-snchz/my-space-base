@@ -10,16 +10,19 @@
 - **Name:** David Sánchez
 - **Avatar:** `brand/templates/out/avatar.png` on every network.
 - **Link:** the web once it is live. Until then, GitHub (`https://github.com/davd-snchz`).
-- **One line everyone repeats:** *AI agents and systems engineer.* (`content/profile.yml` > `role`)
+- **Statement, everywhere:** *I build applied systems that enlighten real-world problems.* (`content/profile.yml` > `statement`)
+- **Keywords:** Voice AI · Multi-agent systems · Robotics (banners)
+- **Role line:** *AI agents and systems engineer.* (`content/profile.yml` > `role`)
 - **Contact email:** the one in `content/profile.yml`.
 
 ## LinkedIn
 
 **Headline** (limit 220). Audience 1 reads this first: say what you build.
 
-1. AI agents and systems engineer · Voice AI, multi-agent systems, robotics · Computer Engineering, University of Córdoba
-2. I build AI agents that talk, coordinate and act in the real world · Computer Engineering, University of Córdoba
-3. AI agents and distributed systems · Coordinator, SalmorejoTech 2027 · Computer Engineering, University of Córdoba
+1. I build applied systems that enlighten real-world problems · Voice AI · Multi-agent systems · Robotics
+2. AI agents and systems engineer · Voice AI, multi-agent systems, robotics · Computer Engineering, University of Córdoba
+3. I build AI agents that talk, coordinate and act in the real world · Computer Engineering, University of Córdoba
+4. AI agents and distributed systems · Coordinator, SalmorejoTech 2027 · Computer Engineering, University of Córdoba
 
 **About** (limit 2,600; the first lines show before "see more")
 
@@ -57,8 +60,8 @@ ready to paste, with its character count.
 
 **Bio** (limit 160)
 
-1. AI agents and systems engineer. Voice AI, swarms, robotics. Building from source in Córdoba.
-2. I build AI agents that talk, coordinate and act in the real world.
+1. I build applied systems that enlighten real-world problems. Voice AI · Multi-agent systems · Robotics.
+2. AI agents and systems engineer. Voice AI, swarms, robotics. Building from source in Córdoba.
 3. AI agents and distributed systems. Notes from inside hard problems.
 
 **Pinned post** (draft)
@@ -73,8 +76,8 @@ ready to paste, with its character count.
 
 **Bio** (limit 160)
 
-1. AI agents and systems engineer. Voice AI, multi-agent systems, robotics.
-2. I build AI agents that talk, coordinate and act in the real world.
+1. I build applied systems that enlighten real-world problems. Voice AI · Multi-agent systems · Robotics.
+2. AI agents and systems engineer. Voice AI, multi-agent systems, robotics.
 
 **Profile README:** generated from `/content` by `web/scripts/export-profiles.mjs`
 and pushed to `davd-snchz/davd-snchz` by the `profiles` workflow on every change to
@@ -93,7 +96,7 @@ joins the brand:
 **Bio** (limit 150)
 
 1. AI agents and systems engineer. Notes after dark.
-2. I build things that run on their own light. Notes on the work and the night around it.
+2. I build applied systems that enlighten real-world problems. Notes after dark.
 
 **Highlights** (covers in `out/highlight-*.png`): Work · Notes · Systems · Talks · Me
 
@@ -113,6 +116,5 @@ joins the brand:
 
 ## Taglines in use
 
-- *Source, not reflection.* Banners.
 - *Own light.* Web and OG image.
-- *I build things that run on their own light.* Statement: web hero, README header (`content/profile.yml`).
+- *I build applied systems that enlighten real-world problems.* Statement: web hero, README header, banners (with the keywords), bios.

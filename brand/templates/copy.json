@@ -4,10 +4,10 @@
     { "name": "default" }
   ],
   "banner-linkedin": [
-    { "name": "default", "title": "Source,\n*not reflection.*", "kicker": "ai agents · distributed systems · robotics" }
+    { "name": "default", "title": "I build applied systems\nthat *enlighten\nreal-world problems.*", "kicker": "Voice AI · Multi-agent systems · Robotics", "size": 46 }
   ],
   "banner-x": [
-    { "name": "default", "title": "Source,\n*not reflection.*", "kicker": "ai agents · distributed systems · robotics" }
+    { "name": "default", "title": "I build applied systems\nthat *enlighten\nreal-world problems.*", "kicker": "Voice AI · Multi-agent systems · Robotics", "size": 46 }
   ],
   "social-preview": [
     { "name": "my-space-base", "kicker": "davd-snchz / my-space-base", "title": "My space, *from source.*", "desc": "Brand, content and site in one repo. Change it once, it ships everywhere.", "art": "hatching" },

@@ -14,7 +14,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 /** Copy markup: *phrase* -> Instrument Serif italic accent. \n -> line break. */
 export function md(s = '', accentClass = 'accent') {
-  return esc(s).replace(/\*(.+?)\*/g, `<em class="${accentClass}">$1</em>`).replace(/\n/g, '<br>');
+  return esc(s).replace(/\*([\s\S]+?)\*/g, `<em class="${accentClass}">$1</em>`).replace(/\n/g, '<br>');
 }
 
 /** An SVG string from web/src/lib/art.ts placed absolutely. */

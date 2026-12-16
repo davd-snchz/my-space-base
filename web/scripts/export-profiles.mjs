@@ -1,5 +1,6 @@
 // Exports /content to the profiles that live outside the site:
 //   profiles-out/README.md    GitHub profile README (repo davd-snchz/davd-snchz)
+//   profiles-out/readme.json  data for its images (brand/templates: `npm run readme`)
 //   profiles-out/linkedin.md  LinkedIn sections, field by field, ready to paste
 // Same source as the web: change /content, run `npm run profiles`.
 // Drafts are left out. Phone and ID numbers are not in /content and never go here.
@@ -43,10 +44,20 @@ const newestFirst = (a, b) => String(b.start ?? b.date).localeCompare(String(a.s
 const plain = (s = '') => s.replace(/\*/g, '');
 
 // ---------------------------------------------------------------- GitHub README
+// Layout "Portada": header, section labels, project cards and footer are images
+// rendered by brand/templates (`npm run readme` there) from readme.json, in a day
+// and a night version that follow the visitor's theme. Each card links to its project.
+// Everything else stays real text.
 
-function readme() {
-  const link = (p) => (p.links?.repo ? `[${p.title}](${p.links.repo})` : p.title);
-  const project = (p) => `- **${link(p)}** · ${p.summary}  \n  <sub>${p.stack.join(' · ')}</sub>`;
+const ASSETS = 'assets/readme';
+const STATUS = { active: 'Building now', shipped: 'Shipped', paused: 'Paused', archived: 'Archived' };
+const years = (p) => {
+  const a = String(p.start).slice(0, 4), b = p.end ? String(p.end).slice(0, 4) : '';
+  if (p.status === 'active') return `since ${a}`;
+  return !b || b === a ? a : `${a}–${b.slice(2)}`;
+};
+
+function readmeData() {
   const byOrder = (a, b) => (a.order ?? 99) - (b.order ?? 99);
   const now = projects.filter((p) => p.status === 'active').sort(byOrder);
   const before = projects.filter((p) => p.status !== 'active').sort(byOrder);
@@ -56,41 +67,63 @@ function readme() {
   const featured = activities
     .filter((a) => a.featured && a.kind !== 'award' && !told.includes(a.title.toLowerCase()))
     .sort(newestFirst);
+  const card = (p) => ({
+    id: p.id, title: p.title, summary: p.summary, stack: p.stack,
+    kicker: `${STATUS[p.status]} · ${years(p)}`, active: p.status === 'active',
+    href: p.links?.repo ?? p.links?.live ?? `${profile.links?.github ?? REPO}`,
+  });
+  return {
+    profile: {
+      name: profile.name, role: profile.role, statement: profile.statement,
+      location: profile.location, lede: profile.lede.trim(), availability: profile.availability ?? '',
+    },
+    sections: [
+      { id: 'now', title: 'Building now' }, { id: 'before', title: 'Built before' },
+      { id: 'around', title: 'Around the work' }, { id: 'tools', title: 'Tools' },
+    ],
+    now: now.map(card), before: before.map(card),
+    around: [...roles.map((r) => `${r.role}, ${r.org}.`), ...featured.map((a) => `**${a.title}.** ${a.summary}`)],
+    tools: live(skills).filter((g) => g.id !== 'languages').sort(byOrder).map((g) => ({ name: g.name, items: g.items })),
+  };
+}
+
+function readme(d) {
+  // <picture> swaps the day image for the night one in GitHub's dark theme.
+  const pic = (name, alt, attrs = 'width="100%"') =>
+    `<picture><source media="(prefers-color-scheme: dark)" srcset="${ASSETS}/${name}-night.png"><img src="${ASSETS}/${name}-day.png" alt="${alt.replace(/"/g, '&quot;')}" ${attrs}></picture>`;
+  const label = (id) => pic(`label-${id}`, d.sections.find((s) => s.id === id).title);
+  const cards = (list) => `<p>\n${list.map((p) => `<a href="${p.href}">${pic(`card-${p.id}`, `${p.title}: ${p.summary}`, 'width="49%"')}</a>`).join('\n')}\n</p>`;
   const links = [
-    profile.links?.linkedin && `[LinkedIn](${profile.links.linkedin})`,
-    profile.links?.x && `[X](${profile.links.x})`,
-    profile.email && `[Email](mailto:${profile.email})`,
+    profile.links?.linkedin && `<a href="${profile.links.linkedin}">LinkedIn</a>`,
+    profile.links?.x && `<a href="${profile.links.x}">X</a>`,
+    profile.email && `<a href="mailto:${profile.email}">Email</a>`,
   ].filter(Boolean);
+  const header = `${d.profile.name}. ${d.profile.role}. ${plain(d.profile.statement)}`;
 
-  return `<!-- Generated from /content in ${REPO} by web/scripts/export-profiles.mjs. Edit there, not here. -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="${RAW}/brand/assets/mark-eclipse-dark.svg">
-  <img src="${RAW}/brand/assets/mark-eclipse-light.svg" width="48" height="48" alt="">
-</picture>
+  return `<!-- Generated from /content in ${REPO} by web/scripts/export-profiles.mjs and brand/templates. Edit there, not here. -->
+${pic('header', header)}
 
-### ${profile.name}
+${d.profile.lede}
 
-**${profile.role}.** ${profile.statement}
+${label('now')}
 
-${profile.lede.trim()}
+${cards(d.now)}
 
-#### Building now
+${label('before')}
 
-${now.map(project).join('\n')}
+${cards(d.before)}
 
-#### Built before
+${label('around')}
 
-${before.map(project).join('\n')}
+${d.around.map((a) => `- ${a}`).join('\n')}
 
-#### Around the work
+${label('tools')}
 
-${[...roles.map((r) => `- ${r.role}, ${r.org}.`), ...featured.map((a) => `- **${a.title}.** ${a.summary}`)].join('\n')}
+${d.tools.map((g) => `**${g.name}** &nbsp;${g.items.map((i) => `\`${i}\``).join(' ')}`).join('<br>\n')}
 
-#### Tools
+${d.profile.availability ? pic('footer', d.profile.availability) : ''}
 
-${live(skills).filter((g) => g.id !== 'languages').sort(byOrder).map((g) => `- **${g.name}:** ${g.items.join(', ')}`).join('\n')}
-
-${profile.availability ? `${profile.availability}\n\n` : ''}${links.join(' · ')}
+<p align="center">${links.join(' · ')}</p>
 `;
 }
 
@@ -166,6 +199,8 @@ ${languages.map((l) => `- ${l}`).join('\n')}
 }
 
 await mkdir(OUT, { recursive: true });
-await writeFile(join(OUT, 'README.md'), readme());
+const data = readmeData();
+await writeFile(join(OUT, 'README.md'), readme(data));
+await writeFile(join(OUT, 'readme.json'), JSON.stringify(data, null, 2) + '\n');
 await writeFile(join(OUT, 'linkedin.md'), linkedin());
-console.log(`✓ ${join('web', 'profiles-out')}/README.md, linkedin.md`);
+console.log(`✓ ${join('web', 'profiles-out')}/README.md, readme.json, linkedin.md`);

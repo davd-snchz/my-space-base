@@ -1,16 +1,17 @@
 name: profiles
 
 # Exports /content to the GitHub profile README and the LinkedIn sheet
-# (web/scripts/export-profiles.mjs). Both are kept as an artifact of the run.
+# (web/scripts/export-profiles.mjs), then renders the README images with
+# brand/templates (`npm run readme`). All of it is kept as an artifact of the run.
 # With the PROFILE_README_TOKEN secret set, the README is also pushed to the
-# profile repo davd-snchz/davd-snchz. LinkedIn has no API for this: paste by hand.
+# profile repo davd-snchz/davd-snchz, with its images in assets/readme/. LinkedIn has no API for this: paste by hand.
 
 on:
   push:
     branches: [main]
-    paths: ['content/**', 'web/scripts/export-profiles.mjs', '.github/workflows/profiles.yml']
+    paths: ['content/**', 'web/scripts/export-profiles.mjs', 'web/src/lib/art.ts', 'brand/tokens.json', 'brand/assets/**', 'brand/templates/**', '.github/workflows/profiles.yml']
   pull_request:
-    paths: ['content/**', 'web/scripts/export-profiles.mjs', '.github/workflows/profiles.yml']
+    paths: ['content/**', 'web/scripts/export-profiles.mjs', 'web/src/lib/art.ts', 'brand/tokens.json', 'brand/assets/**', 'brand/templates/**', '.github/workflows/profiles.yml']
   workflow_dispatch:
 
 jobs:
@@ -25,9 +26,17 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: |
+            web/package-lock.json
+            brand/templates/package-lock.json
       - run: npm ci
       - run: npm run profiles
+      - name: Render the README images
+        working-directory: brand/templates
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run readme
       - uses: actions/upload-artifact@v4
         with:
           name: profiles
@@ -52,7 +61,8 @@ jobs:
         working-directory: profile
         run: |
           cp ../web/profiles-out/README.md README.md
-          git add README.md
+          rm -rf assets/readme && mkdir -p assets && cp -r ../web/profiles-out/assets/readme assets/readme
+          git add README.md assets/readme
           if git diff --cached --quiet; then echo "README unchanged"; exit 0; fi
           git -c user.name="David Sánchez" -c user.email="173624831+davd-snchz@users.noreply.github.com" \
             commit -m "Update profile from my-space-base@${GITHUB_SHA::7}"

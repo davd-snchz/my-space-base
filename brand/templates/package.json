@@ -5,6 +5,7 @@
   "description": "Social and web image templates rendered from brand/tokens.json.",
   "scripts": {
     "render": "node render.mjs",
+    "readme": "node readme.mjs",
     "setup": "playwright install chromium"
   },
   "engines": { "node": ">=22.18" },

@@ -1,91 +1,115 @@
 # Profiles
 
-> Status: draft v0.1 (Phase 3). Texts for each network, written with `brand/voice.md`.
-> Pick one option per field, then paste it by hand. Facts come from
-> `/content` (the same source as the web). Character limits change: check them on the day.
+> Status: v1.0 (Phase 5). Texts for each network, written with `brand/voice.md`.
+> Facts come from `/content`, the same source as the web. Pick one option per field
+> (the first is the recommended one), then paste it by hand. Character limits change:
+> check them on the day. Never publish phone or ID numbers on any network.
 
 ## Shared
 
 - **Name:** David Sánchez
 - **Avatar:** `brand/templates/out/avatar.png` on every network.
-- **Link:** the web (or its `/links` page) once it is live. Until then, GitHub.
-- **One line everyone repeats:** *Software engineer. Systems, architecture and agents.*
+- **Link:** the web once it is live. Until then, GitHub (`https://github.com/davd-snchz`).
+- **One line everyone repeats:** *AI agents and systems engineer.* (`content/profile.yml` > `role`)
+- **Contact email:** the one in `content/profile.yml`.
 
 ## LinkedIn
 
-**Headline** (limit ~220). Audience 1 reads this first: say what you build.
+**Headline** (limit 220). Audience 1 reads this first: say what you build.
 
-1. Software engineer · Systems, architecture and agents · Computer Engineering student, University of Córdoba
-2. Software engineer building systems that hold: architecture, DDD and agentic engineering
-3. Software engineer · I design systems and build with AI agents · Coordinator, SalmorejoTech 2027
-4. AI agents for real-world problems · Voice AI, multi-agent systems, robotics · Computer Engineering, University of Córdoba
+1. AI agents and systems engineer · Voice AI, multi-agent systems, robotics · Computer Engineering, University of Córdoba
+2. I build AI agents that talk, coordinate and act in the real world · Computer Engineering, University of Córdoba
+3. AI agents and distributed systems · Coordinator, SalmorejoTech 2027 · Computer Engineering, University of Córdoba
 
-**About** (limit ~2,600; first 3 lines show before "see more")
+**About** (limit 2,600; the first lines show before "see more")
 
-> I build systems with my own light.
+> I build AI agents that talk, coordinate with each other and act in the real world.
 >
-> I'm a software engineer focused on architecture and agentic systems. I like the
-> problems most people walk around: the ones where the domain is messy, the
-> requirements move and the easy pattern stops working. That is where I stay.
+> I like the problems most people walk around: a voice that has to answer before the
+> silence gets awkward, a swarm that has to hold a shape with no one in charge. That
+> is where I stay until it works.
 >
-> What I work on:
-> · Architecture and domain-driven design: systems that still make sense a year later.
-> · Agentic engineering: AI as a working material, not a demo.
-> · Real problems: systems, robotics, agents, whatever the problem needs.
-> · Community: I coordinate SalmorejoTech 2027 and teach workshops at the
-> University of Córdoba's Free Software Lab, so others start building too.
+> What I'm building:
+> · Aigis: a real-time voice agent that listens, reasons and speaks, fully on my own machine.
+> · DroneSwarm: drones with no central coordinator that copy a human hand in real time,
+> over ROS 2 and DDS.
 >
-> Right now: third year of Computer Engineering at the University of Córdoba,
-> building Aigis (a fully local voice agent) and DroneSwarm (a swarm with no
-> central coordinator).
+> How I build: Domain-Driven Design and hexagonal architecture, tests first, so the
+> system still makes sense when the requirements move. Before the agents, I designed
+> the infrastructure of Syntra (highest distinction, 9.8/10) and wrote mystash to learn
+> DDD properly.
 >
-> I write about what I find inside hard problems. Say hello.
+> Around the work: I coordinate SalmorejoTech 2027, the Free Software Lab's tech
+> conference, with 30+ volunteers, and I teach Git, Python and Docker workshops so
+> other students start building too.
+>
+> Third year of Computer Engineering at the University of Córdoba. Open to internships
+> and research programs where AI agents meet the real world.
 
-**Banner:** `banner-linkedin.png`.
+**Sections** (Experience, Volunteering, Education, Projects, Honors, Skills): generated from
+`/content`. Run `npm run profiles` in `web/` and open `web/profiles-out/linkedin.md`,
+or download the `profiles` artifact of the latest `profiles` workflow run. Every field is
+ready to paste, with its character count.
+
+**Banner:** `banner-linkedin.png`. **Featured:** the web, then `post-droneswarm.png` and `post-aigis.png`.
 
 ## X
 
 **Bio** (limit 160)
 
-1. Software engineer. Systems, architecture and agents. I write about what I find inside hard problems.
-2. Software engineer. I build systems with my own light.
-3. Systems, architecture, agents. Notes from inside hard problems.
+1. AI agents and systems engineer. Voice AI, swarms, robotics. Building from source in Córdoba.
+2. I build AI agents that talk, coordinate and act in the real world.
+3. AI agents and distributed systems. Notes from inside hard problems.
 
 **Pinned post** (draft)
 
 > Most code is reflected light: copied patterns, borrowed certainty.
-> I'm here to write about the other kind. Systems, architecture and agents, built from source.
+> I build from source. Right now: a voice agent that runs on my own machine, and a
+> drone swarm where no one is in charge.
 
-**Header:** `banner-x.png`.
+**Header:** `banner-x.png`. **Location:** Córdoba, Spain.
 
 ## GitHub
 
 **Bio** (limit 160)
 
-1. Software engineer. Systems, architecture and agents.
-2. Systems that hold. Agents that work. Built from source.
+1. AI agents and systems engineer. Voice AI, multi-agent systems, robotics.
+2. I build AI agents that talk, coordinate and act in the real world.
 
-**Profile README** (`davd-snchz/davd-snchz`, first lines; Phase 5 automates the rest from `/content`)
+**Profile README:** generated from `/content` by `web/scripts/export-profiles.mjs`
+and pushed to `davd-snchz/davd-snchz` by the `profiles` workflow on every change to
+`/content` (see `web/README.md` for the one-time setup). Do not edit it by hand.
 
-> ### David Sánchez
-> Software engineer. Systems, architecture and agents.
->
-> I build things from source and write down what I learn on the way.
-> Below: what I'm building now, and where the light goes next.
+**Pinned repos:** DroneSwarm, Aigis, mystash, Syntra, QuickTasks, my-space-base.
 
-**Repo social previews:** one entry per repo in `brand/templates/copy.json` > `social-preview`.
-Upload in each repo's Settings > General > Social preview.
+**Repo social previews:** one entry per repo in `brand/templates/copy.json` > `social-preview`
+(`social-preview-<repo>.png`). Upload in each repo's Settings > General > Social preview.
 
 ## Instagram
 
+The account (`@davd.sanchz`) is private and is not linked from anywhere. If it ever
+joins the brand:
+
 **Bio** (limit 150)
 
-1. Software engineer. Systems, architecture, agents. Notes after dark.
+1. AI agents and systems engineer. Notes after dark.
 2. I build systems with my own light. Notes on the work and the night around it.
 
 **Highlights** (covers in `out/highlight-*.png`): Work · Notes · Systems · Talks · Me
 
 **Grid rule:** day posts for work, night stories for notes. One red element per piece.
+
+## Images in use
+
+| Image | Where |
+|---|---|
+| `avatar.png` | Every network |
+| `banner-linkedin.png`, `banner-x.png` | LinkedIn banner, X header |
+| `social-preview-<repo>.png` | Each GitHub repo |
+| `og-home.png`, `og-projects.png`, `og-experience.png`, `og-activities.png` | Web link previews |
+| `post-droneswarm.png`, `post-aigis.png`, `post-launch.png` | LinkedIn posts and Featured |
+| `thumbnail-workshops.png` | Workshop recordings or slides cover |
+| `story-salmorejotech.png` | Stories about the conference |
 
 ## Taglines in use
 

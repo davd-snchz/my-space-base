@@ -1,30 +1,38 @@
 {
-  "$comment": "Text for every template, written with brand/voice.md. *phrase* = Instrument Serif italic accent, \\n = line break. Each entry renders out/<piece>-<name>.png.",
+  "$comment": "Text for every template, written with brand/voice.md. Facts come from /content. *phrase* = Instrument Serif italic accent, \\n = line break. Each entry renders out/<piece>-<name>.png.",
   "avatar": [
     { "name": "default" }
   ],
   "banner-linkedin": [
-    { "name": "default", "title": "Source,\n*not reflection.*", "kicker": "systems · architecture · agents" }
+    { "name": "default", "title": "Source,\n*not reflection.*", "kicker": "ai agents · distributed systems · robotics" }
   ],
   "banner-x": [
-    { "name": "default", "title": "Source,\n*not reflection.*", "kicker": "systems · architecture · agents" }
+    { "name": "default", "title": "Source,\n*not reflection.*", "kicker": "ai agents · distributed systems · robotics" }
   ],
   "social-preview": [
-    { "name": "my-space-base", "kicker": "davd-snchz / my-space-base", "title": "My space, *from source.*", "desc": "Brand, content and site in one repo. Change it once, it ships everywhere.", "art": "hatching" }
+    { "name": "my-space-base", "kicker": "davd-snchz / my-space-base", "title": "My space, *from source.*", "desc": "Brand, content and site in one repo. Change it once, it ships everywhere.", "art": "hatching" },
+    { "name": "droneswarm", "kicker": "davd-snchz / DroneSwarm", "title": "No one *in charge.*", "desc": "A drone swarm with no central coordinator that copies a human hand in real time.", "art": "grid" },
+    { "name": "aigis", "kicker": "davd-snchz / Aigis", "title": "A voice agent, *fully local.*", "desc": "It listens, reasons and speaks in real time, on my own machine.", "art": "eclipse" },
+    { "name": "mystash", "kicker": "davd-snchz / mystash", "title": "DDD, *by hand.*", "desc": "Backend for a social app to log what you play, watch and read. FastAPI, MongoDB, Clean Architecture.", "art": "hatching" },
+    { "name": "syntra", "kicker": "davd-snchz / Syntra", "title": "Infrastructure *that holds.*", "desc": "Server infrastructure for a chatbot platform with ERP integration. Highest distinction, 9.8/10.", "art": "rays" },
+    { "name": "quicktasks", "kicker": "davd-snchz / QuickTasks", "title": "Tasks, *on the desktop.*", "desc": "A Linux desktop widget for tasks and calendar. C++ backend, TypeScript frontend.", "art": "stipple" }
   ],
   "og": [
-    { "name": "home", "kicker": "David Sánchez", "title": "Own *light.*", "desc": "Software engineer. Systems, architecture and agents.", "art": "eclipse" },
-    { "name": "notes", "kicker": "notes · 2026 / 12", "title": "Most code is *reflected light.*", "art": "stipple" }
+    { "name": "home", "kicker": "David Sánchez", "title": "Own *light.*", "desc": "AI agents and systems engineer. Córdoba, Spain.", "art": "eclipse" },
+    { "name": "projects", "kicker": "David Sánchez · projects", "title": "Built *from source.*", "desc": "DroneSwarm, Aigis, mystash, Syntra and QuickTasks.", "art": "grid" },
+    { "name": "experience", "kicker": "David Sánchez · experience", "title": "Where the work *happened.*", "desc": "Roles, education and skills.", "art": "hatching" },
+    { "name": "activities", "kicker": "David Sánchez · activities", "title": "Light that *spreads.*", "desc": "Workshops, events, hackathons and awards.", "art": "rays" }
   ],
   "thumbnail": [
-    { "name": "talk", "kicker": "talk · 2026", "title": "Light over *the night.*", "art": "rays" }
+    { "name": "workshops", "kicker": "workshop · free software lab", "title": "From a first commit\nto *a running container.*", "art": "rays" }
   ],
   "post": [
-    { "name": "reflected-light", "kicker": "notes · 01", "title": "Most code is *reflected light.*", "body": "This week I deleted a layer I had copied for a year. The system got simpler.", "page": "01 / 03" },
-    { "name": "launch", "kicker": "build log", "title": "I built my brand *like a system.*", "body": "One repo. Tokens in, banners and site out.", "size": 96 }
+    { "name": "droneswarm", "kicker": "build log · droneswarm", "title": "No one is *in charge.*", "body": "A drone swarm that copies a hand in real time. Every drone decides alone. The shape still holds.", "page": "01 / 03" },
+    { "name": "aigis", "kicker": "build log · aigis", "title": "A voice agent, *fully local.*", "body": "It listens, reasons and speaks on my own machine. No cloud in the loop.", "page": "01 / 03" },
+    { "name": "launch", "kicker": "build log", "title": "I built my portfolio *like a system.*", "body": "One repo. Content and tokens in; site, images and profiles out.", "size": 88 }
   ],
   "story": [
-    { "name": "after-dark", "kicker": "notes · after dark", "title": "The other side\nis *still yours.*", "body": "New note on the blog." }
+    { "name": "salmorejotech", "kicker": "salmorejotech 2027", "title": "30+ volunteers,\n*one conference.*", "body": "Coordinating the tech conference of the Free Software Lab, in Córdoba." }
   ],
   "highlight": [
     { "name": "work", "icon": "rays" },

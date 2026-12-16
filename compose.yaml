@@ -1,0 +1,36 @@
+# Example: the site, a preview with drafts and the brand images.
+#
+#   docker compose up -d --build                           # site on http://localhost:8080
+#   docker compose --profile preview up -d --build         # + drafts on http://localhost:8081
+#   docker compose --profile templates run --rm templates  # PNGs in brand/templates/out/
+
+services:
+  web:
+    build:
+      context: .
+      target: web
+    image: my-space-base:latest
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  web-preview:
+    profiles: [preview]
+    build:
+      context: .
+      target: web
+      args:
+        SHOW_DRAFTS: "1"
+    image: my-space-base:preview
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+
+  templates:
+    profiles: [templates]
+    build:
+      context: .
+      target: templates
+    image: my-space-base-templates:latest
+    volumes:
+      - ./brand/templates/out:/repo/brand/templates/out

@@ -56,6 +56,14 @@ docker run --rm -v "$PWD/brand/templates/out:/repo/brand/templates/out" my-space
 
 The PNGs land in `brand/templates/out/`, owned by root on Linux.
 
+`compose.yaml` (repo root) is a ready example of the same:
+
+```sh
+docker compose up -d --build                           # site on http://localhost:8080
+docker compose --profile preview up -d --build         # + drafts on http://localhost:8081
+docker compose --profile templates run --rm templates  # PNGs in brand/templates/out/
+```
+
 ## Profiles outside the site
 
 `scripts/export-profiles.mjs` turns `/content` into `profiles-out/README.md` (the GitHub

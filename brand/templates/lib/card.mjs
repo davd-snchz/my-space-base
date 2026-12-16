@@ -27,7 +27,7 @@ export function card({ w, h, markSize, pad, titleSize }, d, art) {
     <span class="mono muted" style="white-space:nowrap;font-size:${Math.round(markSize * 0.42)}px">${md(d.kicker)}</span>
   </div>
   <div class="layer body" style="left:${pad}px;bottom:${pad}px;max-width:${w - artSize - pad * 2}px">
-    <h1 class="display" style="font-size:${titleSize}px">${md(d.title)}</h1>
+    <h1 class="display" style="font-size:${d.size ?? titleSize}px">${md(d.title)}</h1>
     ${d.desc ? `<p class="muted" style="font-size:${Math.round(titleSize * 0.3)}px;line-height:1.35;margin-top:${Math.round(titleSize * 0.3)}px;max-width:26ch">${md(d.desc)}</p>` : ''}
   </div>
 </div>`;

@@ -39,6 +39,22 @@ Edit `copy.json`. Facts come from `/content`. Each piece holds a list; every ent
 
 `art` is one of `eclipse`, `rays`, `stipple`, `hatching`, `grid`.
 
+## GitHub profile README
+
+The profile README (repo `davd-snchz/davd-snchz`) is written by
+`web/scripts/export-profiles.mjs` from `/content`; its images come from here.
+Header, section labels, one card per project and the footer, each in a day and
+a night version that the README swaps with the visitor's theme. Each card links
+to its project. The art of a card is the `art` of its repo in `copy.json >
+social-preview`.
+
+```sh
+cd web && npm run profiles            # README.md + readme.json in web/profiles-out/
+cd ../brand/templates && npm run readme  # -> web/profiles-out/assets/readme/*.png (@2x)
+```
+
+The `profiles` workflow runs both and pushes README and images to the profile repo.
+
 ## Rules the templates already follow
 
 From `brand/specs.md`: one red element per view (the eclipse art or the top rule,

@@ -39,7 +39,7 @@ picture and says it plainly. Humor allowed, never required.
 ## Examples (drafts to tune)
 
 **Bio, short**
-> Software engineer. I build systems with my own light.
+> Software engineer. I build things that run on their own light.
 
 **Bio, long**
 > Software engineer working on architecture and agentic systems.

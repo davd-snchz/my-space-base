@@ -93,7 +93,7 @@ joins the brand:
 **Bio** (limit 150)
 
 1. AI agents and systems engineer. Notes after dark.
-2. I build systems with my own light. Notes on the work and the night around it.
+2. I build things that run on their own light. Notes on the work and the night around it.
 
 **Highlights** (covers in `out/highlight-*.png`): Work · Notes · Systems · Talks · Me
 
@@ -115,3 +115,4 @@ joins the brand:
 
 - *Source, not reflection.* Banners.
 - *Own light.* Web and OG image.
+- *I build things that run on their own light.* Statement: web hero, README header (`content/profile.yml`).

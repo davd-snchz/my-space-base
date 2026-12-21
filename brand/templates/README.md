@@ -36,8 +36,13 @@ Edit `copy.json`. Facts come from `/content`. Each piece holds a list; every ent
 | post | 1080×1350 | kicker, title, body, page, size |
 | story | 1080×1920 | kicker, title, body |
 | highlight | 1080×1920 | icon |
+| wallpaper-desktop | 3840×2160 | art |
+| wallpaper-phone | 1290×2796 | art |
 
 `art` is one of `eclipse`, `rays`, `stipple`, `hatching`, `grid`.
+
+Wallpapers are dark and wordless; their `art` is one of `eclipse`, `far-side`,
+`horizon`, `orbit`, `phases` (drawn in `lib/wallpaper.mjs`).
 
 ## GitHub profile README
 

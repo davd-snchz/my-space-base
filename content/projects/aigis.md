@@ -13,13 +13,13 @@ links:
   repo: https://github.com/davd-snchz/Aigis
 ---
 
-## Problem
+## Why on my own machine
 
 Talking to a machine only feels natural when it answers fast and knows when you have
 finished speaking. Most voice assistants solve that with someone else's cloud. I
 wanted the whole loop on my own hardware.
 
-## Approach
+## Listen, think, speak
 
 A pipeline of local models, each behind its own adapter so any piece can be swapped:
 
@@ -29,13 +29,13 @@ A pipeline of local models, each behind its own adapter so any piece can be swap
 - **Speak.** Qwen3-TTS, fed sentence by sentence through a double queue, so synthesis
   and playback overlap with generation.
 
-## What I found
+## The slow part was not the model
 
 I profiled the full pipeline on an AMD GPU (ROCm). The bottleneck was not the language
 model: it was speech synthesis. The current work moves it to a C++ streaming engine
 to cut the time to first audio.
 
-## Next
+## A drone that answers back
 
 Aigis is one half of a bigger idea. DroneSwarm is about agents coordinating with each
 other; Aigis is about people talking to an agent. The next project joins both in

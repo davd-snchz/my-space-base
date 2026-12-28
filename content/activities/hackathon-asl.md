@@ -7,4 +7,5 @@ location: Córdoba
 role: Participant
 summary: Hackathon run by the Free Software Lab.
 traits: [community]
+see: /experience#asl-coordination
 ---

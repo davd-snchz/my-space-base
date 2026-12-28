@@ -12,7 +12,7 @@ links:
   repo: https://github.com/davd-snchz/Syntra
 ---
 
-## Context
+## The course project
 
 The team project for the Information Systems course: a chatbot platform that connects
 to an ERP (Odoo) through n8n and enriches answers with documents and reviews.
@@ -23,6 +23,6 @@ The server infrastructure underneath it: containers, a reverse proxy, internal D
 private networking over Tailscale and single sign-on, so every service could reach the
 ones it needed and nothing else.
 
-## Result
+## The mark
 
 Matrícula de Honor (9.8/10), the highest distinction in the course.

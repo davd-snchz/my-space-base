@@ -8,6 +8,7 @@ at build time (Zod), so a missing field or a bad date fails the build with a cle
 | `profile.yml` | Name, role, statement, lede, location, email, links, CV | Home hero, contact, footer, SEO |
 | `projects/*.md` | One file per project; Markdown body = case study | `/projects`, `/projects/<file>` |
 | `activities/*.md` | Talks, workshops, communities, hackathons, awards; body optional | `/activities` (own page only if it has a body) |
+| `commits/<project>.json` | Commit messages of a project, oldest first, as a snapshot of git | Home and the project's page |
 | `experience.yml` | Roles (job, internship, freelance, research, volunteer) | `/experience`, home |
 | `education.yml` | Degrees and courses | `/experience` |
 | `skills.yml` | Groups of skills, no levels | `/experience` |
@@ -19,6 +20,7 @@ at build time (Zod), so a missing field or a bad date fails the build with a cle
   `systems`, `agents`, `community`, `real-problems`. The home page lists each trait with its proof.
 - `draft: true` shows an entry in `npm run dev` and `npm run build:preview` only, never in production.
   The current entries are all drafts with example text: replace them.
-- Projects: `featured: true` puts them on the home page (max 3, by `order`). `tone: night` gives the
+- Projects: all of them are on the home page, by `order` (the first three with their own section). `tone: night` gives the
   project a dark page, for colder or more introspective pieces.
+- `see` on an activity without a body is the page its row leads to (`/projects/syntra`, `/experience#uco`).
 - Write in English, following `brand/voice.md`. Summaries are one line (max 160 characters).

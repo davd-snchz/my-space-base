@@ -8,4 +8,5 @@ role: Instructor
 summary: Workshops for fellow students, from a first commit to a running container. More than 20 students so far.
 traits: [community]
 featured: true
+see: /experience#asl-coordination
 ---

@@ -30,17 +30,26 @@ function mount(root: HTMLElement) {
 
   let hover: number | null = null;
   const prev = new Map<number, Pt>();
+  // Lines grow out of a drone as it gets to its place: 0 on the way, 1 once there.
+  const reach = new Map<number, number>();
+  const ramp = (v: number, from: number, to: number) => { const t = Math.max(0, Math.min(1, (v - from) / (to - from))); return t * t * (3 - 2 * t); };
   function draw(t: number) {
     ctx.clearRect(0, 0, w, h);
     // Between two ticks (20 Hz) drones are drawn where they are on the way.
     const at = swarm.drones.map((d) => { const p = prev.get(d.id) ?? d; return px({ x: p.x + (d.x - p.x) * t, y: p.y + (d.y - p.y) * t }); });
     ctx.lineWidth = 0.7;
+    const long = 1.1 * Math.sqrt(30 / swarm.flying.length); // fewer drones, bigger cells, longer lines
     swarm.owner.forEach((o, i) => {
       const d = swarm.drones[o]; if (!d) return;
-      const s = px(swarm.samples[i]), p = at[o], lit = d.down !== undefined || d.id === hover;
+      const s = px(swarm.samples[i]), p = at[o], m = Math.hypot(s.x - p.x, s.y - p.y) / k;
+      const grown = (reach.get(d.id) ?? 0) * ramp(m, long * 1.5, long), lit = d.down !== undefined || d.id === hover;
       ctx.strokeStyle = lit ? red : ink;
-      ctx.globalAlpha = d.down !== undefined ? 1 - d.down / (TIMEOUT * 1.2) : lit ? 1 : 0.5;
-      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(s.x, s.y); ctx.stroke();
+      const alpha = d.down !== undefined ? 1 - d.down / (TIMEOUT * 1.2) : lit ? 1 : 0.5;
+      if (grown > 0.01) {
+        ctx.globalAlpha = alpha * grown;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + (s.x - p.x) * grown, p.y + (s.y - p.y) * grown); ctx.stroke();
+      }
+      ctx.globalAlpha = Math.max(0.3, alpha * grown); // the hand itself is always there, faint
       ctx.fillStyle = lit ? red : ink; ctx.beginPath(); ctx.arc(s.x, s.y, 0.9, 0, 7); ctx.fill();
     });
     ctx.globalAlpha = 1;
@@ -65,6 +74,8 @@ function mount(root: HTMLElement) {
     if (moved) swarm.samples = domain(landmarks(fold));
     prev.clear(); swarm.drones.forEach((d) => prev.set(d.id, { x: d.x, y: d.y }));
     swarm.tick();
+    for (const id of reach.keys()) if (!swarm.drones.some((d) => d.id === id)) reach.delete(id);
+    for (const d of swarm.drones) { const r = reach.get(d.id) ?? 0; reach.set(d.id, r + (ramp(d.far, 0.7, 0.15) - r) * 0.12); }
   };
   // Reduced motion: no flight, only where they end up.
   const settle = () => { for (let i = 0; i < 400; i++) step(); prev.clear(); report(); draw(1); };

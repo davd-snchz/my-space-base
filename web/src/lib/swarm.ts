@@ -4,7 +4,7 @@
 // All drones share one process here, so there is no network between them.
 
 export type Pt = { x: number; y: number };
-export type Drone = Pt & { id: number; vx: number; vy: number; down?: number };
+export type Drone = Pt & { id: number; vx: number; vy: number; /** Metres left to where it is heading. */ far: number; down?: number };
 
 export const TICK = 0.05; // s, 20 Hz
 export const TIMEOUT = 0.5; // s without news before a neighbour stops counting
@@ -86,7 +86,7 @@ export class Swarm {
     const id = this.nextId++, slot = id % 16, r = 5 + 1.5 * (Math.floor(id / 16) % 3), a = (2 * Math.PI * slot) / 16;
     const golden = id * 2.39996; // 5 cm of symmetry breaking: two drones never start on the same spot
     const p = at ?? { x: r * Math.cos(a), y: r * Math.sin(a) };
-    this.drones.push({ id, x: p.x + 0.05 * Math.cos(golden), y: p.y + 0.05 * Math.sin(golden), vx: 0, vy: 0 });
+    this.drones.push({ id, x: p.x + 0.05 * Math.cos(golden), y: p.y + 0.05 * Math.sin(golden), vx: 0, vy: 0, far: Infinity });
     this.assign();
     return true;
   }
@@ -129,6 +129,7 @@ export class Swarm {
       let goal: Pt;
       if (sum[i].n) goal = { x: sum[i].x / sum[i].n, y: sum[i].y / sum[i].n };
       else goal = this.samples.reduce((a, b) => (Math.hypot(b.x - d.x, b.y - d.y) < Math.hypot(a.x - d.x, a.y - d.y) ? b : a));
+      d.far = Math.hypot(goal.x - d.x, goal.y - d.y);
       let sx = (goal.x - d.x) * ALPHA, sy = (goal.y - d.y) * ALPHA;
       const len = Math.hypot(sx, sy), max = V_MAX * TICK;
       if (len > max) { sx *= max / len; sy *= max / len; }

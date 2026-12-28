@@ -15,7 +15,7 @@ npm run profiles  # GitHub profile README + LinkedIn sheet in profiles-out/
 
 | Route | Source |
 |---|---|
-| `/` | `profile.yml`, featured projects, latest activities and roles |
+| `/` | `profile.yml`, projects (DroneSwarm, Aigis and mystash have their own section), roles |
 | `/projects`, `/projects/<id>` | `content/projects/*.md` |
 | `/experience` | `experience.yml`, `education.yml`, `skills.yml` |
 | `/activities`, `/activities/<id>` | `content/activities/*.md` |
@@ -30,6 +30,17 @@ Schemas live in `src/content.config.ts`; field docs in `content/README.md`.
 - `npm run tokens` runs Style Dictionary on `../brand/tokens.json` and writes `src/styles/tokens.css` (CSS variables, git-ignored).
 - `src/lib/brand.ts` reads `../brand/tokens.json`, `voice.md`, `specs.md` and `assets/*.svg` at build time. Swatches, contrast ratios, type scale, spacing, voice examples and the pieces matrix all come from there.
 - `src/lib/art.ts` draws the illustration language and textures (rays, stipple, hatching, grid, screentone, ink, grain) as SVG using the token variables.
+
+## What moves
+
+- `scripts/hover.ts` + `.btn`, `.tap`, `.cover` in `site.css`: buttons and whole-block links. Put `.tap`
+  on the block and `<a class="cover"><span>title</span></a>` inside; other links in the block still work.
+- `scripts/tone.ts`: screentone under the pointer in every `[data-tone]` section.
+- `lib/swarm.ts` + `scripts/swarm.ts`: DroneSwarm's controller ported to 2D, and its drawing.
+- `scripts/moon.ts`: the moon in the contact band, with the real phase of the day.
+- `scripts/orbit.ts`: the moon that follows the cursor and its docks.
+
+With reduced motion the simulation shows only its end state and the rest stays still.
 
 ## Docker
 

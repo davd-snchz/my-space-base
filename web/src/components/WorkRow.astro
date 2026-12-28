@@ -1,0 +1,21 @@
+---
+// One project as a full-width row. The whole row is the link.
+import type { CollectionEntry } from 'astro:content';
+import { years } from '../lib/content';
+interface Props { project: CollectionEntry<'projects'>; heading?: 'h2' | 'h3' }
+const { project, heading: H = 'h2' } = Astro.props;
+const d = project.data;
+---
+<li class="tap work">
+  <H><a class="cover" href={`/projects/${project.id}`}><span>{d.title}</span></a>{d.draft && <span class="meta red"> draft</span>}</H>
+  <p>{d.summary}</p>
+  <span class="mono small muted">{years(d.start, d.end, d.status)}</span>
+</li>
+<style>
+  .work { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 130px; gap: var(--space-2) var(--space-4); align-items: baseline; padding: var(--space-4) 0; border-bottom: var(--border-hairline) solid var(--role-border); }
+  h2, h3 { margin: 0; font-size: clamp(34px, 4.6vw, 56px); line-height: 1; letter-spacing: -0.045em; font-weight: var(--font-weight-bold); }
+  h3 { font-size: var(--font-size-heading); }
+  p { margin: 0; color: var(--role-text-muted); max-width: 48ch; }
+  .mono { text-align: right; }
+  @media (max-width: 860px) { .work { grid-template-columns: minmax(0, 1fr); } .mono { text-align: left; } }
+</style>

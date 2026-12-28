@@ -3,7 +3,9 @@ import { render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
 import Dock from '../../components/Dock.astro';
-import { range, traitInfo } from '../../lib/content';
+import Swarm from '../../components/Swarm.astro';
+import Commits from '../../components/Commits.astro';
+import { range } from '../../lib/content';
 
 export async function getStaticPaths() {
   const { published } = await import('../../lib/content');
@@ -15,49 +17,67 @@ const { project, next } = Astro.props;
 const d = project.data;
 const night = d.tone === 'night';
 const { Content } = await render(project);
+// content/commits/<id>.json, when a project has one, shows its history on the page.
+const histories = import.meta.glob<{ default: { date: string; message: string }[] }>('../../../../content/commits/*.json', { eager: true });
+const commits = Object.entries(histories).find(([f]) => f.endsWith(`/${project.id}.json`))?.[1].default;
 const links = Object.entries(d.links).filter(([, v]) => v) as [string, string][];
 ---
 <Site title={d.title} description={d.summary} cold={night}>
   <main>
     <article>
-      <header class="head">
+      <header class="head" data-tone>
         <div class="wrap head-in">
           <div>
-            <p class="label"><a href="/projects">Work</a> / {d.status}{d.draft && ' · draft'}<Dock id="project" /></p>
-            <h1 class="display">{d.title}</h1>
+            <p class="back"><a href="/projects">All work</a>{d.draft && ' (draft)'}</p>
+            <h1 class="display">{d.title}<Dock id="project" /></h1>
             <p class="lede">{d.summary}</p>
           </div>
-          <div class="art"><ProjectArt traits={d.traits} tone={d.tone} size={220} seed={11} /></div>
+          {project.id !== 'droneswarm' && <div class="art"><ProjectArt traits={d.traits} tone={d.tone} size={220} seed={11} /></div>}
         </div>
         <div class="wrap">
           <dl class="facts">
             <div><dt class="meta">When</dt><dd class="mono small">{range(d.start, d.end)}</dd></div>
             {d.role && <div><dt class="meta">Role</dt><dd>{d.role}</dd></div>}
-            {d.traits.length > 0 && <div><dt class="meta">Proves</dt><dd>{d.traits.map((t) => traitInfo[t].name).join(' · ')}</dd></div>}
-            {links.length > 0 && <div><dt class="meta">Links</dt><dd class="mono small">{links.map(([k, v]) => <a href={v}>{k} ↗</a>)}</dd></div>}
+            {d.stack.length > 0 && <div><dt class="meta">Made with</dt><dd>{d.stack.join(', ')}</dd></div>}
+            {links.length > 0 && <div><dt class="meta">Links</dt><dd>{links.map(([k, v]) => <a href={v}>{k === 'repo' ? 'Source on GitHub' : k}</a>)}</dd></div>}
           </dl>
-          {d.stack.length > 0 && <ul class="tags">{d.stack.map((s) => <li>{s}</li>)}</ul>}
         </div>
       </header>
-      <div class="wrap body"><div class="prose"><Content /></div></div>
+      {project.id === 'droneswarm' && (
+        <section class="wrap demo" aria-label="Try it">
+          <Swarm />
+          <p class="small muted">This is the drones' real rule set, moved from C++ to your browser and flattened to two dimensions. The network between machines is the part you can't see here.</p>
+        </section>
+      )}
+      <div class="body" data-tone><div class="wrap">
+        <div class="prose"><Content /></div>
+        {commits && <div class="history"><Commits commits={commits} start="no sabía escribir aggregate" repo={d.links.repo} /></div>}
+      </div></div>
     </article>
     {next && next.id !== project.id && (
-      <nav class="wrap next" aria-label="Next project">
-        <span class="meta">Next</span> <a href={`/projects/${next.id}`}>{next.data.title} →</a>
+      <nav class="tap next" data-tone aria-label="Next project">
+        <div class="wrap"><span class="small muted">Next</span><a class="cover" href={`/projects/${next.id}`}><span>{next.data.title}</span></a></div>
       </nav>
     )}
   </main>
 </Site>
 <style>
-  .head { padding: var(--space-12) 0 var(--space-6); border-bottom: var(--border-hairline) solid var(--role-border); }
+  .back { margin: 0; }
+  .head { position: relative; padding: var(--space-8) 0 var(--space-6); border-bottom: var(--border-hairline) solid var(--role-border); }
   :global(.cold) .head { border-color: var(--color-muted); }
+  .head .wrap { position: relative; }
   .head-in { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: var(--space-6); align-items: end; }
   .art :global(svg) { width: 100%; height: auto; }
-  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-8) 0 var(--space-3); }
+  .facts { display: grid; grid-template-columns: 1fr 1.2fr 1.8fr 1fr; gap: var(--space-3); margin: var(--space-6) 0 0; }
   .facts div { border-top: var(--border-hairline) solid currentColor; padding-top: var(--space-1); }
   .facts dd { margin: 6px 0 0; display: flex; gap: var(--space-2); flex-wrap: wrap; }
   .body { padding-top: var(--space-6); padding-bottom: var(--space-12); }
-  .next { display: flex; gap: var(--space-2); align-items: baseline; padding-top: var(--space-6); padding-bottom: var(--space-6); border-top: var(--border-hairline) solid var(--role-border); font-size: var(--font-size-body-l); }
+  .demo { padding-top: var(--space-4); }
+  .demo > p { max-width: 68ch; }
+  .history { max-width: 68ch; margin-top: var(--space-8); }
+  .next { padding: var(--space-6) 0; border-top: var(--border-hairline) solid var(--role-border); }
+  .next .wrap { display: grid; gap: var(--space-1); }
+  .next .cover { font-size: clamp(40px, 6vw, var(--font-size-display-l)); line-height: 1.05; letter-spacing: -0.05em; font-weight: var(--font-weight-bold); }
   :global(.cold) .next { border-color: var(--color-muted); }
   @media (max-width: 760px) { .head-in { grid-template-columns: 1fr; } .art { width: 140px; } .facts { grid-template-columns: 1fr 1fr; } }
 </style>

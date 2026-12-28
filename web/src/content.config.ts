@@ -67,6 +67,8 @@ const activities = defineCollection({
     summary: z.string(),
     traits,
     featured: z.boolean().default(false),
+    /** Page of this site that tells more, e.g. /projects/syntra. Used when the entry has no body. */
+    see: z.string().startsWith('/').optional(),
     links: z.object({
       url: url.optional(), slides: url.optional(), video: url.optional(), repo: url.optional(),
     }).default({}),

@@ -1,42 +1,64 @@
 ---
-// Night band: the one cold area on day pages. Red rule above, white details.
+// Night band: the one cold area on day pages. Red rule above, white details, tonight's moon.
 import { profile } from '../lib/content';
-import { stipple } from '../lib/art';
 import Dock from './Dock.astro';
 interface Props { heading?: 'h1' | 'h2' }
-const { heading = 'h2' } = Astro.props;
+const { heading: H = 'h2' } = Astro.props;
 const p = await profile();
-const H = heading;
-const channels = [
-  p.email && ['email', `mailto:${p.email}`, p.email],
-  ...Object.entries(p.links).filter(([, v]) => v).map(([k, v]) => [k, v as string, (v as string).replace(/^https?:\/\/(www\.)?/, '')]),
-].filter(Boolean) as [string, string, string][];
+const links = Object.entries(p.links).filter(([, v]) => v) as [string, string][];
+const label: Record<string, string> = { github: 'GitHub', linkedin: 'LinkedIn', x: 'X', instagram: 'Instagram' };
+const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
 ---
-<section class="cold band" id="contact">
-  <div class="band-moon" set:html={stipple(420, 1400, 19, 'var(--color-paper)')} />
+<section class="cold band" id="contact" data-tone>
   <div class="wrap band-in">
-    <div>
-      <p class="label">Contact<Dock id="contact" /></p>
-      <H class="band-title">The hard problems<br /><span class="accent">are the good ones.</span></H>
-      <p class="lede">{p.availability || 'Write if you have one. I read everything and answer what I can help with.'}</p>
+    <div class="copy">
+      <H class="band-title">Write to me<Dock id="contact" /></H>
+      {p.availability && <p class="lede">{p.availability}</p>}
+      <ul class="channels">
+        {p.email && (
+          <li class="tap">
+            <a class="cover" href={`mailto:${p.email}`}><span>Email</span></a><span class="mono small">{p.email}</span>
+            <button class="btn copy-btn" type="button" data-copy={p.email}>Copy</button>
+          </li>
+        )}
+        {links.map(([k, href]) => (
+          <li class="tap"><a class="cover" href={href} rel="me noopener"><span>{label[k] ?? k}</span></a><span class="mono small">{bare(href)}</span></li>
+        ))}
+      </ul>
     </div>
-    <ul class="channels">
-      {channels.map(([k, href, text]) => (
-        <li><span class="meta">{k}</span><a href={href} rel="me noopener">{text}</a></li>
-      ))}
-      {!channels.length && <li class="muted mono small">Channels coming soon.</li>}
-    </ul>
+    <div class="moon" data-moon>
+      <div class="disc"><canvas aria-hidden="true"></canvas><input type="range" min="-15" max="15" step="0.25" value="0" aria-label="Move the moon through the month" /></div>
+      <output class="mono small"></output>
+    </div>
   </div>
 </section>
-
+<script>
+  import { start } from '../scripts/moon';
+  start();
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy!); b.textContent = 'Copied'; } catch { b.textContent = 'Press Ctrl+C'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+  }));
+</script>
 <style>
-  .band { position: relative; overflow: hidden; padding: var(--space-16) 0; }
-  .band-moon { position: absolute; right: -80px; top: 50%; translate: 0 -50%; width: 420px; opacity: .55; pointer-events: none; }
-  .band-moon :global(svg) { width: 100%; height: auto; }
-  .band-in { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-8); align-items: end; }
-  .band-title { margin: var(--space-2) 0 var(--space-3); font-size: clamp(40px, 6vw, var(--font-size-display-l)); line-height: var(--font-leading-display); letter-spacing: var(--font-tracking-display); font-weight: var(--font-weight-bold); }
-  .channels { list-style: none; margin: 0; padding: 0; border-top: var(--border-hairline) solid var(--color-muted); }
-  .channels li { display: grid; grid-template-columns: 96px 1fr; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: var(--border-hairline) solid var(--color-muted); align-items: baseline; }
-  .channels a { font-family: var(--font-family-mono); font-size: var(--font-size-body-s); word-break: break-all; }
-  @media (max-width: 860px) { .band-in { grid-template-columns: 1fr; } .band-moon { opacity: .3; } }
+  .band { position: relative; overflow: hidden; padding: var(--space-12) 0; }
+  .band-in { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: var(--space-8); align-items: center; }
+  .band-title { margin: 0 0 var(--space-3); font-size: clamp(40px, 6vw, var(--font-size-display-l)); line-height: 1; letter-spacing: var(--font-tracking-display); font-weight: var(--font-weight-bold); }
+  .channels { list-style: none; margin: var(--space-6) 0 0; padding: 0; border-top: var(--border-hairline) solid var(--color-muted); }
+  .channels li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; min-height: 58px; border-bottom: var(--border-hairline) solid var(--color-muted); }
+  .channels li > span { overflow-wrap: anywhere; }
+  .copy-btn { padding: 7px 12px; min-width: 84px; justify-content: center; }
+  .moon { justify-self: end; width: min(100%, 380px); text-align: center; }
+  .disc { position: relative; aspect-ratio: 1; }
+  canvas { width: 100%; height: 100%; display: block; transition: scale var(--motion-hover-time) var(--motion-hover-ease); }
+  .disc:hover canvas { scale: 1.03; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .disc:has(:focus-visible) { outline: 2px solid var(--role-text-on-cold); outline-offset: 6px; border-radius: var(--radius-round); }
+  output { display: block; min-height: 1.5em; margin-top: var(--space-2); color: var(--role-text-muted-on-cold); }
+  @media (max-width: 860px) { .band-in { grid-template-columns: minmax(0, 1fr); } .moon { justify-self: center; width: 260px; } }
+  @media (max-width: 480px) {
+    .channels li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-2); padding: var(--space-2) 0; }
+    .channels li > span { grid-row: 2; font-size: 13px; }
+    .channels li > span { grid-column: 1 / -1; }
+  }
 </style>

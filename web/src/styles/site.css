@@ -18,15 +18,13 @@
 .site-nav { display: flex; gap: var(--space-3); font-family: var(--font-family-mono); font-size: var(--font-size-body-s); overflow-x: auto; scrollbar-width: none; }
 .site-nav a { text-decoration: none; white-space: nowrap; }
 .site-nav a[aria-current='page'] { color: var(--role-accent); }
-.site-nav a .red { font-size: var(--font-size-meta); }
 
-/* section heads: label and title */
+/* sections */
 .section { position: relative; padding: var(--space-12) 0; border-bottom: var(--border-hairline) solid var(--role-border); }
 .section-head { position: relative; display: flex; justify-content: space-between; align-items: end; gap: var(--space-3); margin-bottom: var(--space-6); }
-.section-head h2 { position: relative; z-index: 1; margin: var(--space-2) 0 0; font-size: clamp(32px, 4.4vw, var(--font-size-display-m)); line-height: 1.02; letter-spacing: -0.04em; font-weight: var(--font-weight-bold); }
-.section-head .title { position: relative; display: inline-block; }
+.section-head h2 { margin: 0; font-size: clamp(32px, 4.4vw, var(--font-size-display-m)); line-height: 1.02; letter-spacing: -0.04em; font-weight: var(--font-weight-bold); }
 .section { overflow: hidden; }
-.section-head .more { font-family: var(--font-family-mono); font-size: var(--font-size-body-s); white-space: nowrap; }
+.section-head > a { white-space: nowrap; }
 
 h1.display {
   margin: var(--space-3) 0;
@@ -59,13 +57,74 @@ h1.display .accent { font-size: 1.08em; display: inline-block; }
 .cold .muted, .cold .lede, .cold .row p { color: var(--role-text-muted-on-cold); }
 .cold .rows, .cold .row { border-color: var(--color-muted); }
 
-/* buttons */
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: var(--radius-button); border: var(--border-hairline) solid var(--role-text); font-family: var(--font-family-mono); font-size: var(--font-size-body-s); text-decoration: none; }
-.btn.primary { background: var(--role-text); color: var(--role-bg); }
-.btn.primary:hover { background: var(--role-accent); border-color: var(--role-accent); color: var(--color-paper); }
-.cold .btn { border-color: var(--role-text-on-cold); }
-.cold .btn.primary { background: var(--role-text-on-cold); color: var(--role-bg-cold); }
-.cold .btn.primary:hover { background: var(--role-text-muted-on-cold); border-color: var(--role-text-muted-on-cold); color: var(--role-bg-cold); }
+/* buttons: a disk slides over them like an eclipse, from where the pointer came in
+   (--x, --y from scripts/hover.ts) to where it leaves */
+.btn { --face: var(--role-text); --over: var(--role-bg); position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: var(--radius-button); border: var(--border-hairline) solid var(--face); background: transparent; color: var(--face); font: inherit; font-size: 15px; line-height: 1.4; text-decoration: none; cursor: pointer; transition: color var(--motion-hover-time) var(--motion-hover-ease), border-color var(--motion-hover-time) var(--motion-hover-ease), scale .2s var(--motion-hover-ease), opacity .3s; }
+.btn::before { content: ''; position: absolute; z-index: -1; left: var(--x, 0); top: var(--y, 100%); width: calc(200% + 80px); aspect-ratio: 1; translate: -50% -50%; scale: 0; border-radius: var(--radius-round); background: var(--face); transition: scale var(--motion-hover-time) var(--motion-hover-ease); }
+.btn:active { scale: .97; }
+.btn:has(:checked) { color: var(--over); }
+.btn:has(:checked)::before { scale: 1; }
+.btn:has(:focus-visible) { outline: 2px solid var(--role-accent); outline-offset: 3px; z-index: 1; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.primary { background: var(--face); color: var(--over); }
+.btn.primary::before { background: var(--role-accent); }
+.cold .btn { --face: var(--role-text-on-cold); --over: var(--role-bg-cold); }
+.cold .btn.primary::before { background: var(--role-text-muted-on-cold); }
+@media (hover: hover) {
+  .btn:not(:disabled):hover { color: var(--over); }
+  .btn:not(:disabled):hover::before { scale: 1; }
+  .btn.primary:not(:disabled):hover { border-color: var(--role-accent); }
+}
+.btn:focus-visible { color: var(--over); }
+.btn:focus-visible::before { scale: 1; }
+
+/* text links: the underline leaves by the right and comes back from the left */
+.page a:not(.btn, .cover, .site-id) { --line: var(--role-accent); text-decoration: none; padding-bottom: 2px; background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat; transition: color var(--motion-hover-time) var(--motion-hover-ease); }
+.page .cold a, .page.cold a { --line: var(--role-text-muted-on-cold) !important; }
+.site-nav a:not(.btn) { background-size: 0 1px !important; transition: background-size var(--motion-hover-time) var(--motion-hover-ease), color var(--motion-hover-time) !important; }
+.site-nav a[aria-current='page'] { background-size: 100% 1px !important; }
+@media (hover: hover) {
+  .site-nav a:hover { background-size: 100% 1px !important; }
+  .page a:not(.btn, .cover, .site-id, .site-nav a):hover { animation: redraw calc(var(--motion-hover-time) * 1.5) var(--motion-hover-ease); }
+}
+@keyframes redraw {
+  0% { background-size: 100% 1px; background-position: 100% 100%; }
+  45% { background-size: 0 1px; background-position: 100% 100%; }
+  46% { background-size: 0 1px; background-position: 0 100%; }
+  100% { background-size: 100% 1px; background-position: 0 100%; }
+}
+
+/* a block that leads somewhere is a link from edge to edge: .cover stretches over .tap.
+   A small moon comes in from the left and the title makes room for it. */
+.tap { --shift: 26px; position: relative; }
+.tap .dock { transition: translate var(--motion-hover-time) var(--motion-hover-ease); }
+.cover { text-decoration: none; }
+/* the inner span moves, not the link: a moved link would shrink its stretched area */
+.cover span { position: relative; display: inline-block; transition: translate var(--motion-hover-time) var(--motion-hover-ease), color var(--motion-hover-time) var(--motion-hover-ease); }
+.cover::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.cover span::before { content: ''; position: absolute; left: calc(-1 * var(--shift)); top: .6em; width: calc(var(--shift) * .42); height: calc(var(--shift) * .42); border-radius: var(--radius-round); background: var(--role-accent); translate: -60% -50%; scale: 0; transition: scale var(--motion-hover-time) var(--motion-hover-ease), translate var(--motion-hover-time) var(--motion-hover-ease); }
+.cold .cover span::before { background: var(--role-text-on-cold); }
+.tap :is(button, a:not(.cover)) { position: relative; z-index: 2; }
+.tap p, .tap .mono, .tap .meta { transition: color var(--motion-hover-time) var(--motion-hover-ease); }
+.tap:focus-within:has(.cover:focus-visible) { outline: 2px solid var(--role-accent); outline-offset: 4px; }
+.cold .tap:has(.cover:focus-visible) { outline-color: var(--role-text-on-cold); }
+.cover:focus-visible { outline: 0; }
+@media (hover: hover) {
+  .tap:hover .cover span, .tap:hover .cover + .dock { translate: var(--shift) 0; }
+  .tap:hover .cover span::before { scale: 1; translate: 0 -50%; }
+  .tap:hover :is(p, .mono, .meta) { color: var(--role-text); }
+  .cold .tap:hover :is(p, .mono, .meta) { color: var(--role-text-on-cold); }
+  .cold .cover:hover { color: inherit; }
+}
+/* the rest of a list steps back while one entry is under the pointer */
+.dim > li { transition: opacity var(--motion-hover-time) var(--motion-hover-ease); }
+@media (hover: hover) { .dim:hover > li:not(:hover) { opacity: .45; } }
+.dim > li:target { animation: found 2.4s var(--motion-hover-ease); }
+@keyframes found { from { background: var(--role-accent); color: var(--role-bg); } }
+
+/* screentone that swells under the pointer (scripts/tone.ts) */
+[data-tone] { position: relative; }
+.tone-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: calc(var(--texture-screentone-opacity) * 1.6); }
 
 .empty { padding: var(--space-6); border: var(--border-hairline) dashed var(--role-border); color: var(--role-text-muted); font-family: var(--font-family-mono); font-size: var(--font-size-body-s); }
 
@@ -77,7 +136,6 @@ h1.display .accent { font-size: 1.08em; display: inline-block; }
 /* long-form text (project and activity bodies) */
 .prose { max-width: 68ch; font-size: 17px; }
 .prose h2 { font-size: var(--font-size-heading); letter-spacing: -0.03em; margin: var(--space-8) 0 var(--space-2); font-weight: var(--font-weight-bold); }
-.prose h2::before { content: ''; display: block; width: var(--space-4); height: var(--border-top-rule); background: var(--role-accent); margin-bottom: var(--space-2); }
 .prose h3 { font-size: var(--font-size-body-l); margin: var(--space-4) 0 var(--space-1); }
 .prose p, .prose li { color: inherit; }
 .prose blockquote { margin: var(--space-4) 0; padding-left: var(--space-3); border-left: var(--border-hairline) solid var(--role-accent); font-family: var(--font-family-accent); font-style: italic; font-size: var(--font-size-body-l); }
@@ -95,14 +153,14 @@ h1.display .accent { font-size: 1.08em; display: inline-block; }
 /* a whole page on the night surface (project tone: night) */
 .page.cold { border-top: 0; min-height: 100vh; }
 .cold .site-top { background: color-mix(in srgb, var(--role-bg-cold) 88%, transparent); border-color: var(--color-muted); }
-.cold .site-nav a[aria-current='page'], .cold .site-nav a .red { color: var(--role-text-muted-on-cold); }
-@media (max-width: 560px) { .site-nav { gap: var(--space-2); } .site-nav a .red { display: none; } }
+.cold .site-nav a[aria-current='page'] { color: var(--role-text-muted-on-cold); }
+@media (max-width: 560px) { .site-top .wrap { gap: var(--space-2); } .site-nav { gap: 14px; font-size: 13px; } }
 
 /* orbit (scripts/orbit.ts, tokens.json → motion): canvas over the page, never takes clicks */
 .orbit-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 20; }
-/* dock: dashed ring with a crosshair at the end of a label line; only when the orbit runs */
+/* dock: dashed ring with a crosshair after a title; only when the orbit runs */
 .dock { display: none; }
-.orbit .dock { --dock-c: var(--role-text-muted); display: inline-flex; align-items: center; gap: 6px; margin: -10px 0 -10px var(--space-2); vertical-align: middle; font-family: var(--font-family-mono); font-size: var(--font-size-meta); letter-spacing: var(--font-tracking-label); text-transform: lowercase; color: var(--dock-c); }
+.orbit .dock { --dock-c: var(--role-text-muted); display: inline-flex; align-items: center; gap: 6px; margin: -10px 0 -10px var(--space-2); vertical-align: middle; font-family: var(--font-family-mono); font-size: var(--font-size-meta); font-weight: var(--font-weight-regular); line-height: 1; letter-spacing: var(--font-tracking-label); text-transform: lowercase; color: var(--dock-c); }
 .orbit .cold .dock { --dock-c: var(--role-text-muted-on-cold); }
 .dock-ring { position: relative; width: var(--motion-dock); height: var(--motion-dock);
   background: linear-gradient(var(--dock-c), var(--dock-c)) center top / 1px 5px no-repeat, linear-gradient(var(--dock-c), var(--dock-c)) center bottom / 1px 5px no-repeat,
@@ -111,3 +169,21 @@ h1.display .accent { font-size: 1.08em; display: inline-block; }
 .dock.docked .dock-ring::before { opacity: 0; }
 .dock-label::after { content: 'dock'; }
 .dock.docked .dock-label::after { content: 'docked'; }
+
+/* the mark in the header eclipses as you read: open at the top, total at the end */
+.site-id .mark { transition: rotate calc(var(--motion-hover-time) * 1.6) var(--motion-hover-ease); }
+@media (hover: hover) { .site-id:hover .mark { rotate: 180deg; } }
+@supports (animation-timeline: scroll()) {
+  .site-id .mark svg circle:last-of-type { animation: eclipse linear both; animation-timeline: scroll(root); }
+}
+@keyframes eclipse { from { transform: translateX(6px); } to { transform: translateX(-6px); } }
+
+/* pages cross-fade instead of blinking */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: var(--motion-hover-time); animation-timing-function: var(--motion-hover-ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .page *, .page *::before, .page *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+  .site-id .mark svg circle:last-of-type { animation: none; }
+}

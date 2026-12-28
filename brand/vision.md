@@ -87,16 +87,23 @@ so the brand outlives any single one of them.
 - **Interface as ornament.** Small mono labels, dates, data bars, grids (Vercel,
   Japanese editorial layouts). Precision against emptiness.
 - **Textured day.** Light surfaces carry a quiet texture: paper grain everywhere,
-  manga screentone fading from one corner, faint ink strokes behind the hero art.
+  manga screentone fading from one corner (on the web it swells under the pointer and settles back), faint ink strokes behind the hero art.
   Section titles stand alone, with no texture beside them. Texture never crosses text.
 - **Orbit (the one pointer motion).** On the web, the hero eclipse leans toward the
   cursor and the light escapes on the other side. A small moon orbits the cursor; when
   the cursor rests it closes into a tiny eclipse with the red rim on the escaping edge.
-  Each hero, page head and section head has a dock at the end of its label line: touch
+  Each hero, page head and section head has a dock right after its title (after the label in the hero): touch
   it with the moon and the moon stays there; pass over it again to pick it up. The moon
   remembers where it was left across pages. Off with reduced motion and on touch. It
-  never hides the cursor and never covers text (over text it shrinks to a dot). No other
-  cursor effects. Values in `tokens.json` → `motion`.
+  never hides the cursor and never covers text (over text it shrinks to a dot). Apart from the
+  screentone, no other cursor effects. Values in `tokens.json` → `motion`.
+- **Everything answers.** Whatever can be pressed moves softly under the pointer. A block that
+  leads somewhere is a link from edge to edge: a small moon slides in from the left and the
+  title makes room for it. Buttons fill like an eclipse, a disk that enters by the side the
+  pointer came from and leaves by the side it goes out. One speed and one curve for all of it:
+  `tokens.json` → `motion.hover`. A block that leads nowhere never pretends to be a link.
+- **The work shows itself.** Prefer a working piece of a project (the DroneSwarm simulation,
+  mystash's commits) to a drawing about it. Never a mock-up presented as the real thing.
 - **Chosen direction: D2, Source × Eclipse.** Vercel-like grid and Geist type,
   Instrument Serif italic for one key phrase, eclipse mark with a red rim.
   Values live in `brand/tokens.json`; marks in `brand/assets/`.

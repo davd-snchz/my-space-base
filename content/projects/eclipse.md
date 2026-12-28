@@ -1,10 +1,10 @@
 ---
 title: Eclipse (formerly Aigis)
-summary: A real-time voice agent that listens, reasons and speaks, running fully on my own machine.
+summary: A voice assistant that lives on my own PC, speaks Spanish, and hands the heavy work to Claude while we keep talking.
 start: "2026-08"
 status: active
-role: Solo · early stage
-stack: [Python, PyTorch, Whisper, llama.cpp, Gemma, Qwen3-TTS, Silero VAD, AMD ROCm]
+role: Solo
+stack: [Python, Pipecat, llama.cpp, Gemma, Parakeet, Qwen3-TTS, WebRTC, TypeScript, React, Claude Agent SDK, Docker, Tailscale]
 traits: [agents, real-problems]
 featured: true
 order: 2
@@ -17,23 +17,41 @@ links:
 
 Talking to a machine only feels natural when it answers fast and knows when you have
 finished speaking. Most voice assistants solve that with someone else's cloud. I
-wanted the whole loop on my own hardware.
+wanted the whole conversation on my own hardware.
 
 ## Listen, think, speak
 
-A pipeline of local models, each behind its own adapter so any piece can be swapped:
+Three models share one 16 GB graphics card (an RX 9060 XT, through Vulkan):
 
-- **Listen.** Silero for voice activity, Whisper (ONNX) for speech-to-text, and a
-  turn detector that decides when you are done, not just when you are quiet.
-- **Think.** Gemma through llama.cpp.
-- **Speak.** Qwen3-TTS, fed sentence by sentence through a double queue, so synthesis
-  and playback overlap with generation.
+- **Listen.** Parakeet turns speech into text in about 50 ms.
+- **Think.** Gemma 4 12B, through llama.cpp.
+- **Speak.** Qwen3-TTS starts to sound about 65 ms after it gets a sentence, in a voice
+  I designed for it.
 
-## The slow part was not the model
+You can hold a key while you speak, or leave the mic open and let Silero and Smart Turn
+work out when you are done. Interrupt it and it goes quiet. Cough, and it only lowers its
+voice until it is sure you had nothing to say.
 
-I profiled the full pipeline on an AMD GPU (ROCm). The bottleneck was not the language
-model: it was speech synthesis. The current work moves it to a C++ streaming engine
-to cut the time to first audio.
+I open it from the PC or the phone. The app sends the sound over WebRTC and Tailscale,
+and nothing is exposed to the internet.
+
+## When it needs help
+
+Reading files, searching the web or going through logs is too much for a small model. It
+passes those jobs to Claude, which works in the background while the conversation goes
+on, and tells me the result when nobody is speaking. That part does leave the machine.
+
+It is also how I chose the model. I tested four on calling the right tool in Spanish.
+Gemma got 9 out of 9. The ones that failed usually said "I'll delegate that" and then
+did nothing.
+
+## Where the time goes
+
+In the first prototype the slow part was the voice, not the language model. Moving
+speech synthesis to a C++ engine fixed that. Now the server needs between 0.7 and 0.9
+seconds from the end of your sentence to the first sound, except on the first turn after
+waking up, which takes up to 2. Most of it goes on the model's first word and on waiting
+for a whole sentence before speaking. That wait is what I want to cut next.
 
 ## A drone that answers back
 

@@ -33,7 +33,7 @@
 > is where I stay until it works.
 >
 > What I'm building:
-> · Eclipse (formerly Aigis): a real-time voice agent that listens, reasons and speaks, fully on my own machine.
+> · Eclipse (formerly Aigis): a voice assistant that runs on my own PC and hands the heavy work to Claude while we keep talking.
 > · DroneSwarm: drones with no central coordinator that copy a human hand in real time,
 > over ROS 2 and DDS.
 >

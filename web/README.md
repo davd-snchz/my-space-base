@@ -15,7 +15,7 @@ npm run profiles  # GitHub profile README + LinkedIn sheet in profiles-out/
 
 | Route | Source |
 |---|---|
-| `/` | `profile.yml`, projects (DroneSwarm, Aigis and mystash have their own section), roles |
+| `/` | `profile.yml`, projects (DroneSwarm, Eclipse and mystash have their own section), roles |
 | `/projects`, `/projects/<id>` | `content/projects/*.md` |
 | `/experience` | `experience.yml`, `education.yml`, `skills.yml` |
 | `/activities`, `/activities/<id>` | `content/activities/*.md` |

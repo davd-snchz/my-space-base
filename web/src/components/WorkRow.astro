@@ -1,13 +1,14 @@
 ---
 // One project as a full-width row. The whole row is the link.
 import type { CollectionEntry } from 'astro:content';
+import Name from './Name.astro';
 import { years } from '../lib/content';
 interface Props { project: CollectionEntry<'projects'>; heading?: 'h2' | 'h3' }
 const { project, heading: H = 'h2' } = Astro.props;
 const d = project.data;
 ---
 <li class="tap work">
-  <H><a class="cover" href={`/projects/${project.id}`}><span>{d.title}</span></a>{d.draft && <span class="meta red"> draft</span>}</H>
+  <H><a class="cover" href={`/projects/${project.id}`}><span><Name title={d.title} /></span></a>{d.draft && <span class="meta red"> draft</span>}</H>
   <p>{d.summary}</p>
   <span class="mono small muted">{years(d.start, d.end, d.status)}</span>
 </li>

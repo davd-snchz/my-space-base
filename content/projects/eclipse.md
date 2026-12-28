@@ -1,5 +1,5 @@
 ---
-title: Aigis
+title: Eclipse (formerly Aigis)
 summary: A real-time voice agent that listens, reasons and speaks, running fully on my own machine.
 start: "2026-08"
 status: active
@@ -37,7 +37,7 @@ to cut the time to first audio.
 
 ## A drone that answers back
 
-Aigis is one half of a bigger idea. DroneSwarm is about agents coordinating with each
-other; Aigis is about people talking to an agent. The next project joins both in
+Eclipse is one half of a bigger idea. DroneSwarm is about agents coordinating with each
+other; Eclipse is about people talking to an agent. The next project joins both in
 hardware: a small drone with a camera, a microphone and a speaker, flown by an AI that
-understands what it sees and talks back through Aigis.
+understands what it sees and talks back through Eclipse.

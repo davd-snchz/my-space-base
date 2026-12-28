@@ -5,6 +5,7 @@ import WorkRow from '../components/WorkRow.astro';
 import Swarm from '../components/Swarm.astro';
 import Commits from '../components/Commits.astro';
 import ContactBand from '../components/ContactBand.astro';
+import Name from '../components/Name.astro';
 import Dock from '../components/Dock.astro';
 import { screentone, ink, heroEclipse, stipple } from '../lib/art';
 import { profile, published, byRecent, statementParts, years } from '../lib/content';
@@ -15,8 +16,8 @@ const s = statementParts(p.statement);
 const projects = (await published('projects')).sort((a, b) => a.data.order - b.data.order);
 const get = (id: string) => projects.find((x) => x.id === id);
 // These three have a section of their own; the rest are listed below them.
-const swarm = get('droneswarm'), aigis = get('aigis'), mystash = get('mystash');
-const rest = projects.filter((x) => ![swarm, aigis, mystash].includes(x));
+const swarm = get('droneswarm'), eclipse = get('eclipse'), mystash = get('mystash');
+const rest = projects.filter((x) => ![swarm, eclipse, mystash].includes(x));
 const roles = (await published('experience')).sort(byRecent);
 ---
 <Site>
@@ -51,13 +52,13 @@ const roles = (await published('experience')).sort(byRecent);
     )}
 
     <div class="split">
-      {aigis && (
-        <section class="cold tap half aigis" data-tone>
-          <div class="aigis-moon" set:html={stipple(420, 1500, 12, 'var(--color-paper)')} />
+      {eclipse && (
+        <section class="cold tap half eclipse" data-tone>
+          <div class="eclipse-moon" set:html={stipple(420, 1500, 12, 'var(--color-paper)')} />
           <div class="half-in">
-            <h2><a class="cover" href="/projects/aigis"><span>{aigis.data.title}</span></a><Dock id="aigis" /></h2>
-            <p>{aigis.data.summary}</p>
-            <p class="mono small">{years(aigis.data.start, aigis.data.end, aigis.data.status)}</p>
+            <h2><a class="cover" href="/projects/eclipse"><span><Name title={eclipse.data.title} /></span></a><Dock id="eclipse" /></h2>
+            <p>{eclipse.data.summary}</p>
+            <p class="mono small">{years(eclipse.data.start, eclipse.data.end, eclipse.data.status)}</p>
           </div>
         </section>
       )}
@@ -122,13 +123,13 @@ const roles = (await published('experience')).sort(byRecent);
   .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); border-top: var(--border-hairline) solid var(--role-border); border-bottom: var(--border-hairline) solid var(--role-border); }
   .half { overflow: hidden; display: flex; min-height: 540px; }
   .half-in { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 640px; padding: var(--space-8) var(--space-6); }
-  .aigis .half-in { margin-left: auto; max-width: 540px; padding-left: var(--space-6); justify-content: flex-end; }
+  .eclipse .half-in { margin-left: auto; max-width: 540px; padding-left: var(--space-6); justify-content: flex-end; }
   .half p { font-size: 18px; margin: var(--space-3) 0 0; max-width: 44ch; color: var(--role-text-muted); }
   .cold.half p { color: var(--role-text-muted-on-cold); }
   .half .mono { font-size: var(--font-size-body-s); }
-  .aigis-moon { position: absolute; right: -90px; top: -110px; width: 440px; opacity: .8; transition: rotate 1.6s var(--motion-hover-ease), scale 1.6s var(--motion-hover-ease); pointer-events: none; }
-  .aigis-moon :global(svg) { width: 100%; height: auto; }
-  .aigis:hover .aigis-moon { rotate: -24deg; scale: 1.06; }
+  .eclipse-moon { position: absolute; right: -90px; top: -110px; width: 440px; opacity: .8; transition: rotate 1.6s var(--motion-hover-ease), scale 1.6s var(--motion-hover-ease); pointer-events: none; }
+  .eclipse-moon :global(svg) { width: 100%; height: auto; }
+  .eclipse:hover .eclipse-moon { rotate: -24deg; scale: 1.06; }
   .above { position: relative; z-index: 2; margin-top: auto; padding-top: var(--space-6); }
 
   .rest { padding-block: var(--space-3) 0; }
@@ -143,11 +144,11 @@ const roles = (await published('experience')).sort(byRecent);
     .hero-in, .split, .intro { grid-template-columns: minmax(0, 1fr); }
     .hero-art { max-width: 320px; justify-self: start; }
     .half { min-height: 420px; }
-    .half-in, .aigis .half-in { max-width: none; margin: 0; }
+    .half-in, .eclipse .half-in { max-width: none; margin: 0; }
   }
   @media (max-width: 760px) {
     .hero, .swarm-band { padding: var(--space-8) 0; }
-    .half-in, .aigis .half-in { padding: var(--space-6) var(--space-3); }
+    .half-in, .eclipse .half-in { padding: var(--space-6) var(--space-3); }
     .role { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
+import Name from '../../components/Name.astro';
 import Dock from '../../components/Dock.astro';
 import Swarm from '../../components/Swarm.astro';
 import Commits from '../../components/Commits.astro';
@@ -29,7 +30,7 @@ const links = Object.entries(d.links).filter(([, v]) => v) as [string, string][]
         <div class="wrap head-in">
           <div>
             <p class="back"><a href="/projects">All work</a>{d.draft && ' (draft)'}</p>
-            <h1 class="display">{d.title}<Dock id="project" /></h1>
+            <h1 class="display"><Name title={d.title} /><Dock id="project" /></h1>
             <p class="lede">{d.summary}</p>
           </div>
           {project.id !== 'droneswarm' && <div class="art"><ProjectArt traits={d.traits} tone={d.tone} size={220} seed={11} /></div>}
@@ -56,7 +57,7 @@ const links = Object.entries(d.links).filter(([, v]) => v) as [string, string][]
     </article>
     {next && next.id !== project.id && (
       <nav class="tap next" data-tone aria-label="Next project">
-        <div class="wrap"><span class="small muted">Next</span><a class="cover" href={`/projects/${next.id}`}><span>{next.data.title}</span></a></div>
+        <div class="wrap"><span class="small muted">Next</span><a class="cover" href={`/projects/${next.id}`}><span><Name title={next.data.title} /></span></a></div>
       </nav>
     )}
   </main>

@@ -28,5 +28,5 @@ rules.
 ## What stayed with me
 
 More than 100 commits, tested with pytest and containerised with Docker. It is where
-the habits that shaped DroneSwarm and Aigis came from: ports and adapters, tests on
+the habits that shaped DroneSwarm and Eclipse came from: ports and adapters, tests on
 behaviour, and a domain that does not know about the database.

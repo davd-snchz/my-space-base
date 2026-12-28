@@ -20,7 +20,7 @@
   ],
   "og": [
     { "name": "home", "kicker": "David Sánchez · Córdoba, Spain", "title": "I build applied systems\nthat *enlighten\nreal-world problems.*", "desc": "Voice AI · Multi-agent systems · Robotics", "size": 52, "art": "eclipse" },
-    { "name": "projects", "kicker": "David Sánchez · projects", "title": "Built *from source.*", "desc": "DroneSwarm, Aigis, mystash, Syntra and QuickTasks.", "art": "grid" },
+    { "name": "projects", "kicker": "David Sánchez · projects", "title": "Built *from source.*", "desc": "DroneSwarm, Eclipse, mystash, Syntra and QuickTasks.", "art": "grid" },
     { "name": "experience", "kicker": "David Sánchez · experience", "title": "Where the work *happened.*", "desc": "Roles, education and skills.", "art": "hatching" },
     { "name": "activities", "kicker": "David Sánchez · activities", "title": "Light that *spreads.*", "desc": "Workshops, events, hackathons and awards.", "art": "rays" }
   ],
@@ -29,7 +29,7 @@
   ],
   "post": [
     { "name": "droneswarm", "kicker": "build log · droneswarm", "title": "No one is *in charge.*", "body": "A drone swarm that copies a hand in real time. Every drone decides alone. The shape still holds.", "page": "01 / 03" },
-    { "name": "aigis", "kicker": "build log · aigis", "title": "A voice agent, *fully local.*", "body": "It listens, reasons and speaks on my own machine. No cloud in the loop.", "page": "01 / 03" },
+    { "name": "aigis", "kicker": "build log · eclipse", "title": "A voice agent, *fully local.*", "body": "It listens, reasons and speaks on my own machine. No cloud in the loop.", "page": "01 / 03" },
     { "name": "launch", "kicker": "build log", "title": "I built my portfolio *like a system.*", "body": "One repo. Content and tokens in; site, images and profiles out.", "size": 88 }
   ],
   "story": [

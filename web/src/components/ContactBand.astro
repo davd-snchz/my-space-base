@@ -18,7 +18,10 @@ const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
         {p.email && (
           <li class="tap">
             <a class="cover" href={`mailto:${p.email}`}><span>Email</span></a><span class="mono small">{p.email}</span>
-            <button class="btn copy-btn" type="button" data-copy={p.email}>Copy</button>
+            <button class="copy-icon" type="button" data-copy={p.email} aria-label="Copy the email address" title="Copy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><g class="sheets"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4V4h11v1" /></g><path class="tick" d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            </button>
+            <span class="sr-only" role="status"></span>
           </li>
         )}
         {links.map(([k, href]) => (
@@ -36,8 +39,10 @@ const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
   import { start } from '../scripts/moon';
   start();
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy!); b.textContent = 'Copied'; } catch { b.textContent = 'Press Ctrl+C'; }
-    setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+    const said = b.nextElementSibling!;
+    try { await navigator.clipboard.writeText(b.dataset.copy!); } catch { said.textContent = 'Could not copy'; return; }
+    b.classList.add('done'); said.textContent = 'Copied';
+    setTimeout(() => { b.classList.remove('done'); said.textContent = ''; }, 1800);
   }));
 </script>
 <style>
@@ -46,8 +51,15 @@ const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
   .band-title { margin: 0 0 var(--space-3); font-size: clamp(40px, 6vw, var(--font-size-display-l)); line-height: 1; letter-spacing: var(--font-tracking-display); font-weight: var(--font-weight-bold); }
   .channels { list-style: none; margin: var(--space-6) 0 0; padding: 0; border-top: var(--border-hairline) solid var(--color-muted); }
   .channels li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; min-height: 58px; border-bottom: var(--border-hairline) solid var(--color-muted); }
-  .channels li > span { overflow-wrap: anywhere; }
-  .copy-btn { padding: 7px 12px; min-width: 84px; justify-content: center; }
+  .channels li > span:not(.sr-only) { overflow-wrap: anywhere; }
+  .copy-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; background: none; color: var(--role-text-muted-on-cold); cursor: pointer; transition: color var(--motion-hover-time) var(--motion-hover-ease), filter var(--motion-hover-time) var(--motion-hover-ease); }
+  .copy-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .copy-icon :is(.sheets, .tick) { transition: opacity .25s, stroke-dashoffset var(--motion-hover-time) var(--motion-hover-ease); }
+  .copy-icon .tick { opacity: 0; stroke-dasharray: 22; stroke-dashoffset: 22; }
+  .copy-icon.done .sheets { opacity: 0; }
+  .copy-icon.done .tick { opacity: 1; stroke-dashoffset: 0; }
+  .copy-icon:is(:focus-visible, .done) { color: var(--role-text-on-cold); }
+  @media (hover: hover) { .copy-icon:hover { color: var(--role-text-on-cold); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--role-text-on-cold) 45%, transparent)); } }
   .moon { justify-self: end; width: min(100%, 380px); text-align: center; }
   .disc { position: relative; aspect-ratio: 1; }
   canvas { width: 100%; height: 100%; display: block; transition: scale var(--motion-hover-time) var(--motion-hover-ease); }
@@ -58,7 +70,7 @@ const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
   @media (max-width: 860px) { .band-in { grid-template-columns: minmax(0, 1fr); } .moon { justify-self: center; width: 260px; } }
   @media (max-width: 480px) {
     .channels li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-2); padding: var(--space-2) 0; }
-    .channels li > span { grid-row: 2; font-size: 13px; }
-    .channels li > span { grid-column: 1 / -1; }
+    .channels li > span:not(.sr-only) { grid-row: 2; font-size: 13px; }
+    .channels li > span:not(.sr-only) { grid-column: 1 / -1; }
   }
 </style>

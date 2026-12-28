@@ -35,6 +35,8 @@ Schemas live in `src/content.config.ts`; field docs in `content/README.md`.
 
 - `scripts/hover.ts` + `.btn`, `.tap`, `.cover` in `site.css`: buttons and whole-block links. Put `.tap`
   on the block and `<a class="cover"><span>title</span></a>` inside; other links in the block still work.
+- On touch, `hover.ts` marks the pressed block or button with `.pressed`; the browser's blue tap box is off.
+- `scripts/copy.ts`: copy buttons, with a fallback for plain http (opening the site by IP from a phone).
 - `scripts/tone.ts`: screentone under the pointer in every `[data-tone]` section.
 - `lib/swarm.ts` + `scripts/swarm.ts`: DroneSwarm's controller ported to 2D, and its drawing.
 - `scripts/moon.ts`: the moon in the contact band, with the real phase of the day.

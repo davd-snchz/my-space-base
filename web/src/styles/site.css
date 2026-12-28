@@ -116,6 +116,15 @@ h1.display .accent { font-size: 1.08em; display: inline-block; }
   .cold .tap:hover :is(p, .mono, .meta) { color: var(--role-text-on-cold); }
   .cold .cover:hover { color: inherit; }
 }
+/* touch: no blue box from the browser. The block answers the finger like it
+   answers the mouse (.pressed comes from scripts/hover.ts) */
+.page { -webkit-tap-highlight-color: transparent; }
+.tap.pressed .cover span, .tap.pressed .cover + .dock { translate: calc(var(--shift) * .7) 0; }
+.tap.pressed .cover span::before { scale: 1; translate: 0 -50%; }
+.tap.pressed :is(p, .mono, .meta) { color: var(--role-text); }
+.cold .tap.pressed :is(p, .mono, .meta) { color: var(--role-text-on-cold); }
+.btn:not(:disabled).pressed { color: var(--over); }
+.btn:not(:disabled).pressed::before { scale: 1; }
 /* the rest of a list steps back while one entry is under the pointer */
 .dim > li { transition: opacity var(--motion-hover-time) var(--motion-hover-ease); }
 @media (hover: hover) { .dim:hover > li:not(:hover) { opacity: .45; } }

@@ -124,6 +124,7 @@ const roles = (await published('experience')).sort(byRecent);
   .half { overflow: hidden; display: flex; min-height: 540px; }
   .half-in { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 640px; padding: var(--space-8) var(--space-6); }
   .eclipse .half-in { margin-left: auto; max-width: 540px; padding-left: var(--space-6); justify-content: flex-end; }
+  .half h2 { font-size: clamp(40px, 4.4vw, 60px); }
   .half p { font-size: 18px; margin: var(--space-3) 0 0; max-width: 44ch; color: var(--role-text-muted); }
   .cold.half p { color: var(--role-text-muted-on-cold); }
   .half .mono { font-size: var(--font-size-body-s); }

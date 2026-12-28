@@ -29,9 +29,9 @@ const social = Object.entries(p.links).filter(([, v]) => v) as [string, string][
           <span class="name">{p.name}</span>
         </a>
         <nav class="site-nav" aria-label="Main">
-          {nav.map(([href, name], i) => (
+          {nav.map(([href, name]) => (
             <a href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>
-              <span class="red">{String(i + 1).padStart(2, '0')}</span> {name}
+              {name}
             </a>
           ))}
         </nav>
@@ -52,6 +52,8 @@ const social = Object.entries(p.links).filter(([, v]) => v) as [string, string][
   </div>
 </Base>
 <script>
-  import { start } from '../scripts/orbit';
-  start();
+  import { start as orbit } from '../scripts/orbit';
+  import { start as hover } from '../scripts/hover';
+  import { start as tone } from '../scripts/tone';
+  orbit(); hover(); tone();
 </script>

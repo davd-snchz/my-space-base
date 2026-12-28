@@ -33,7 +33,7 @@
 > is where I stay until it works.
 >
 > What I'm building:
-> · Aigis: a real-time voice agent that listens, reasons and speaks, fully on my own machine.
+> · Eclipse (formerly Aigis): a voice assistant that runs on my own PC and hands the heavy work to Claude while we keep talking.
 > · DroneSwarm: drones with no central coordinator that copy a human hand in real time,
 > over ROS 2 and DDS.
 >
@@ -83,7 +83,7 @@ ready to paste, with its character count.
 and pushed to `davd-snchz/davd-snchz` by the `profiles` workflow on every change to
 `/content` (see `web/README.md` for the one-time setup). Do not edit it by hand.
 
-**Pinned repos:** DroneSwarm, Aigis, mystash, Syntra, QuickTasks, my-space-base.
+**Pinned repos:** DroneSwarm, Eclipse (the repo is still called Aigis), mystash, Syntra, QuickTasks, my-space-base.
 
 **Repo social previews:** one entry per repo in `brand/templates/copy.json` > `social-preview`
 (`social-preview-<repo>.png`). Upload in each repo's Settings > General > Social preview.

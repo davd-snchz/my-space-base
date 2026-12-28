@@ -8,25 +8,25 @@ const years = [...new Set(all.map((a) => a.data.date.slice(0, 4)))];
 ---
 <Site title="Activities" description="Talks, workshops and communities.">
   <main>
-    <PageHead label={`Activities · ${all.length}`} title="Activities." accent="Light that spreads." lede="Talks, workshops and the communities I help run." />
-    <section class="section">
+    <PageHead title="Activities" lede="Workshops I have taught, hackathons I have turned up to, a conference on the way and a few prizes." />
+    <section class="section" data-tone>
       <div class="wrap">
         {years.length ? years.map((y) => (
           <div class="year">
             <h2 class="mono">{y}</h2>
-            <ul class="rows">
+            <ul class="rows dim">
               {all.filter((a) => a.data.date.startsWith(y)).map((a) => {
-                const page = a.body?.trim();
+                const page = a.body?.trim() ? `/activities/${a.id}` : a.data.see;
                 const links = Object.entries(a.data.links).filter(([, v]) => v) as [string, string][];
                 return (
-                  <li class="row">
+                  <li class:list={['row', { tap: page }]} id={a.id}>
                     <span class="meta">{mono(a.data.date)} · {kindLabel[a.data.kind]}</span>
                     <div>
-                      <h3>{page ? <a class="row-link" href={`/activities/${a.id}`}>{a.data.title} →</a> : a.data.title}{a.data.draft && <span class="meta red"> draft</span>}</h3>
+                      <h3>{page ? <a class="cover" href={page}><span>{a.data.title}</span></a> : a.data.title}{a.data.draft && <span class="meta red"> draft</span>}</h3>
                       <p>{[a.data.role, a.data.event, a.data.location].filter(Boolean).join(' · ')}</p>
                       <p>{a.data.summary}</p>
                     </div>
-                    <span class="mono small links">{links.map(([k, v]) => <a href={v}>{k} ↗</a>)}</span>
+                    <span class="mono small links">{links.map(([k, v]) => <a href={v}>{k}</a>)}</span>
                   </li>
                 );
               })}

@@ -24,7 +24,15 @@ export const byRecent = <T extends { data: { start?: string; end?: string; date?
 
 /** "2025-06" -> "2025 / 06" (mono metadata format from voice.md). */
 export const mono = (d: string) => d.slice(0, 7).replace('-', ' / ');
-export const range = (start: string, end?: string, current = 'now') => `${mono(start)} — ${end ? mono(end) : current}`;
+export const range = (start: string, end?: string, current = 'now') =>
+  start === end ? mono(start) : `${mono(start)} — ${end ? mono(end) : current}`;
+
+/** "2025 to 2026", or "since 2026" while it is alive. */
+export const years = (start: string, end: string | undefined, status: string) => {
+  const a = start.slice(0, 4), b = end?.slice(0, 4);
+  if (!b) return status === 'active' ? `since ${a}` : a;
+  return a === b ? a : `${a} to ${b}`;
+};
 
 export const traitInfo = {
   systems: { name: 'Systems thinker', line: 'Architecture and designs that hold under complexity.' },

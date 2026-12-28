@@ -12,14 +12,14 @@ links:
   repo: https://github.com/davd-snchz/DroneSwarm
 ---
 
-## Problem
+## Nobody in charge
 
 Make a swarm hold a shape without anyone in charge. No central planner, no fixed
 assignment of drones to points: every drone decides on its own, from what it sees of
 its neighbours, and the swarm still has to cover the target evenly. When a drone
 drops out, the gap has to close. When a new one arrives, the swarm has to make room.
 
-## Approach
+## How a drone decides
 
 The client publishes the 21 landmarks of a hand. Only those points travel over the
 network; each drone rebuilds the same dense domain from them, deterministically.
@@ -38,7 +38,7 @@ centroidal Voronoi tessellation, which spreads the swarm evenly over the hand.
   on Tailscale, so DDS multicast discovery works end to end. A second version swaps
   the overlay for Zenoh routers over TCP.
 
-## Result
+## Does it hold?
 
 Thirty drones hold the hand, reshape as it opens and closes, close the gap when a
 drone dies and absorb late joiners. The drone logic is tested with gtest against a

@@ -1,0 +1,51 @@
+---
+// A project's commit history, one line per commit, as tall as its message is long.
+// The words are David's, straight from git. Data: content/commits/<project>.json.
+interface Props { commits: { date: string; message: string }[]; start?: string; repo?: string }
+const { commits, start = '', repo } = Astro.props;
+const first = Math.max(0, commits.findIndex((c) => c.message === start));
+const tall = Math.max(...commits.map((c) => c.message.length));
+---
+<div class="commits" data-commits={JSON.stringify(commits)} style={`--n:${commits.length}`}>
+  <p class="msg" data-msg>{commits[first].message}</p>
+  <p class="mono small muted when"><span data-when>{commits[first].date}</span></p>
+  <div class="strip">
+    <div class="bars" aria-hidden="true">
+      {commits.map((c, i) => <i class:list={{ on: i === first }} style={`--h:${(0.14 + 0.86 * (c.message.length / tall)).toFixed(3)}`} />)}
+    </div>
+    <input type="range" min="0" max={commits.length - 1} value={first} aria-label="Browse the commits" aria-valuetext={commits[first].message} />
+  </div>
+  {repo && <p class="small muted note">Drag across them. <a href={`${repo}/commits`}>All on GitHub</a></p>}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-commits]').forEach((root) => {
+    const commits: { date: string; message: string }[] = JSON.parse(root.dataset.commits!);
+    const bars = [...root.querySelectorAll<HTMLElement>('.bars i')], input = root.querySelector('input')!;
+    const msg = root.querySelector('[data-msg]')!, when = root.querySelector('[data-when]')!;
+    let on = +input.value;
+    const show = (i: number) => {
+      if (i === on || !commits[i]) return;
+      bars[on].classList.remove('on'); bars[i].classList.add('on'); on = i;
+      msg.textContent = commits[i].message; when.textContent = commits[i].date;
+      input.value = String(i); input.setAttribute('aria-valuetext', commits[i].message);
+    };
+    input.addEventListener('input', () => show(+input.value));
+    // With a mouse there is no need to press: passing over is enough.
+    input.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const r = input.getBoundingClientRect();
+      show(Math.max(0, Math.min(commits.length - 1, Math.floor(((e.clientX - r.left) / r.width) * commits.length))));
+    });
+  });
+</script>
+<style>
+  .msg { margin: 0; min-height: 2.5em; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
+  .when { margin: var(--space-1) 0 var(--space-3); }
+  .strip { position: relative; height: 96px; }
+  .strip:has(:focus-visible) { outline: 2px solid var(--role-accent); outline-offset: 6px; }
+  .bars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); align-items: end; height: 100%; }
+  .bars i { justify-self: center; width: 1px; height: calc(var(--h) * 100%); background: var(--role-text); transform-origin: bottom; transition: scale var(--motion-hover-time) var(--motion-hover-ease), background-color var(--motion-hover-time); }
+  .bars i.on { background: var(--role-accent); scale: 3 1.12; transition-duration: 60ms; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .note { margin: var(--space-2) 0 0; }
+</style>

@@ -1,25 +1,20 @@
 ---
 import Site from '../../layouts/Site.astro';
 import PageHead from '../../components/PageHead.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import WorkRow from '../../components/WorkRow.astro';
 import { published } from '../../lib/content';
 
 const projects = (await published('projects')).sort((a, b) => a.data.order - b.data.order || b.data.start.localeCompare(a.data.start));
 ---
-<Site title="Work" description="Projects: the proof behind the traits.">
+<Site title="Work" description="Things I have built: DroneSwarm, Eclipse, mystash, Syntra and QuickTasks.">
   <main>
-    <PageHead label={`Work · ${projects.length}`} title="Work." accent="Light over the night." lede="Projects that solve something real. Each one is proof of a way of thinking, not a list of tools." />
-    <section class="section">
-      <div class="wrap">
-        {projects.length ? (
-          <div class="cards">{projects.map((x, i) => <ProjectCard project={x} index={i} />)}</div>
-        ) : <p class="empty">Projects are on their way.</p>}
-      </div>
-    </section>
+    <PageHead title="Work" lede="All the code is public, so you can check." />
+    <section class="list" data-tone><div class="wrap">
+      <ul class="dim">{projects.map((x) => <WorkRow project={x} />)}</ul>
+    </div></section>
   </main>
 </Site>
 <style>
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
-  @media (max-width: 960px) { .cards { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
+  .list { padding-block: var(--space-4) var(--space-12); }
+  ul { list-style: none; margin: 0; padding: 0; }
 </style>

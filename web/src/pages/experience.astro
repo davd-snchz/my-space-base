@@ -11,23 +11,24 @@ const skills = (await published('skills')).sort((a, b) => a.data.order - b.data.
 ---
 <Site title="Experience" description="Experience, education and skills.">
   <main>
-    <PageHead label="Experience" title="Experience." accent="Depth over breadth." lede="Where I have built, what I studied, and the tools I reach for.">
+    <PageHead title="Experience" lede="I am in my third year of Computer Engineering. So far that adds up to a student lab, a conference and two years as a European Parliament ambassador.">
       {p.cv && <p style="margin-top:var(--space-4)"><a class="btn" href={p.cv}>Download CV (PDF)</a></p>}
     </PageHead>
 
-    <section class="section">
+    <section class="section" data-tone>
       <div class="wrap">
-        <SectionHead index="01" label="Experience" title="Roles" />
+        <SectionHead title="Roles" />
         {experience.length ? (
-          <ul class="rows">
+          <ul class="rows dim">
             {experience.map((e) => (
-              <li class="row">
+              <li class:list={['row', { tap: e.data.url }]} id={e.id}>
                 <span class="meta">{range(e.data.start, e.data.end)}</span>
                 <div>
-                  <h3>{e.data.role} · {e.data.url ? <a href={e.data.url}>{e.data.org}</a> : e.data.org}</h3>
+                  <h3>{e.data.url ? <a class="cover" href={e.data.url}><span>{e.data.role}</span></a> : e.data.role}</h3>
+                  <p>{e.data.org}</p>
                   <p>{e.data.summary}</p>
                   {e.data.highlights.length > 0 && <ul class="hl">{e.data.highlights.map((h) => <li>{h}</li>)}</ul>}
-                  {e.data.stack.length > 0 && <ul class="tags">{e.data.stack.map((s) => <li>{s}</li>)}</ul>}
+                  {e.data.stack.length > 0 && <p class="small">{e.data.stack.join(', ')}</p>}
                 </div>
                 <span class="meta">{kindLabel[e.data.kind]}{e.data.location && ` · ${e.data.location}`}</span>
               </li>
@@ -37,16 +38,17 @@ const skills = (await published('skills')).sort((a, b) => a.data.order - b.data.
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-tone>
       <div class="wrap">
-        <SectionHead index="02" label="Education" title="Education" />
+        <SectionHead title="Education" />
         {education.length ? (
-          <ul class="rows">
+          <ul class="rows dim">
             {education.map((e) => (
-              <li class="row">
+              <li class:list={['row', { tap: e.data.url }]} id={e.id}>
                 <span class="meta">{range(e.data.start, e.data.end)}</span>
                 <div>
-                  <h3>{e.data.degree} · {e.data.url ? <a href={e.data.url}>{e.data.institution}</a> : e.data.institution}</h3>
+                  <h3>{e.data.url ? <a class="cover" href={e.data.url}><span>{e.data.degree}</span></a> : e.data.degree}</h3>
+                  <p>{e.data.institution}</p>
                   {e.data.summary && <p>{e.data.summary}</p>}
                   {e.data.highlights.length > 0 && <ul class="hl">{e.data.highlights.map((h) => <li>{h}</li>)}</ul>}
                 </div>
@@ -58,22 +60,24 @@ const skills = (await published('skills')).sort((a, b) => a.data.order - b.data.
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-tone>
       <div class="wrap">
-        <SectionHead index="03" label="Skills" title="Tools I reach for" />
+        <SectionHead title="Tools" />
         {skills.length ? (
-          <div class="skills">
+          <ul class="skills dim">
             {skills.map((g) => (
-              <div><h3 class="meta">{g.data.name}</h3><ul class="tags">{g.data.items.map((s) => <li>{s}</li>)}</ul></div>
+              <li><h3>{g.data.name}</h3><p>{g.data.items.join(', ')}</p></li>
             ))}
-          </div>
+          </ul>
         ) : <p class="empty">Nothing here yet.</p>}
       </div>
     </section>
   </main>
 </Site>
 <style>
-  .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); border-top: var(--border-hairline) solid var(--role-text); padding-top: var(--space-3); }
-  .skills h3 { margin: 0 0 var(--space-2); color: var(--role-accent); }
-  @media (max-width: 860px) { .skills { grid-template-columns: 1fr 1fr; } }
+  .skills { list-style: none; margin: 0; padding: 0; }
+  .skills li { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--space-1) var(--space-3); padding: var(--space-2) 0; border-top: var(--border-hairline) solid var(--role-border); }
+  .skills h3, .skills p { margin: 0; font-size: var(--font-size-body); font-weight: var(--font-weight-regular); }
+  .skills p { color: var(--role-text-muted); }
+  @media (max-width: 760px) { .skills li { grid-template-columns: minmax(0, 1fr); } }
 </style>

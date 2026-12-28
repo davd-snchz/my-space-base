@@ -1,14 +1,9 @@
 ---
 import Dock from './Dock.astro';
-interface Props { index: string; label: string; title: string; more?: { href: string; text: string } }
-const { index, label, title, more } = Astro.props;
+interface Props { title: string; more?: { href: string; text: string } }
+const { title, more } = Astro.props;
 ---
 <div class="section-head">
-  <div>
-    <p class="label" style="margin:0"><span class="red">{index}</span> · {label}<Dock id={`${index}-${label}`} /></p>
-    <div class="title">
-      <h2><slot>{title}</slot></h2>
-    </div>
-  </div>
-  {more && <a class="more" href={more.href}>{more.text} →</a>}
+  <h2>{title}<Dock id={title.toLowerCase().replace(/\W+/g, '-')} /></h2>
+  {more && <a href={more.href}>{more.text}</a>}
 </div>

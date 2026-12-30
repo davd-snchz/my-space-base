@@ -43,7 +43,7 @@ const roles = (await published('experience')).sort(byRecent);
     <div id="work">
       {eclipse && (
         <section class="cold tap eclipse">
-          <div class="eclipse-moon" set:html={stipple(940, 6000, 12, 'var(--color-paper)')} />
+          <div class="eclipse-moon" set:html={stipple(680, 3200, 12, 'var(--color-paper)')} />
           <div class="wrap">
             <h2><a class="cover" href="/projects/eclipse"><span><Name title={eclipse.data.title} /></span></a><Dock id="eclipse" /></h2>
             <p>{eclipse.data.summary}</p>
@@ -143,7 +143,7 @@ const roles = (await published('experience')).sort(byRecent);
   .eclipse .mono { font-size: var(--font-size-body-s); margin-top: var(--space-2); }
   /* the mask stays still while the moon turns, so no dot ever reaches the words */
   .eclipse-moon { position: absolute; inset: 0; overflow: hidden; pointer-events: none; mask-image: radial-gradient(ellipse 58% 62% at 22% 100%, transparent 82%, var(--color-ink)); }
-  .eclipse-moon :global(svg) { position: absolute; right: -120px; top: -150px; width: 940px; height: auto; transition: rotate 1.6s var(--motion-hover-ease), scale 1.6s var(--motion-hover-ease); }
+  .eclipse-moon :global(svg) { position: absolute; right: 0; top: -70px; width: 680px; height: auto; transition: rotate 1.6s var(--motion-hover-ease), scale 1.6s var(--motion-hover-ease); }
   .eclipse:hover .eclipse-moon :global(svg) { rotate: -24deg; scale: 1.04; }
 
   .mystash { border-bottom: var(--border-hairline) solid var(--role-border); }

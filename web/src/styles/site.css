@@ -135,6 +135,9 @@ h1.display .accent { font-size: 1.08em; display: inline-block; }
 [data-tone] { position: relative; }
 .tone-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: calc(var(--texture-screentone-opacity) * 1.6); }
 
+/* the edge between a day and a night band moves like a liquid (scripts/liquid.ts) */
+.liquid-edge { position: absolute; left: 0; width: 100%; height: 132px; pointer-events: none; z-index: 2; }
+
 .empty { padding: var(--space-6); border: var(--border-hairline) dashed var(--role-border); color: var(--role-text-muted); font-family: var(--font-family-mono); font-size: var(--font-size-body-s); }
 
 /* footer */

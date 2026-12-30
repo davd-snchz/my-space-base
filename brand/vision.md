@@ -99,7 +99,11 @@ so the brand outlives any single one of them.
   it with the moon and the moon stays there; pass over it again to pick it up. The moon
   remembers where it was left across pages. Off with reduced motion and on touch. It
   never hides the cursor and never covers text (over text it shrinks to a dot). Apart from the
-  screentone, no other cursor effects. Values in `tokens.json` → `motion`.
+  screentone and the liquid edges, no other cursor effects. Values in `tokens.json` → `motion`.
+- **Liquid edges.** Where a white band meets a black one, the edge is the surface of a liquid. When
+  the pointer crosses it, the colour it leaves swells after it into the next band and settles
+  back; the red rule bends with it. It never reaches words or buttons, and it is off with
+  reduced motion. On touch it answers the scroll. Values in `tokens.json` → `motion.wave`.
 - **Everything answers.** Whatever can be pressed moves softly under the pointer. A block that
   leads somewhere is a link from edge to edge: a small moon slides in from the left and the
   title makes room for it. Buttons fill like an eclipse, a disk that enters by the side the

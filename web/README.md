@@ -40,6 +40,8 @@ Schemas live in `src/content.config.ts`; field docs in `content/README.md`.
 - `scripts/tone.ts`: screentone under the pointer in every `[data-tone]` section.
 - `lib/swarm.ts` + `scripts/swarm.ts`: DroneSwarm's controller ported to 2D, and its drawing.
 - `scripts/moon.ts`: the moon in the contact band, with the real phase of the day.
+- `scripts/liquid.ts`: the edge between a day and a night band swells after the pointer. It finds the edges
+  by itself: consecutive `main` sections (and the footer) where only one is `.cold`.
 - `scripts/orbit.ts`: the moon that follows the cursor and its docks.
 
 With reduced motion the simulation shows only its end state and the rest stays still.

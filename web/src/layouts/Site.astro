@@ -55,5 +55,6 @@ const social = Object.entries(p.links).filter(([, v]) => v) as [string, string][
   import { start as orbit } from '../scripts/orbit';
   import { start as hover } from '../scripts/hover';
   import { start as tone } from '../scripts/tone';
-  orbit(); hover(); tone();
+  import { start as liquid } from '../scripts/liquid';
+  orbit(); hover(); tone(); liquid();
 </script>

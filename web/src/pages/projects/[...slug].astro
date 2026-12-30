@@ -40,7 +40,7 @@ const links = Object.entries(d.links).filter(([, v]) => v) as [string, string][]
             <div><dt class="meta">When</dt><dd class="mono small">{range(d.start, d.end)}</dd></div>
             {d.role && <div><dt class="meta">Role</dt><dd>{d.role}</dd></div>}
             {d.stack.length > 0 && <div><dt class="meta">Made with</dt><dd>{d.stack.join(', ')}</dd></div>}
-            {links.length > 0 && <div><dt class="meta">Links</dt><dd>{links.map(([k, v]) => <a href={v}>{k === 'repo' ? 'Source on GitHub' : k}</a>)}</dd></div>}
+            {links.length > 0 && <div><dt class="meta">Links</dt><dd>{links.map(([k, v]) => <a href={v}>{k === 'repo' ? 'Source on GitHub' : k === 'live' ? `Open ${d.title}` : k}</a>)}</dd></div>}
           </dl>
         </div>
       </header>

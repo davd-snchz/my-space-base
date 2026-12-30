@@ -20,7 +20,7 @@
   ],
   "og": [
     { "name": "home", "kicker": "David Sánchez · Córdoba, Spain", "title": "I build applied systems\nthat *enlighten\nreal-world problems.*", "desc": "Voice AI · Multi-agent systems · Robotics", "size": 52, "art": "eclipse" },
-    { "name": "projects", "kicker": "David Sánchez · projects", "title": "Built *from source.*", "desc": "DroneSwarm, Eclipse, mystash, Syntra and QuickTasks.", "art": "grid" },
+    { "name": "projects", "kicker": "David Sánchez · projects", "title": "Built *from source.*", "desc": "Eclipse, DroneSwarm, Techie, mystash, Syntra and QuickTasks.", "art": "grid" },
     { "name": "experience", "kicker": "David Sánchez · experience", "title": "Where the work *happened.*", "desc": "Roles, education and skills.", "art": "hatching" },
     { "name": "activities", "kicker": "David Sánchez · activities", "title": "Light that *spreads.*", "desc": "Workshops, events, hackathons and awards.", "art": "rays" }
   ],

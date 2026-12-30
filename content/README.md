@@ -20,7 +20,7 @@ at build time (Zod), so a missing field or a bad date fails the build with a cle
   `systems`, `agents`, `community`, `real-problems`. The home page lists each trait with its proof.
 - `draft: true` shows an entry in `npm run dev` and `npm run build:preview` only, never in production.
   The current entries are all drafts with example text: replace them.
-- Projects: all of them are on the home page, by `order` (the first three with their own section). `tone: night` gives the
+- Projects: all of them are on the home page, by `order` (the first four with a band of their own). `tone: night` gives the
   project a dark page, for colder or more introspective pieces.
 - `see` on an activity without a body is the page its row leads to (`/projects/syntra`, `/experience#uco`).
 - Write in English, following `brand/voice.md`. Summaries are one line (max 160 characters).

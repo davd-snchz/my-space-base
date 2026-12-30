@@ -75,6 +75,9 @@ so the brand outlives any single one of them.
     truth shows. Use it sparingly, for details (marks, links, small labels, strokes),
     never as a large area. On white it contrasts well (usable for small text);
     on black it barely reads, so avoid it there.
+  - **One guest.** A project with its own brand may bring one colour of it into its own piece,
+    and nowhere else. Today only Techie does: its red marks the most urgent star of its galaxy
+    (`tokens.json` → `guest`).
 - **Light by default, dark where it is cold.** Most of the site lives in the day:
   wide white/light spaces (the Sun, own light), black line art on top, red in the
   details. Large dark spaces are reserved for sections with a colder connotation
@@ -103,7 +106,7 @@ so the brand outlives any single one of them.
   pointer came from and leaves by the side it goes out. One speed and one curve for all of it:
   `tokens.json` → `motion.hover`. A block that leads nowhere never pretends to be a link.
 - **The work shows itself.** Prefer a working piece of a project (the DroneSwarm simulation,
-  mystash's commits) to a drawing about it. Never a mock-up presented as the real thing.
+  Techie's galaxy, mystash's commits) to a drawing about it. Never a mock-up presented as the real thing.
 - **Chosen direction: D2, Source × Eclipse.** Vercel-like grid and Geist type,
   Instrument Serif italic for one key phrase, eclipse mark with a red rim.
   Values live in `brand/tokens.json`; marks in `brand/assets/`.

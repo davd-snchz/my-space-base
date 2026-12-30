@@ -8,7 +8,7 @@ role: Solo · backend
 stack: [Python, FastAPI, MongoDB, Docker, pytest, uv]
 traits: [systems]
 featured: true
-order: 3
+order: 4
 links:
   repo: https://github.com/davd-snchz/mystash
 ---

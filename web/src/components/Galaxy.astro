@@ -1,0 +1,80 @@
+---
+// Techie's galaxy, where every bright star is something to do here. The list of links is the
+// content: scripts/galaxy.ts reads it and draws it, and without a screen or JavaScript it is still a list.
+import { published } from '../lib/content';
+import mystash from '../../../content/commits/mystash.json';
+
+type Star = {
+  name: string; why: string; to: string; href: string;
+  /** Arm of the spiral: 0 to look at, 1 for work, 2 to play with, 3 to meet. */
+  arm: 0 | 1 | 2 | 3;
+  shape: 'close' | 'open' | 'event';
+  /** Days left. Without a date, how much I want it opened: the fewer, the closer to the centre. */
+  days?: number;
+  /** A real date: its days are counted when the page opens, and the star goes once it has passed. */
+  date?: string;
+  urgent?: boolean;
+};
+const projects = new Set((await published('projects')).map((p) => `/projects/${p.id}`));
+const all: Star[] = [
+  { name: 'Make David a job offer', arm: 1, shape: 'close', days: 3, urgent: true, why: 'Closes when someone gets there first', to: 'Contact', href: '/#contact' },
+  { name: 'Take down a drone', arm: 2, shape: 'close', days: 9, why: 'The other 29 will cover for it', to: 'DroneSwarm', href: '/projects/droneswarm' },
+  { name: 'Give Eclipse a look', arm: 0, shape: 'close', days: 16, why: 'A voice assistant that lives on my PC', to: 'Eclipse', href: '/projects/eclipse' },
+  { name: 'Invite David to a research program', arm: 1, shape: 'open', days: 34, why: 'Open to anything where agents meet the real world', to: 'Contact', href: '/#contact' },
+  { name: 'See the workshops David teaches', arm: 3, shape: 'event', days: 40, why: 'Git, Python and Docker, from zero', to: 'Activities', href: '/activities' },
+  { name: 'Keep your own dates in Techie', arm: 0, shape: 'close', days: 44, why: 'The app this galaxy comes from', to: 'Techie', href: 'https://techie.davdsanchz.es/en' },
+  { name: 'Read the commits of mystash', arm: 2, shape: 'close', days: 58, why: `${mystash.length} of them, written by hand`, to: 'mystash', href: '/projects/mystash' },
+  { name: 'Give Syntra a look', arm: 0, shape: 'close', days: 105, why: 'Servers for a chatbot platform', to: 'Syntra', href: '/projects/syntra' },
+  { name: 'Connect on LinkedIn', arm: 1, shape: 'close', days: 120, why: 'If that is where you are', to: 'LinkedIn', href: 'https://www.linkedin.com/in/davidsanchezpalomino' },
+  { name: 'Go to SalmorejoTech 2027', arm: 3, shape: 'event', date: '2027-05-07', why: 'Fri 7 May 2027, Córdoba', to: 'salmorejo.tech', href: 'https://salmorejo.tech/2027' },
+  { name: 'Give QuickTasks a look', arm: 2, shape: 'close', days: 150, why: 'A calendar for the Linux desktop', to: 'QuickTasks', href: '/projects/quicktasks' },
+];
+const stars = all.filter((s) => !s.href.startsWith('/projects/') || projects.has(s.href));
+const zooms = [['Week', 12], ['Month', 45], ['Year', 330]] as const;
+---
+<div class="galaxy" data-galaxy>
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap over"><slot /></div>
+  <ul class="sr-only">
+    {stars.map((s) => (
+      <li><a href={s.href} data-name={s.name} data-why={s.why} data-to={s.to} data-arm={s.arm} data-shape={s.shape} data-days={s.days} data-date={s.date} data-urgent={s.urgent}>{s.name}. {s.why}</a></li>
+    ))}
+  </ul>
+  <div class="wrap panel">
+    <fieldset>
+      <legend class="sr-only">How much time fits</legend>
+      {zooms.map(([name, days]) => <label class="btn"><input type="radio" name="fit" value={days} checked={name === 'Year'} />{name}</label>)}
+    </fieldset>
+    <p class="mono small muted"><span class="mouse" data-clear>Pick a bright star, or pull one from its place.</span><span class="finger" data-clear>Tap a bright star.</span></p>
+  </div>
+  <a class="tip" href="/" tabindex="-1" aria-hidden="true" hidden><b></b><span class="mono"></span><i></i></a>
+</div>
+<script>
+  import { start } from '../scripts/galaxy';
+  start();
+</script>
+<style>
+  .galaxy { position: relative; height: 900px; overflow: hidden; user-select: none; -webkit-user-select: none; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+  .over { position: relative; padding-top: var(--space-8); pointer-events: none; }
+  .over > :global(*) { pointer-events: auto; }
+  .panel { position: absolute; left: 0; right: 0; bottom: var(--space-4); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); pointer-events: none; }
+  .panel p { margin: 0; }
+  fieldset { display: flex; margin: 0; padding: 0; border: 0; pointer-events: auto; background: var(--role-bg-cold); border-radius: var(--radius-button); }
+  fieldset .btn { border-radius: 0; margin-left: -1px; }
+  fieldset .btn:first-of-type { border-radius: var(--radius-button) 0 0 var(--radius-button); margin-left: 0; }
+  fieldset .btn:last-of-type { border-radius: 0 var(--radius-button) var(--radius-button) 0; }
+  fieldset .btn:has(:focus-visible) { outline-color: var(--role-text-on-cold); }
+  input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .finger { display: none; }
+  @media (hover: none) { .mouse { display: none; } .finger { display: inline; } }
+  /* the class three times: over the underline that every link of the site has */
+  .tip.tip.tip.tip { position: absolute; left: 0; top: 0; width: max-content; max-width: min(350px, 78%); padding: 12px 16px 14px; background: var(--role-bg-cold); border: var(--border-hairline) solid var(--color-muted); color: var(--role-text-on-cold); text-wrap: balance; animation: none; }
+  .tip[hidden] { display: none; }
+  .tip b, .tip span { display: block; }
+  .tip b { font-size: 18px; line-height: 1.2; letter-spacing: -0.015em; font-weight: var(--font-weight-bold); }
+  .tip span { margin-top: 6px; font-size: 13px; line-height: 1.45; color: var(--role-text-muted-on-cold); }
+  .tip.urgent span { color: var(--guest-techie-urgent); }
+  .tip i { display: inline-block; margin-top: 10px; font-style: normal; font-size: 15px; font-weight: var(--font-weight-medium); border-bottom: var(--border-hairline) solid currentColor; }
+  @media (max-width: 760px) { .galaxy { height: 860px; } .over { padding-top: var(--space-6); } }
+</style>

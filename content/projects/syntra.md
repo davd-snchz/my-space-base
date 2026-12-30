@@ -7,7 +7,7 @@ status: shipped
 role: Infrastructure · Information Systems course project
 stack: [Docker, Nginx, CoreDNS, Tailscale, SSO, FastAPI, n8n]
 traits: [systems]
-order: 4
+order: 5
 links:
   repo: https://github.com/davd-snchz/Syntra
 ---

@@ -56,6 +56,9 @@ h1.display .accent { font-size: 1.08em; display: inline-block; }
 .cold { background: var(--role-bg-cold); color: var(--role-text-on-cold); border-top: var(--border-top-rule) solid var(--role-accent); }
 .cold .muted, .cold .lede, .cold .row p { color: var(--role-text-muted-on-cold); }
 .cold .rows, .cold .row { border-color: var(--color-muted); }
+.cold .row ul.hl { color: var(--role-text-muted-on-cold); }
+.cold .row ul.hl li::marker { color: var(--role-text-on-cold); }
+.section.cold, .section:has(+ .cold) { border-bottom: 0; }
 
 /* buttons: a disk slides over them like an eclipse, from where the pointer came in
    (--x, --y from scripts/hover.ts) to where it leaves */

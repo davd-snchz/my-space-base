@@ -6,7 +6,7 @@ status: shipped
 role: Solo
 stack: [C++, TypeScript, AGS, CMake, Hyprland]
 traits: [real-problems]
-order: 5
+order: 6
 links:
   repo: https://github.com/davd-snchz/QuickTasks
 ---

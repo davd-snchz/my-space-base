@@ -7,7 +7,7 @@ role: Solo
 stack: [Python, Pipecat, llama.cpp, Gemma, Parakeet, Qwen3-TTS, WebRTC, TypeScript, React, Claude Agent SDK, Docker, Tailscale]
 traits: [agents, real-problems]
 featured: true
-order: 2
+order: 1
 tone: night
 links:
   repo: https://github.com/davd-snchz/Aigis

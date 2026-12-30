@@ -7,7 +7,7 @@ role: Solo · design, implementation and deployment
 stack: [C++, ROS 2, Fast DDS, Zenoh, VXLAN, Tailscale, RViz2, gtest, pytest]
 traits: [systems, agents, real-problems]
 featured: true
-order: 1
+order: 2
 links:
   repo: https://github.com/davd-snchz/DroneSwarm
 ---

@@ -141,6 +141,23 @@ h1.display .accent { font-size: 1.08em; display: inline-block; }
 /* the edge between a day and a night band moves like a liquid (scripts/liquid.ts) */
 .liquid-edge { position: absolute; left: 0; width: 100%; height: 132px; pointer-events: none; z-index: 2; }
 
+/* a list that soaks up the night as you go down it (scripts/soak.ts): a night copy of the rows,
+   uncovered by a clip-path. The link of each row reaches the edges of the screen, like the black. */
+.soak-night, .soak-skin { position: absolute; inset: 0; pointer-events: none; clip-path: inset(0 0 100%); }
+.soak-skin { background: var(--role-accent); }
+.soak-night.cold { border-top: 0; padding: var(--soak-top, 0) 0 0 var(--soak-side, 0); }
+.soak-night > .tap { width: var(--soak-width, 100%); }
+.soak-night > .tap.tap { border-color: transparent; }
+.soak-night > .tap :is(p, .mono, .meta) { color: var(--role-text-muted-on-cold); }
+.soak-night > .tap.on :is(p, .mono, .meta) { color: var(--role-text-on-cold); }
+.soak-night > .tap.focused { outline: 2px solid var(--role-text-on-cold); outline-offset: 4px; }
+[data-soak] li .cover::after { inset-inline: calc(-1 * var(--soak-side, 0px)); }
+[data-soak] li .cover:hover { color: inherit; }
+@media (hover: hover) {
+  .soak-night > .tap.on .cover span { translate: var(--shift) 0; }
+  .soak-night > .tap.on .cover span::before { scale: 1; translate: 0 -50%; }
+}
+
 .empty { padding: var(--space-6); border: var(--border-hairline) dashed var(--role-border); color: var(--role-text-muted); font-family: var(--font-family-mono); font-size: var(--font-size-body-s); }
 
 /* footer */

@@ -42,6 +42,8 @@ Schemas live in `src/content.config.ts`; field docs in `content/README.md`.
 - `scripts/moon.ts`: the moon in the contact band, with the real phase of the day.
 - `scripts/liquid.ts`: the edge between a day and a night band swells after the pointer. It finds the edges
   by itself: consecutive `main` sections (and the footer) where only one is `.cold`.
+- `scripts/soak.ts`: a `[data-soak]` section whose `ul` turns black down to the row under the pointer. It lays a
+  night copy of the rows over the list, so give rows their looks by class, not by `ul`/`li` selectors.
 - `scripts/orbit.ts`: the moon that follows the cursor and its docks.
 
 With reduced motion the simulation shows only its end state and the rest stays still.

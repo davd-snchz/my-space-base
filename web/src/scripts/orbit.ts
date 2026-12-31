@@ -126,7 +126,7 @@ export function start() {
   const look = (x: number, y: number) => {
     const el = document.elementFromPoint(x, y);
     const block = el && !el.closest('.dock') ? el.closest(TEXT) : null;
-    return { text: !!block && (el!.closest('a,button,input,textarea,select') !== null || onGlyphs(block, x, y)), cold: !!el?.closest('.cold') };
+    return { text: !!block && (el!.closest('a,button,input,textarea,select') !== null || onGlyphs(block, x, y)), cold: !!el?.closest('.cold, .soaked') };
   };
   const eclipse = (c: Pt, m: Pt, e: number, cold: boolean) => {
     const fg = cold ? C.paper : C.ink, bg = cold ? C.ink : C.paper;

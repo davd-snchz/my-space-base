@@ -56,5 +56,7 @@ const social = Object.entries(p.links).filter(([, v]) => v) as [string, string][
   import { start as hover } from '../scripts/hover';
   import { start as tone } from '../scripts/tone';
   import { start as liquid } from '../scripts/liquid';
+  import { start as soak } from '../scripts/soak';
+  soak(); // first: the screentone also draws on its night copy
   orbit(); hover(); tone(); liquid();
 </script>

@@ -41,5 +41,19 @@
     { "name": "systems", "icon": "hatching" },
     { "name": "talks", "icon": "grid" },
     { "name": "me", "icon": "eclipse" }
+  ],
+  "wallpaper-desktop": [
+    { "name": "eclipse", "art": "eclipse" },
+    { "name": "far-side", "art": "far-side" },
+    { "name": "horizon", "art": "horizon" },
+    { "name": "orbit", "art": "orbit" },
+    { "name": "phases", "art": "phases" }
+  ],
+  "wallpaper-phone": [
+    { "name": "eclipse", "art": "eclipse" },
+    { "name": "far-side", "art": "far-side" },
+    { "name": "horizon", "art": "horizon" },
+    { "name": "orbit", "art": "orbit" },
+    { "name": "phases", "art": "phases" }
   ]
 }
